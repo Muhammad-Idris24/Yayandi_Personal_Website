@@ -2,6 +2,23 @@
 
 Newest first.
 
+## 2026-12-21 — Photography, tighter layout, footer separation
+
+**Added**
+
+- Twelve photographs from the owner's photo folder, each used on exactly one page: the park-bench photo in the home hero; three engagement photos on Home; the formal headshot, the Youth Spotlight Award plaque and a second headshot on About; three event photos on Work; one each in the Insights and Contact page headers.
+
+**Changed**
+
+- The collaboration band above the footer is now Forest Green, and the footer has a Muted Gold top rule, so the footer reads as a separate block on every page.
+- Spacing between and inside sections reduced by roughly a third across the site.
+- Running text (biography, descriptions, article body) is justified, with automatic hyphenation.
+- The home hero now uses the park-bench photo; the formal headshot moved to the About page.
+
+**Removed**
+
+- "Suggested speaking topics" from the Contact page, at the owner's request.
+
 ## 2026-12-21 — Portrait, sharing card and type sizes
 
 **Added**

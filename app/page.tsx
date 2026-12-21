@@ -3,10 +3,11 @@ import { AreasOfWork } from "@/components/sections/AreasOfWork";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { FeaturedInitiatives } from "@/components/sections/FeaturedInitiatives";
 import { Hero } from "@/components/sections/Hero";
+import { PhotoStrip } from "@/components/sections/PhotoStrip";
 import { InsightsPreview } from "@/components/sections/InsightsPreview";
 import { getPublishedPosts } from "@/lib/content/posts";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { site } from "@/lib/site";
+import { photos, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: site.title,
@@ -22,6 +23,7 @@ export default function HomePage() {
       <Hero />
       <AreasOfWork />
       <FeaturedInitiatives />
+      <PhotoStrip id="engagements-heading" title="Engagements" photos={photos.homeEngagements} />
       <InsightsPreview posts={posts} />
       <CallToAction />
     </>

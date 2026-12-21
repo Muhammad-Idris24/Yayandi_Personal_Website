@@ -5,7 +5,7 @@ import { formatDate, type Post } from "@/lib/content/posts";
 export function ArticleHeader({ post }: { post: Post }) {
   return (
     <header className="bg-ivory">
-      <Container className="max-w-[64rem] pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pt-16">
+      <Container className="max-w-[64rem] pb-8 pt-6 sm:pb-10 sm:pt-8 lg:pt-10">
         <nav aria-label="Breadcrumb" className="text-[0.9375rem] text-grey">
           <ol className="flex flex-wrap items-center gap-x-2">
             <li>
@@ -28,9 +28,9 @@ export function ArticleHeader({ post }: { post: Post }) {
           </ol>
         </nav>
 
-        <p className="mt-8 font-medium text-forest sm:mt-10">{post.category}</p>
+        <p className="mt-6 font-medium text-forest">{post.category}</p>
         <h1 className="display-lg mt-4 max-w-[22ch]">{post.title}</h1>
-        <p className="lead mt-6 max-w-[42rem] text-[#3d4245]">{post.excerpt}</p>
+        <p className="lead justified mt-4 max-w-[42rem] text-[#3d4245]">{post.excerpt}</p>
 
         <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-5 text-[0.9375rem]">
           <div>

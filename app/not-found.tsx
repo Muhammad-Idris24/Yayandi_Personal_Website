@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="bg-ivory">
-      <Container className="py-24 sm:py-32 lg:py-32">
+      <Container className="py-14 sm:py-16 lg:py-20">
         <span aria-hidden="true" className="block h-0.5 w-14 bg-gold" />
         <h1 className="display-lg mt-7 max-w-[16ch]">This page could not be found.</h1>
         <p className="lead mt-6 max-w-xl text-[#3d4245]">

@@ -8,8 +8,8 @@ export function SiteFooter() {
   const linkClass =
     "inline-flex min-h-9 items-center text-mist transition-colors duration-150 hover:text-white";
   return (
-    <footer className="on-dark border-t border-ash-line bg-ash text-white">
-      <Container className="grid gap-12 py-14 md:grid-cols-12 md:gap-8 md:py-20">
+    <footer className="on-dark border-t-[3px] border-gold bg-ash text-white">
+      <Container className="grid gap-8 py-10 md:grid-cols-12 md:gap-8 md:py-12">
         <div className="md:col-span-6">
           <p className="text-xl font-semibold leading-tight tracking-[-0.015em] sm:text-2xl">
             {site.name}

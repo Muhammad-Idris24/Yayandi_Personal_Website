@@ -133,7 +133,9 @@ Nothing below has been independently verified. Each item needs Yayandi's confirm
 
 - [ ] The portrait now on the home page, About page and sharing card (`public/images/portrait.jpg`) is approved by Yayandi, with the right to publish it.
 - [ ] The wording on the sharing card: "Development practitioner & ecosystem builder", both roles, and "Building technology ecosystems that expand opportunity across Nigeria and beyond."
-- [ ] Any logos or project photographs supplied with permission. None are used at present.
+- [ ] The twelve photographs now on the site (listed in `photos` in `lib/site.ts`) are approved for publication, including those that show other people.
+- [ ] The photo captions are correct: "Speaking at the Just Transition Pavilion, COP31, Antalya", "Contributing to a roundtable discussion", "At COP31 in Antalya, Türkiye", "On stage at the YandyTech Community Fest", "At the Civic Tech Lab convening in Nairobi, Kenya", "At COY21, the 21st Conference of Children and Youth on Climate Change". They were written from the signs and banners visible in each photo.
+- [ ] No organisation logos are used.
 - [ ] Optional: a redacted public CV, if one is to be offered. None is linked at present.
 
 **Accounts**

@@ -1,30 +1,36 @@
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { GoldStroke } from "@/components/ui/GoldStroke";
 import { home } from "@/lib/site";
 
-/** Collaboration invitation used at the foot of most pages. */
+/**
+ * Collaboration invitation used at the foot of most pages.
+ * It is Forest Green so that it reads as its own band, clearly separate from the Deep Ash footer.
+ */
 export function CallToAction() {
   return (
     <section
       aria-labelledby="cta-heading"
-      className="on-dark relative isolate overflow-hidden bg-ash text-white"
+      className="on-dark relative isolate overflow-hidden bg-forest text-white"
     >
       <GoldStroke
         variant="cta"
-        className="inset-x-0 bottom-0 -z-10 h-40 w-full opacity-60 sm:h-56"
+        className="inset-x-0 bottom-0 -z-10 h-32 w-full opacity-35 sm:h-44"
       />
-      <Container className="grid gap-8 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-10 lg:py-24">
+      <Container className="grid gap-6 py-10 sm:py-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-14">
         <div className="lg:col-span-8">
-          <h2 id="cta-heading" className="display-lg max-w-[16ch]">
+          <h2 id="cta-heading" className="display-md max-w-[24ch]">
             {home.collaboration.heading}
           </h2>
-          <p className="lead mt-6 max-w-[36rem] text-[#e4e6e6]">{home.collaboration.text}</p>
+          <p className="lead mt-3 max-w-[38rem] text-white/90">{home.collaboration.text}</p>
         </div>
         <div className="lg:col-span-4 lg:justify-self-end">
-          <Button href="/contact" className="w-full xs:w-auto">
+          <Link
+            href="/contact"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-[3px] bg-white px-6 py-3 text-base font-medium leading-tight text-forest-deep transition-colors duration-150 hover:bg-ivory xs:w-auto"
+          >
             Start a conversation
-          </Button>
+          </Link>
         </div>
       </Container>
     </section>

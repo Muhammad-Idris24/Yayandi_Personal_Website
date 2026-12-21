@@ -2,16 +2,15 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GoldStroke } from "@/components/ui/GoldStroke";
 import { OptimisedImage } from "@/components/ui/OptimisedImage";
-import { home, site } from "@/lib/site";
+import { home, photos, site } from "@/lib/site";
 
 /**
  * Home page opening.
- * - With `site.portrait` set (lib/site.ts): text on Deep Ash at the left, the portrait filling the
- *   right side behind a diagonal edge. On phones and small tablets the portrait sits below the text.
- * - With `site.portrait` set to null: a text-only composition.
+ * Text on Deep Ash at the left, the hero photograph (`photos.hero` in lib/site.ts) filling the right
+ * side behind a diagonal edge. On phones and tablets the photograph sits below the text.
  */
 export function Hero() {
-  const portrait = site.portrait;
+  const portrait = photos.hero;
   return (
     <section className="on-dark relative isolate overflow-hidden bg-ash text-white">
       <GoldStroke
@@ -44,8 +43,8 @@ export function Hero() {
 
       <Container className="relative">
         <div
-          className={`pb-12 pt-12 sm:pb-16 sm:pt-16 lg:flex lg:flex-col lg:justify-center lg:py-24 ${
-            portrait ? "lg:min-h-[34rem] lg:w-[58%] lg:pr-10 xl:min-h-[38rem]" : ""
+          className={`pb-10 pt-10 sm:pb-12 sm:pt-12 lg:flex lg:flex-col lg:justify-center lg:py-14 ${
+            portrait ? "lg:min-h-[31rem] lg:w-[56%] lg:pr-10 xl:min-h-[34rem]" : ""
           }`}
         >
           <span aria-hidden="true" className="block h-1 w-8 rounded-full bg-gold" />
@@ -53,8 +52,8 @@ export function Hero() {
           <h1 className={`display-xl mt-4 ${portrait ? "max-w-[18ch]" : "max-w-[20ch]"}`}>
             {home.headline}
           </h1>
-          <p className="lead mt-6 max-w-[36rem] text-[#e4e6e6]">{home.intro}</p>
-          <div className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
+          <p className="lead justified mt-5 max-w-[36rem] text-[#e4e6e6]">{home.intro}</p>
+          <div className="mt-6 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
             <Button href={home.primaryCta.href}>{home.primaryCta.label}</Button>
             <Button href={home.secondaryCta.href} variant="outline-light">
               {home.secondaryCta.label}
@@ -75,7 +74,7 @@ export function Hero() {
               sizes="(min-width: 1024px) 1px, 100vw"
               priority
               quality={90}
-              position="50% 28%"
+              position="50% 40%"
               className="h-full w-full object-cover"
             />
           </div>

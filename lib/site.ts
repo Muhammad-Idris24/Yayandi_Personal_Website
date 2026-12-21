@@ -23,7 +23,8 @@ export const site = {
    * The file is the supplied photo at full size with light, whole-image tone correction only
    * (see docs/DECISIONS.md, ADR-010). Nothing about the subject was retouched.
    * To replace it: put the new file in public/images/, then update src, width and height here.
-   * `position` is the CSS object-position that controls the crop inside the hero and About frames.
+   * Used on the About page and on the social sharing card. `position` is the CSS object-position
+   * that controls the crop inside its frame.
    * Set the whole value to `null` to return to the text-only layout.
    */
   portrait: {
@@ -40,6 +41,109 @@ export const site = {
     position?: string;
   },
 } as const;
+
+/**
+ * Photographs used on the site. Every file appears on exactly one page.
+ * All were supplied by the site owner on 2026-12-21 and saved to public/images/ resized, cropped
+ * and with camera/location metadata removed. Captions describe only what is visible in the photo
+ * (banners, signs, name plates) and should be confirmed by Yayandi before launch.
+ */
+export type SitePhoto = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+  position?: string;
+};
+
+export const photos = {
+  /** Home page hero. */
+  hero: {
+    src: "/images/hero-bench.jpg",
+    width: 1895,
+    height: 1706,
+    alt: "Mohammed Bayero Yayandi working on a laptop on a park bench",
+    position: "52% 50%",
+  },
+  /** Home page, "Engagements". */
+  homeEngagements: [
+    {
+      src: "/images/cop31-panel.jpg",
+      width: 2000,
+      height: 1511,
+      alt: "Mohammed Bayero Yayandi speaking on a panel, gesturing as other panellists listen",
+      caption: "Speaking at the Just Transition Pavilion, COP31, Antalya.",
+    },
+    {
+      src: "/images/roundtable.jpg",
+      width: 2000,
+      height: 1500,
+      alt: "Mohammed Bayero Yayandi speaking into a microphone at a table with other participants",
+      caption: "Contributing to a roundtable discussion.",
+    },
+    {
+      src: "/images/cop31-antalya.jpg",
+      width: 2000,
+      height: 1500,
+      alt: "Mohammed Bayero Yayandi standing beside a large COP31 Türkiye Antalya sign",
+      caption: "At COP31 in Antalya, Türkiye.",
+    },
+  ],
+  /** About page, recognition section. */
+  award: {
+    src: "/images/youth-spotlight-award.jpg",
+    width: 1601,
+    height: 2000,
+    alt: "The Youth Spotlight Award, a glass plaque in a presentation box",
+  },
+  /** About page, biography for event organisers. */
+  press: {
+    src: "/images/press-headshot.jpg",
+    width: 1601,
+    height: 2000,
+    alt: "Headshot of Mohammed Bayero Yayandi outdoors, wearing glasses and a patterned cap",
+  },
+  /** Work page, "From events and convenings". */
+  workEngagements: [
+    {
+      src: "/images/yandytech-community-fest.jpg",
+      width: 2000,
+      height: 1500,
+      alt: "Mohammed Bayero Yayandi seated on an outdoor stage in conversation with a host",
+      caption: "On stage at the YandyTech Community Fest.",
+    },
+    {
+      src: "/images/civic-tech-lab-nairobi.jpg",
+      width: 2000,
+      height: 1500,
+      alt: "Mohammed Bayero Yayandi standing beside a Civic Tech Lab banner",
+      caption: "At the Civic Tech Lab convening in Nairobi, Kenya.",
+    },
+    {
+      src: "/images/coy21-stage.jpg",
+      width: 2000,
+      height: 1500,
+      alt: "Mohammed Bayero Yayandi in front of a COY21 conference backdrop",
+      caption: "At COY21, the 21st Conference of Children and Youth on Climate Change.",
+    },
+  ],
+  /** Insights page header. */
+  insights: {
+    src: "/images/cso-dialogue-desk.jpg",
+    width: 2000,
+    height: 1500,
+    alt: "Mohammed Bayero Yayandi at a conference desk with a laptop",
+  },
+  /** Contact page header. */
+  contact: {
+    src: "/images/at-desk.jpg",
+    width: 2000,
+    height: 2000,
+    alt: "Mohammed Bayero Yayandi smiling at his desk",
+    position: "50% 30%",
+  },
+} satisfies Record<string, SitePhoto | SitePhoto[]>;
 
 export const navigation = [
   { label: "Home", href: "/" },
@@ -308,16 +412,6 @@ export const collaborationAreas = [
     title: "Strategic collaboration",
     text: "Partnerships with organisations, researchers, public institutions and ecosystem builders working on inclusive and sustainable development.",
   },
-] as const;
-
-export const speakingTopics = [
-  "Beyond the Certificate: Building a Career in the Digital Economy",
-  "Responsible AI and Inclusive Digital Transformation",
-  "Youth Entrepreneurship and Economic Inclusion",
-  "Technology for Peacebuilding and Civic Participation",
-  "Evidence-Based Policy Analysis and Public Innovation",
-  "Building Resilient, Community-Led Institutions",
-  "Community-Led Climate Resilience and Sustainable Livelihoods",
 ] as const;
 
 export const contactCopy = [

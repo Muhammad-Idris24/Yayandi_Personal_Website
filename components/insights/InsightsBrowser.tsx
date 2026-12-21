@@ -82,7 +82,7 @@ export function InsightsBrowser({
       </p>
 
       {visible.length > 0 ? (
-        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16">
+        <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-10">
           {visible.map((post) => (
             <li key={post.slug}>
               <InsightCard post={post} headingLevel="h2" />

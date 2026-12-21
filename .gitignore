@@ -11,3 +11,9 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 npm-debug.log*
+
+# Original photographs (large, unedited, may contain location data). The web-ready copies the
+# site uses are in public/images/.
+My Professional Head Shot/
+# Scratch previews and contact sheets
+Claude outputs/

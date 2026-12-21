@@ -114,3 +114,19 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Decision:** A designed 1200 × 630 card (portrait, name, roles, one-line introduction) is stored at `public/images/social-card.jpg` and declared once as `defaultSocialImage` in `lib/seo/metadata.ts`. Every page sends it as both the Open Graph image and the X large-image card. An article with a featured image uses that image instead.
 - **Rationale:** A plain file at a fixed address is the most dependable form for LinkedIn and WhatsApp, and it is under 300 KB.
 - **Consequences:** The card does not update itself; regenerate it from `scripts/social-card/` when the name, roles or portrait change. Person and WebSite structured data now sit in the root layout, so they are on every page exactly once; the About page adds a ProfilePage that points to the same Person.
+
+## ADR-015 — Photography: one use per image, captions from what is visible
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Context:** The owner supplied a folder of 53 photographs and asked for suitable ones to be placed on the pages, with no image repeated, and chose the park-bench photo for the home hero.
+- **Decision:** Twelve images are used, each on one page only, all declared in `photos` (and `site.portrait`) in `lib/site.ts`. Web copies in `public/images/` are cropped, resized to at most 2000 px and re-encoded, which removes camera and location metadata; nothing else about them was changed. Captions state only what can be read in the photo itself (signs, banners, name plates). Photos with a photographer's watermark, with another person's name on a banner, or showing private settings were left out.
+- **Consequences:** The original folder (`My Professional Head Shot/`, about 159 MB) is excluded from Git. Several photos show other people; Yayandi should confirm he is content to publish them. The formal headshot also appears on the social sharing card, which is not a page.
+
+## ADR-016 — Footer separation, spacing and justification
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Context:** The owner found the pages too spaced out and the footer indistinguishable from the dark band above it, and asked for justified text.
+- **Decision:** The collaboration band is Forest Green with a white button; the footer stays Deep Ash with a 3 px Muted Gold top rule. Section padding is 40 / 48 / 64 px (phone / tablet / desktop), down from 64 / 80 / 96. Paragraph text uses `text-align: justify` with hyphenation through the `.justified` class; headings, captions, lists of names and navigation stay left-aligned.
+- **Consequences:** White on Forest Green is 6.7:1. Justified text in narrow columns on small phones can show uneven word spacing; hyphenation reduces this but does not remove it. "Suggested speaking topics" was removed from Contact at the owner's request, which departs from Section 5.9 of the build prompt.

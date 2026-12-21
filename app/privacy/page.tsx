@@ -23,10 +23,10 @@ export default function PrivacyPage() {
         Information about how this personal website handles data.
       </PageHeader>
       <section className="bg-white">
-        <Container width="text" className="space-y-10 py-16 sm:py-20 lg:py-24">
+        <Container width="text" className="space-y-7 py-10 sm:py-12 lg:py-16">
           <div>
             <h2 className="display-sm">What this website collects</h2>
-            <p className="mt-4 text-[#2c3033]">
+            <p className="justified mt-3 text-[#2c3033]">
               This website has no contact form, no user accounts, no analytics and no advertising
               trackers. It does not set cookies. Fonts and images are served from this website
               itself.
@@ -34,14 +34,14 @@ export default function PrivacyPage() {
           </div>
           <div>
             <h2 className="display-sm">If you email me</h2>
-            <p className="mt-4 text-[#2c3033]">
+            <p className="justified mt-3 text-[#2c3033]">
               If you contact me by email, I receive the information you choose to provide and may
               use it to respond to your inquiry.
             </p>
           </div>
           <div>
             <h2 className="display-sm">Hosting and external links</h2>
-            <p className="mt-4 text-[#2c3033]">
+            <p className="justified mt-3 text-[#2c3033]">
               The hosting provider may process technical information, such as IP addresses, that is
               necessary to deliver the website and keep it secure. External websites linked from
               here, including LinkedIn, YandyTech Community and Navis Green, have their own privacy
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
           </div>
           <div>
             <h2 className="display-sm">Questions</h2>
-            <p className="mt-4 text-[#2c3033]">
+            <p className="justified mt-3 text-[#2c3033]">
               For questions about this website, email{" "}
               <TextLink href={`mailto:${site.emails[0]}`}>{site.emails[0]}</TextLink>.
             </p>

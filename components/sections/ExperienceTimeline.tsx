@@ -7,7 +7,7 @@ export function ExperienceTimeline({ items }: { items: Experience[] }) {
       {items.map((item) => (
         <li
           key={`${item.role}-${item.organisation}`}
-          className="grid gap-x-8 gap-y-2 border-b border-line py-7 md:grid-cols-12 md:py-8"
+          className="grid gap-x-8 gap-y-2 border-b border-line py-5 md:grid-cols-12 md:py-6"
         >
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9375rem] text-grey md:col-span-3 md:block">
             <span className="tabular-nums">{item.period}</span>
@@ -21,7 +21,7 @@ export function ExperienceTimeline({ items }: { items: Experience[] }) {
           <div className="md:col-span-9">
             <h3 className="display-sm">{item.role}</h3>
             <p className="mt-1 font-medium">{item.organisation}</p>
-            <p className="mt-3 max-w-[40rem] text-[#3d4245]">{item.text}</p>
+            <p className="justified mt-2 max-w-[44rem] text-[#3d4245]">{item.text}</p>
           </div>
         </li>
       ))}

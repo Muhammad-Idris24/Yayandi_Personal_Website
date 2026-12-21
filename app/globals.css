@@ -125,6 +125,16 @@
     line-height: 1.65;
   }
 
+  /* Justified running text. Hyphenation keeps the word spacing even on narrow screens. */
+  .justified {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+    text-wrap: wrap;
+  }
+
   /* Underlined text link with a calm hover state. */
   .link {
     color: var(--color-forest);
@@ -171,6 +181,13 @@
     font-size: clamp(1rem, 0.98rem + 0.15vw, 1.0625rem);
     line-height: 1.8;
     color: var(--color-ink);
+  }
+  .prose-article p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+    text-wrap: wrap;
   }
   .prose-article > * + * {
     margin-top: 1.35em;

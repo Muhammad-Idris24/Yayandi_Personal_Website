@@ -61,6 +61,12 @@ The commands were run in a Linux build environment, not on the owner's Windows c
 - Checked in the built HTML of all six pages: `og:title`, `og:description`, `og:url`, `og:image` (with width, height and alt), `twitter:card=summary_large_image`, `twitter:image`, one canonical link, a meta description, and exactly one Person record.
 - **Not verified:** how the card actually renders in LinkedIn, WhatsApp and X. That needs the live domain; use LinkedIn Post Inspector after deployment.
 
+## Update, 2026-12-21 night
+
+- Photographs placed on all main pages, spacing tightened, text justified, footer separated, speaking topics removed from Contact (see CHANGELOG and ADR-015/016).
+- `npm run check` passed afterwards; all pages re-screenshotted at phone, tablet and desktop widths with no overflow.
+- The owner has initialised Git and pushed to GitHub (`Muhammad-Idris24/Yayandi_Personal_Website`); these changes are uncommitted in the working folder.
+
 ## Not verified
 
 - Deployment on Vercel, the custom domain and DNS.

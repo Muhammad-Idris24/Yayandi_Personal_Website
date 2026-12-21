@@ -10,7 +10,7 @@ import { insightsIntro } from "@/lib/site";
 export function InsightsPreview({ posts }: { posts: Post[] }) {
   return (
     <section aria-labelledby="insights-heading" className="border-t border-line bg-ivory">
-      <Container className="py-16 sm:py-20 lg:py-24">
+      <Container className="py-10 sm:py-12 lg:py-16">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading id="insights-heading" title={insightsIntro.heading}>
             {insightsIntro.text}
@@ -21,9 +21,9 @@ export function InsightsPreview({ posts }: { posts: Post[] }) {
             </p>
           ) : null}
         </div>
-        <div className="mt-10 md:mt-14">
+        <div className="mt-6 md:mt-8">
           {posts.length > 0 ? (
-            <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+            <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
               {posts.slice(0, 3).map((post) => (
                 <li key={post.slug}>
                   <InsightCard post={post} />

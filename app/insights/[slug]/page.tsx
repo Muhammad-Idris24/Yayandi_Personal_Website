@@ -105,7 +105,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
         ) : null}
 
         <div className="bg-white">
-          <Container width="text" className="pb-16 pt-10 sm:pb-20 sm:pt-14">
+          <Container width="text" className="pb-12 pt-8 sm:pb-14 sm:pt-10">
             {showToc ? (
               <nav aria-labelledby="toc-heading" className="mb-12 border-y border-line py-6">
                 <h2 id="toc-heading" className="font-sans text-base font-medium text-forest">
@@ -125,7 +125,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
 
             <div className="prose-article" dangerouslySetInnerHTML={{ __html: html }} />
 
-            <footer className="mt-14 border-t border-line pt-8">
+            <footer className="mt-10 border-t border-line pt-6">
               {post.tags.length > 0 ? (
                 <div className="mb-8">
                   <h2 className="font-sans text-sm font-medium text-grey">Topics</h2>
@@ -172,11 +172,11 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
 
       {related.length > 0 ? (
         <section aria-labelledby="related-heading" className="border-t border-line bg-ivory">
-          <Container className="py-16 sm:py-20">
+          <Container className="py-10 sm:py-12">
             <h2 id="related-heading" className="display-md">
               Related reading
             </h2>
-            <ul className="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {related.map((item) => (
                 <li key={item.slug}>
                   <InsightCard post={item} />

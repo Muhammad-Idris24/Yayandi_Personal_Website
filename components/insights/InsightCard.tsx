@@ -34,7 +34,7 @@ export function InsightCard({
           {post.title}
         </Link>
       </Heading>
-      <p className="mt-3 text-[#3d4245]">{post.excerpt}</p>
+      <p className="justified mt-3 text-[#3d4245]">{post.excerpt}</p>
       <p className="mt-auto pt-6 text-[0.9375rem] text-grey">
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         <span aria-hidden="true"> / </span>
