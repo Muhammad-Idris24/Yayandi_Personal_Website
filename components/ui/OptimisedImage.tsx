@@ -11,6 +11,8 @@ type Props = {
   className?: string;
   /** CSS object-position, for controlling the crop inside a fixed frame. */
   position?: string;
+  /** 75 (default) or 90. Both values must be listed in next.config.ts → images.qualities. */
+  quality?: 75 | 90;
 };
 
 /** next/image wrapper: always sized (no layout shift), lazy by default, decorative when alt is empty. */
@@ -23,6 +25,7 @@ export function OptimisedImage({
   priority,
   className,
   position,
+  quality,
 }: Props) {
   return (
     <Image
@@ -32,6 +35,7 @@ export function OptimisedImage({
       height={height}
       sizes={sizes}
       priority={priority}
+      quality={quality}
       className={className}
       style={position ? { objectPosition: position } : undefined}
     />

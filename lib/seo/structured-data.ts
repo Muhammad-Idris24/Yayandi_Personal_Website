@@ -30,6 +30,21 @@ export function personSchema() {
   };
 }
 
+/** About page: a ProfilePage whose main subject is the Person. */
+export function profilePageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${absoluteUrl("/about")}#profile`,
+    url: absoluteUrl("/about"),
+    name: `About ${site.name}`,
+    inLanguage: site.language,
+    isPartOf: { "@id": WEBSITE_ID },
+    // The full Person record is in the site-wide graph (app/layout.tsx); this points to it.
+    mainEntity: { "@id": PERSON_ID },
+  };
+}
+
 export function websiteSchema() {
   return {
     "@type": "WebSite",
@@ -90,7 +105,6 @@ export function articleGraph(post: Post) {
         { name: "Insights", path: "/insights" },
         { name: post.title, path: postPath(post.slug) },
       ]),
-      personSchema(),
     ],
   };
 }

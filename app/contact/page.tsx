@@ -34,7 +34,7 @@ export default function ContactPage() {
                 <a href={`mailto:${email}`} className={contactLink}>
                   <span>
                     <span className="block text-sm text-gold">Email</span>
-                    <span className="mt-0.5 block break-all text-[clamp(1.125rem,0.95rem+0.9vw,1.5rem)] font-semibold leading-tight tracking-[-0.015em] group-hover:text-gold">
+                    <span className="mt-0.5 block break-all text-[clamp(1.0625rem,0.98rem+0.4vw,1.25rem)] font-semibold leading-tight tracking-[-0.015em] group-hover:text-gold">
                       {email}
                     </span>
                   </span>
@@ -50,7 +50,7 @@ export default function ContactPage() {
               >
                 <span>
                   <span className="block text-sm text-gold">LinkedIn</span>
-                  <span className="mt-0.5 block text-[clamp(1.125rem,0.95rem+0.9vw,1.5rem)] font-semibold leading-tight tracking-[-0.015em] group-hover:text-gold">
+                  <span className="mt-0.5 block text-[clamp(1.0625rem,0.98rem+0.4vw,1.25rem)] font-semibold leading-tight tracking-[-0.015em] group-hover:text-gold">
                     Mohammed Bayero Yayandi
                     <ExternalIcon />
                     <span className="sr-only"> (opens in a new tab)</span>
@@ -63,7 +63,7 @@ export default function ContactPage() {
       </section>
 
       <section aria-labelledby="collab-heading" className="bg-white">
-        <Container className="py-16 sm:py-20 lg:py-28">
+        <Container className="py-16 sm:py-20 lg:py-24">
           <SectionHeading id="collab-heading" title="Speaking, consultancy and collaboration" />
           <ul className="mt-10 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-0">
             {collaborationAreas.map((area) => (
@@ -80,7 +80,7 @@ export default function ContactPage() {
       </section>
 
       <section aria-labelledby="topics-heading" className="border-t border-line bg-ivory">
-        <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-28">
+        <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
           <div className="lg:col-span-4">
             <SectionHeading id="topics-heading" title="Suggested speaking topics" />
           </div>

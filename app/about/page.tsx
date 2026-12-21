@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { OptimisedImage } from "@/components/ui/OptimisedImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { personSchema } from "@/lib/seo/structured-data";
+import { profilePageSchema } from "@/lib/seo/structured-data";
 import { aboutParagraphs, biographies, experience, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -17,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "About Mohammed Bayero Yayandi: a Nigerian development practitioner and entrepreneur working at the intersection of technology, youth development, enterprise and social impact.",
   path: "/about",
+  type: "profile",
 });
 
 export default function AboutPage() {
@@ -24,19 +25,19 @@ export default function AboutPage() {
   const portrait = site.portrait;
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", ...personSchema() }} />
+      <JsonLd data={profilePageSchema()} />
       <PageHeader title="About">
         Development practitioner, entrepreneur, and founder of YandyTech Community and Navis Green
         Ltd.
       </PageHeader>
 
       <section aria-label="Biography" className="bg-white">
-        <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-28">
+        <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
           <div className={portrait ? "lg:col-span-7" : "lg:col-span-8 lg:col-start-3"}>
-            <p className="text-[clamp(1.25rem,1.1rem+0.8vw,1.625rem)] leading-[1.5] tracking-[-0.012em]">
+            <p className="text-[clamp(1.125rem,1.05rem+0.35vw,1.3125rem)] leading-[1.55] tracking-[-0.012em]">
               {opening}
             </p>
-            <div className="mt-8 space-y-6 text-[1.0625rem] leading-[1.8] text-[#2c3033]">
+            <div className="mt-8 space-y-6 text-base leading-[1.8] text-[#2c3033]">
               {rest.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
@@ -52,6 +53,7 @@ export default function AboutPage() {
                   height={portrait.height}
                   sizes="(min-width: 1024px) 36vw, 92vw"
                   position={portrait.position}
+                  quality={90}
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -61,7 +63,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="experience-heading" className="border-t border-line bg-ivory">
-        <Container className="py-16 sm:py-20 lg:py-28">
+        <Container className="py-16 sm:py-20 lg:py-24">
           <SectionHeading id="experience-heading" title="Selected professional experience" />
           <div className="mt-10 md:mt-14">
             <ExperienceTimeline items={experience} />
@@ -70,7 +72,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="recognition-heading" className="on-dark bg-ash text-white">
-        <Container className="py-16 sm:py-20 lg:py-28">
+        <Container className="py-16 sm:py-20 lg:py-24">
           <SectionHeading id="recognition-heading" title="Selected recognition" />
           <div className="mt-10 md:mt-14">
             <RecognitionList />
@@ -79,7 +81,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="bio-heading" className="bg-white">
-        <Container className="py-16 sm:py-20 lg:py-28">
+        <Container className="py-16 sm:py-20 lg:py-24">
           <SectionHeading id="bio-heading" title="Biography for event organisers">
             Ready-to-use text for programmes, introductions and speaker pages.
           </SectionHeading>

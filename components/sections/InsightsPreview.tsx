@@ -10,7 +10,7 @@ import { insightsIntro } from "@/lib/site";
 export function InsightsPreview({ posts }: { posts: Post[] }) {
   return (
     <section aria-labelledby="insights-heading" className="border-t border-line bg-ivory">
-      <Container className="py-16 sm:py-20 lg:py-28">
+      <Container className="py-16 sm:py-20 lg:py-24">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading id="insights-heading" title={insightsIntro.heading}>
             {insightsIntro.text}

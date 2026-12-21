@@ -9,7 +9,7 @@ export function FeaturedInitiatives() {
   const featured = initiatives.filter((item) => item.featured);
   return (
     <section aria-labelledby="practice-heading" className="bg-white">
-      <Container className="py-16 sm:py-20 lg:py-28">
+      <Container className="py-16 sm:py-20 lg:py-24">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading id="practice-heading" title="From ideas to practice">
             Organisations and programmes where this work takes shape.

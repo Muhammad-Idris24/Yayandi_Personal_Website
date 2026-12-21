@@ -39,7 +39,7 @@
     background: var(--color-ivory);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -100,28 +100,28 @@
     font-weight: 600;
   }
   .display-xl {
-    font-size: clamp(2.25rem, 1.25rem + 4.6vw, 5.25rem);
-    line-height: 1.06;
-    letter-spacing: -0.032em;
+    font-size: clamp(1.875rem, 1.35rem + 2.3vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.026em;
   }
   .display-lg {
-    font-size: clamp(2rem, 1.4rem + 2.9vw, 3.75rem);
-    line-height: 1.1;
-    letter-spacing: -0.028em;
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
+    line-height: 1.15;
+    letter-spacing: -0.024em;
   }
   .display-md {
-    font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.5rem);
-    line-height: 1.16;
-    letter-spacing: -0.022em;
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
   .display-sm {
-    font-size: clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem);
-    line-height: 1.3;
-    letter-spacing: -0.012em;
+    font-size: clamp(1.0625rem, 1.03rem + 0.2vw, 1.1875rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
   }
   .lead {
-    font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
-    line-height: 1.6;
+    font-size: clamp(1rem, 0.97rem + 0.2vw, 1.125rem);
+    line-height: 1.65;
   }
 
   /* Underlined text link with a calm hover state. */
@@ -167,7 +167,7 @@
   /* Article body typography (rendered from sanitised Markdown). */
   .prose-article {
     font-family: var(--font-sans);
-    font-size: clamp(1.0625rem, 1.02rem + 0.25vw, 1.1875rem);
+    font-size: clamp(1rem, 0.98rem + 0.15vw, 1.0625rem);
     line-height: 1.8;
     color: var(--color-ink);
   }
@@ -175,15 +175,15 @@
     margin-top: 1.35em;
   }
   .prose-article h2 {
-    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.9375rem);
-    line-height: 1.22;
+    font-size: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5625rem);
+    line-height: 1.25;
     letter-spacing: -0.02em;
     margin-top: 2.2em;
     scroll-margin-top: 2rem;
   }
   .prose-article h3 {
-    font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.4375rem);
-    line-height: 1.3;
+    font-size: clamp(1.125rem, 1.08rem + 0.25vw, 1.25rem);
+    line-height: 1.35;
     letter-spacing: -0.012em;
     margin-top: 1.9em;
     scroll-margin-top: 2rem;

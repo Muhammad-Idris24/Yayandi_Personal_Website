@@ -5,7 +5,7 @@ import { areasOfWork } from "@/lib/site";
 export function AreasOfWork() {
   return (
     <section aria-labelledby="areas-heading" className="bg-ivory">
-      <Container className="py-16 sm:py-20 lg:py-28">
+      <Container className="py-16 sm:py-20 lg:py-24">
         <SectionHeading id="areas-heading" title="Areas of work" />
         <ul className="mt-10 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-0">
           {areasOfWork.map((area) => (

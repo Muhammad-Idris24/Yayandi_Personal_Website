@@ -3,7 +3,9 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { rssAlternate } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { defaultSocialImage, rssAlternate } from "@/lib/seo/metadata";
+import { siteGraph } from "@/lib/seo/structured-data";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -35,8 +37,14 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     locale: site.locale,
+    images: [defaultSocialImage],
   },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: [defaultSocialImage],
+  },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
 };
@@ -64,6 +72,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SiteFooter />
+        {/* Person + WebSite structured data, on every page. */}
+        <JsonLd data={siteGraph()} />
       </body>
     </html>
   );

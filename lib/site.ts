@@ -19,13 +19,20 @@ export const site = {
   emails: ["yayandi@yandytech.org", "yayandybayero@gmail.com"],
   linkedin: "https://www.linkedin.com/in/mohammed-bayero-yayandi/",
   /**
-   * Portrait slot. Leave `null` until a genuine, licensed portrait is supplied.
-   * To enable: add the file to public/images/ and set, for example:
-   *   { src: "/images/portrait.jpg", width: 1200, height: 1500,
-   *     alt: "Mohammed Bayero Yayandi", position: "50% 20%" }
-   * `position` is the CSS object-position used to control the crop.
+   * Portrait, supplied by the site owner on 2026-12-21 (public/images/portrait.jpg).
+   * The file is the supplied photo at full size with light, whole-image tone correction only
+   * (see docs/DECISIONS.md, ADR-010). Nothing about the subject was retouched.
+   * To replace it: put the new file in public/images/, then update src, width and height here.
+   * `position` is the CSS object-position that controls the crop inside the hero and About frames.
+   * Set the whole value to `null` to return to the text-only layout.
    */
-  portrait: null as null | {
+  portrait: {
+    src: "/images/portrait.jpg",
+    width: 1717,
+    height: 2576,
+    alt: "Mohammed Bayero Yayandi, smiling with arms folded",
+    position: "50% 18%",
+  } as null | {
     src: string;
     width: number;
     height: number;
@@ -268,7 +275,7 @@ export const initiatives: Initiative[] = [
     group: "initiative",
     description:
       "Exploring trustworthy civic information, media and information literacy, and meaningful community participation through a civic technology initiative.",
-    url: "https://yandytech.org/",
+    url: "https://muryanmu.org/",
   },
   {
     id: "jobberman",

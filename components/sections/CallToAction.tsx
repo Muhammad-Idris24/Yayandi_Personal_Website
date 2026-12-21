@@ -14,7 +14,7 @@ export function CallToAction() {
         variant="cta"
         className="inset-x-0 bottom-0 -z-10 h-40 w-full opacity-60 sm:h-56"
       />
-      <Container className="grid gap-8 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-10 lg:py-28">
+      <Container className="grid gap-8 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-10 lg:py-24">
         <div className="lg:col-span-8">
           <h2 id="cta-heading" className="display-lg max-w-[16ch]">
             {home.collaboration.heading}

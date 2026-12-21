@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     // Add an explicit remotePatterns entry here if a remote host is ever approved.
     remotePatterns: [],
     formats: ["image/avif", "image/webp"],
+    // 90 is used for the portrait, where image quality matters most; 75 for everything else.
+    qualities: [75, 90],
   },
   async redirects() {
     return [

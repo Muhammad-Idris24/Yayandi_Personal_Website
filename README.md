@@ -37,7 +37,8 @@ lib/content/          Article loading, validation, draft filtering, safe Markdow
 lib/seo/              Metadata helpers, JSON-LD structured data, RSS
 content/posts/        Articles (Markdown + YAML front matter) — edited through Pages CMS
 public/uploads/       Images uploaded through Pages CMS
-public/images/        Developer-managed images (e.g. the portrait)
+public/images/        Developer-managed images: portrait.jpg and social-card.jpg (sharing card)
+scripts/social-card/  Design source and instructions for the sharing card
 .pages.yml            Pages CMS configuration
 tests/                Automated tests and clearly marked test fixtures
 docs/                 Decisions, build state, handoff, editor guide, QA checklist
@@ -56,8 +57,9 @@ The day-to-day workflow for the editor is in [`docs/EDITOR_GUIDE.md`](docs/EDITO
 
 ## Changing site copy
 
-Edit `lib/site.ts`. To add the portrait, put the photo in `public/images/` and fill in
-`site.portrait` in that file; the home and About pages pick it up automatically.
+Edit `lib/site.ts`. To replace the portrait, put the new photo in `public/images/` and update
+`site.portrait` in that file; the home and About pages pick it up automatically. Then regenerate
+the sharing card (see `scripts/social-card/README.md`).
 
 ## Deployment
 

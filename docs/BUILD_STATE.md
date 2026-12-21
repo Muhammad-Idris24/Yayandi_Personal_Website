@@ -54,6 +54,13 @@ The commands were run in a Linux build environment, not on the owner's Windows c
 - **Keyboard:** tab order starts at "Skip to main content" and follows the visual order.
 - **Contrast (calculated):** body text 14.4:1; grey secondary text 4.6:1 on Ivory and 5.0:1 on White; Forest Green links 6.1:1 on Ivory; white on Forest Green buttons 6.7:1; Muted Gold on Deep Ash 5.4:1. All meet WCAG AA. Muted Gold on Ivory is 2.4:1, so gold is used for text only on dark backgrounds.
 
+## Update, 2026-12-21 evening
+
+- Portrait hero, reduced type sizes, sharing card, sitewide structured data and the Muryanmu link were added (see CHANGELOG).
+- `npm run check` passed again afterwards. Every page was re-screenshotted at 320, 375, 820, 1440 and 1920 px with no overflow.
+- Checked in the built HTML of all six pages: `og:title`, `og:description`, `og:url`, `og:image` (with width, height and alt), `twitter:card=summary_large_image`, `twitter:image`, one canonical link, a meta description, and exactly one Person record.
+- **Not verified:** how the card actually renders in LinkedIn, WhatsApp and X. That needs the live domain; use LinkedIn Post Inspector after deployment.
+
 ## Not verified
 
 - Deployment on Vercel, the custom domain and DNS.
@@ -66,7 +73,7 @@ The commands were run in a Linux build environment, not on the owner's Windows c
 
 ## Known issues / limitations
 
-- No portrait or project imagery was supplied; the site uses its typographic layout until a photo is added.
+- A portrait is in place; no logos or project imagery were supplied.
 - All three essays are drafts, so Insights currently shows its "being prepared" state.
 - Drafts have no public preview link.
 - Inline article images are not run through the image optimiser (cover images are).
@@ -83,7 +90,7 @@ See the launch approval checklist in `docs/DEVELOPER_HANDOFF.md` (section 7).
 3. Import the repository into Vercel and confirm the first deployment (handoff, section 6).
 4. Open Pages CMS, confirm Blog Posts and its fields appear, and run the CMS section of `docs/QA_CHECKLIST.md`.
 5. Yayandi reviews the site copy and the three essays (handoff, section 7).
-6. Add the portrait in `lib/site.ts`.
+6. Confirm with Yayandi that the portrait may be published.
 7. Connect `yayandi.com` in Vercel and verify DNS.
 8. Invite Yayandi to Pages CMS and walk through `docs/EDITOR_GUIDE.md` together once.
 9. Run Lighthouse on the live site and record the scores here.

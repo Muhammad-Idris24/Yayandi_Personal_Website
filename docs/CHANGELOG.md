@@ -2,6 +2,23 @@
 
 Newest first.
 
+## 2026-12-21 — Portrait, sharing card and type sizes
+
+**Added**
+
+- Yayandi's headshot in the home hero (diagonal-edge panel on desktop, full-width below the text on phones and tablets) and on the About page.
+- A 1200 × 630 social sharing card with portrait, name, roles and a short introduction, used by every page for LinkedIn, WhatsApp, Facebook and X.
+- ProfilePage structured data on About; Person and WebSite structured data on every page.
+
+**Changed**
+
+- Heading and text sizes reduced across the site (body 16 px; largest heading 52 px, previously 84 px).
+- Muryanmu now links to https://muryanmu.org/.
+
+**Fixed**
+
+- Inner pages were missing the sharing image; only the home page had one.
+
 ## 2026-12-21 — First complete build
 
 **Added**

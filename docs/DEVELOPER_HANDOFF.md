@@ -35,7 +35,7 @@ See the tree in `README.md`. Differences from the structure suggested in the bui
 
 - `lib/site.ts` holds all copy and facts in one typed file rather than spreading them through pages.
 - `lib/content/format.ts` holds browser-safe helpers, separate from the file-reading code.
-- `app/privacy/`, `app/rss.xml/`, `app/manifest.ts`, `app/opengraph-image.tsx` and `app/icon.svg` were added.
+- `app/privacy/`, `app/rss.xml/`, `app/manifest.ts` and `app/icon.svg` were added; `scripts/social-card/` holds the design source of the sharing card.
 - `legacy/` holds the earlier prototype. It is excluded from linting, type checking and the build, and can be deleted once nobody needs it.
 
 ## 4. Local development
@@ -116,7 +116,7 @@ Nothing below has been independently verified. Each item needs Yayandi's confirm
 - [ ] Every role, organisation and date in the experience timeline — especially "Independent Consultant, IREGS World (2026)" and the two roles marked "Current role".
 - [ ] Recognition wording and years; that the three fellowships are correctly named. No dates were added where none were supplied.
 - [ ] Both email addresses and the LinkedIn URL. Confirm he is content for the Gmail address to be public.
-- [ ] All ten project links open the intended pages (Muryanmu currently points to the YandyTech home page).
+- [ ] All ten project links open the intended pages (Muryanmu now points to https://muryanmu.org/, as confirmed by the owner on 2026-12-21).
 
 **Wording written for the layout** (not in the content guide; short and factual, but please approve)
 
@@ -131,7 +131,8 @@ Nothing below has been independently verified. Each item needs Yayandi's confirm
 
 **Images**
 
-- [ ] A genuine portrait supplied with the right to publish it. Recommended: at least 1200 × 1500 px, portrait orientation, JPEG or WebP under 400 KB. Then set `site.portrait` in `lib/site.ts`.
+- [ ] The portrait now on the home page, About page and sharing card (`public/images/portrait.jpg`) is approved by Yayandi, with the right to publish it.
+- [ ] The wording on the sharing card: "Development practitioner & ecosystem builder", both roles, and "Building technology ecosystems that expand opportunity across Nigeria and beyond."
 - [ ] Any logos or project photographs supplied with permission. None are used at present.
 - [ ] Optional: a redacted public CV, if one is to be offered. None is linked at present.
 
@@ -151,7 +152,7 @@ of what was not verified. `docs/QA_CHECKLIST.md` is the repeatable version.
 
 ## 9. Known limitations
 
-- No portrait or imagery yet; the typographic layout is used.
+- The sharing card is a fixed image; regenerate it from `scripts/social-card/` if the name, roles or portrait change.
 - Drafts cannot be previewed on a public address.
 - Per-collection editor permissions are not available without Pages CMS Pro.
 - The CMS rich-text editor's handling of image descriptions was not tested; cover images have their own description field.

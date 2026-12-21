@@ -15,7 +15,7 @@ import {
   getRelatedPosts,
   postPath,
 } from "@/lib/content/posts";
-import { absoluteUrl, rssAlternate } from "@/lib/seo/metadata";
+import { absoluteUrl, defaultSocialImage, rssAlternate } from "@/lib/seo/metadata";
 import { articleGraph } from "@/lib/seo/structured-data";
 import { site } from "@/lib/site";
 
@@ -50,24 +50,22 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       authors: [post.author],
       section: post.category,
       tags: post.tags,
-      ...(post.cover
-        ? {
-            images: [
-              {
-                url: post.cover.src,
-                width: post.cover.width,
-                height: post.cover.height,
-                alt: post.cover.alt || post.title,
-              },
-            ],
-          }
-        : {}),
+      images: post.cover
+        ? [
+            {
+              url: post.cover.src,
+              width: post.cover.width,
+              height: post.cover.height,
+              alt: post.cover.alt || post.title,
+            },
+          ]
+        : [defaultSocialImage],
     },
     twitter: {
       card: "summary_large_image",
       title: post.seoTitle,
       description: post.seoDescription,
-      ...(post.cover ? { images: [post.cover.src] } : {}),
+      images: post.cover ? [post.cover.src] : [defaultSocialImage],
     },
   };
 }

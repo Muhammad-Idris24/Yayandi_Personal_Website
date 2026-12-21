@@ -50,7 +50,7 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Date:** 2026-12-21
 - **Status:** Accepted
 - **Decision:** Deep Ash `#252A2D`, Warm Ivory `#F6F4EF`, Forest Green `#2E6653`, Muted Gold `#B99A5B`, Near Black `#202326`, Grey `#6B7073`, White `#FFFFFF`, defined once in `app/globals.css`. Typography: Open Sans for all text (headings, body, interface and articles), as requested by the site owner on 2026-12-21, self-hosted as a variable font under the SIL Open Font License.
-- **Rationale:** One highly legible family keeps the site consistent across devices; hierarchy comes from size, weight (600 for headings, 400 for text) and spacing rather than a second typeface. An earlier serif/grotesque pairing was replaced at the owner's request.
+- **Rationale:** One highly legible family keeps the site consistent across devices; hierarchy comes from size, weight (600 for headings, 400 for text) and spacing rather than a second typeface. Sizes were reduced on 2026-12-21 at the owner's request: body text is 16 px and the largest heading tops out at 52 px. An earlier serif/grotesque pairing was replaced at the owner's request.
 - **Consequences:** Roughly 60% light / 40% dark: header, home hero, recognition, contact panel, call-to-action and footer are Deep Ash; everything else alternates Ivory and White. Muted Gold is used for text only on dark backgrounds because it lacks contrast on Ivory. Derived shades exist only for hover states, hairlines and secondary text on dark.
 
 ## ADR-007 — No database, custom auth, analytics or forms
@@ -74,13 +74,13 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Decision:** The supplied portfolio image informed scale and confidence only: a dark, large-type opening and one hand-drawn line. Its teal/neon palette, testimonial block and project mock-ups were not used.
 - **Consequences:** The hand-drawn line appears twice (home hero and the call-to-action), in Muted Gold, and draws itself once on load; it is static when reduced motion is requested.
 
-## ADR-010 — Portrait slot without a placeholder
+## ADR-010 — Portrait-led hero
 
 - **Date:** 2026-12-21
-- **Status:** Accepted
-- **Context:** No genuine portrait was supplied, and a fake or stock portrait is not acceptable.
-- **Decision:** `site.portrait` in `lib/site.ts` is `null`. The home hero and About page have two layouts: typographic (now) and portrait-led (automatic once a photo is configured).
-- **Consequences:** Nothing on the live site looks like a missing image. Adding the photo is a two-line change.
+- **Status:** Accepted (updated the same day when the owner supplied a headshot)
+- **Context:** The first build had no portrait and used a text-only hero. The owner then supplied Yayandi's headshot and a reference layout.
+- **Decision:** `site.portrait` in `lib/site.ts` points to `public/images/portrait.jpg` (1717 × 2576, the full size of the file received, saved at JPEG quality 92 and served at quality 90). Only whole-image corrections were applied: a slight neutralising of the blue cast, a small exposure and contrast lift, and light sharpening. No retouching, relighting, background change or AI upscaling was done, so no feature of the subject is altered. On desktop the home hero is Deep Ash text at the left with the portrait filling the right behind a diagonal edge; on phones and tablets the portrait follows the text, full width. The About page shows the same photo beside the biography.
+- **Consequences:** Setting `site.portrait` to `null` restores the text-only layout. The crop is controlled by `position`. Permission to publish the photo should be confirmed with Yayandi.
 
 ## ADR-011 — The three launch essays stay as drafts
 
@@ -105,3 +105,12 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Decision:** `operations: { rename: false, delete: false }` on the Blog Posts collection.
 - **Rationale:** Protects published URLs from accidents. Pages CMS documents this as an interface restriction that applies to everyone, including managers.
 - **Consequences:** To retire an article, switch Draft back on. To remove a file completely, a developer deletes it in GitHub. Per-collection roles are a Pages CMS Pro feature and are not relied on.
+
+## ADR-014 — One sharing card for every page
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Context:** A check of the built pages showed the generated sharing image was attached to the home page only; inner pages had Open Graph text but no image.
+- **Decision:** A designed 1200 × 630 card (portrait, name, roles, one-line introduction) is stored at `public/images/social-card.jpg` and declared once as `defaultSocialImage` in `lib/seo/metadata.ts`. Every page sends it as both the Open Graph image and the X large-image card. An article with a featured image uses that image instead.
+- **Rationale:** A plain file at a fixed address is the most dependable form for LinkedIn and WhatsApp, and it is under 300 KB.
+- **Consequences:** The card does not update itself; regenerate it from `scripts/social-card/` when the name, roles or portrait change. Person and WebSite structured data now sit in the root layout, so they are on every page exactly once; the About page adds a ProfilePage that points to the same Person.
