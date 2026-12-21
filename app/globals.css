@@ -31,7 +31,8 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 1.5rem;
+    /* Keeps in-page link targets clear of the sticky header. */
+    scroll-padding-top: 6.5rem;
     background: var(--color-ash); /* matches header/footer when the page overscrolls */
   }
 

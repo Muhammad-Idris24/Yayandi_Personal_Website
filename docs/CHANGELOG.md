@@ -15,6 +15,10 @@ Newest first.
 - Heading and text sizes reduced across the site (body 16 px; largest heading 52 px, previously 84 px).
 - Muryanmu now links to https://muryanmu.org/.
 
+**Changed (later the same day)**
+
+- The navigation bar now stays at the top of the screen while scrolling, on all screen sizes.
+
 **Fixed**
 
 - Inner pages were missing the sharing image; only the home page had one.
