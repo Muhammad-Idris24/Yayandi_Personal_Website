@@ -1,0 +1,8 @@
+.next
+node_modules
+legacy
+package-lock.json
+content/posts
+docs/BUILD_PROMPT.md
+Website_Content.md
+public

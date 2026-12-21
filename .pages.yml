@@ -1,0 +1,111 @@
+# Pages CMS configuration for yayandi.com
+# Docs: https://pagescms.org/docs/configuration/
+#
+# This file controls what the editor can see and change. Only the Blog Posts collection and the
+# uploads folder are exposed; source code, navigation and site settings are not editable here.
+# Keep the category list in sync with `categories` in lib/site.ts.
+
+media:
+  input: public/uploads
+  output: /uploads
+  rename: safe
+  maxsize: 2MB
+  extensions: [jpg, jpeg, png, webp, avif]
+
+content:
+  - name: posts
+    label: Blog Posts
+    type: collection
+    path: content/posts
+    filename: "{fields.slug}.md"
+    subfolders: false
+    create:
+      label: Write a New Article
+    # Deleting and renaming are switched off in the CMS to protect published URLs.
+    # A developer can still remove a file through GitHub if it is ever needed.
+    operations:
+      rename: false
+      delete: false
+    view:
+      fields: [title, category, date, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, excerpt, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Article Title
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        description: "The article's web address: yayandi.com/insights/**your-slug**. Lowercase letters, numbers and hyphens only. Do not change it after the article is published."
+        pattern:
+          regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+          message: Use lowercase letters, numbers and single hyphens only, for example building-digital-skills
+      - name: date
+        label: Publication Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updated
+        label: Updated Date
+        type: date
+        default: ""
+        description: Optional. Fill this in only when you make a significant change after publishing.
+        options:
+          format: yyyy-MM-dd
+      - name: excerpt
+        label: Excerpt / Article Summary
+        type: text
+        required: true
+        description: One or two sentences. Shown on the Insights page, in search results and when the article is shared.
+      - name: cover
+        label: Featured Image
+        type: image
+        description: "Optional but recommended. Landscape, about 1600 × 900 pixels, WebP or JPEG, under 400 KB."
+      - name: cover_alt
+        label: Featured Image Description
+        type: string
+        description: A short description of the image for readers who cannot see it. Leave empty if the image is purely decorative.
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Technology & Innovation
+            - Economic Inclusion
+            - Leadership & Development
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Optional. Two to four short topics, for example Responsible AI.
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: Keep this ON while writing. The article appears on the website only after you switch this OFF and save.
+      - name: seo_title
+        label: SEO Title
+        type: string
+        description: Optional. Leave empty to use the article title.
+      - name: seo_description
+        label: SEO Description
+        type: text
+        description: Optional. Leave empty to use the article summary.
+      - name: author
+        label: Author
+        type: string
+        default: Mohammed Bayero Yayandi
+        hidden: true
+      - name: body
+        label: Article Content
+        type: rich-text
+        required: true

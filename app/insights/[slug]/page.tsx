@@ -1,0 +1,195 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArticleHeader } from "@/components/insights/ArticleHeader";
+import { InsightCard } from "@/components/insights/InsightCard";
+import { ShareLinks } from "@/components/insights/ShareLinks";
+import { CallToAction } from "@/components/sections/CallToAction";
+import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { OptimisedImage } from "@/components/ui/OptimisedImage";
+import { renderMarkdown } from "@/lib/content/markdown";
+import {
+  getPublishedPost,
+  getPublishedPosts,
+  getRelatedPosts,
+  postPath,
+} from "@/lib/content/posts";
+import { absoluteUrl, rssAlternate } from "@/lib/seo/metadata";
+import { articleGraph } from "@/lib/seo/structured-data";
+import { site } from "@/lib/site";
+
+type Params = { slug: string };
+
+// Only published articles get a route. Drafts and unknown slugs return the not-found page.
+export const dynamicParams = false;
+
+export function generateStaticParams(): Params[] {
+  return getPublishedPosts().map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPublishedPost(slug);
+  if (!post) return { title: "Article not found", robots: { index: false, follow: false } };
+  const path = postPath(post.slug);
+  return {
+    title: post.seoTitle,
+    description: post.seoDescription,
+    alternates: { canonical: path, types: rssAlternate },
+    authors: [{ name: post.author, url: absoluteUrl("/about") }],
+    openGraph: {
+      type: "article",
+      url: path,
+      title: post.seoTitle,
+      description: post.seoDescription,
+      siteName: site.name,
+      locale: site.locale,
+      publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
+      authors: [post.author],
+      section: post.category,
+      tags: post.tags,
+      ...(post.cover
+        ? {
+            images: [
+              {
+                url: post.cover.src,
+                width: post.cover.width,
+                height: post.cover.height,
+                alt: post.cover.alt || post.title,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.seoTitle,
+      description: post.seoDescription,
+      ...(post.cover ? { images: [post.cover.src] } : {}),
+    },
+  };
+}
+
+export default async function ArticlePage({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  const post = getPublishedPost(slug);
+  if (!post) notFound();
+
+  const { html, toc } = await renderMarkdown(post.body);
+  const related = getRelatedPosts(post, getPublishedPosts());
+  const sections = toc.filter((item) => item.level === 2);
+  const showToc = sections.length >= 4;
+
+  return (
+    <>
+      <JsonLd data={articleGraph(post)} />
+      <article>
+        <ArticleHeader post={post} />
+
+        {post.cover ? (
+          <div className="bg-ivory pb-10 sm:pb-14">
+            <Container className="max-w-[64rem]">
+              <div className="aspect-[16/9] overflow-hidden rounded-[3px] bg-line">
+                <OptimisedImage
+                  src={post.cover.src}
+                  alt={post.cover.alt}
+                  width={post.cover.width}
+                  height={post.cover.height}
+                  sizes="(min-width: 1100px) 60rem, 94vw"
+                  priority
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </Container>
+          </div>
+        ) : null}
+
+        <div className="bg-white">
+          <Container width="text" className="pb-16 pt-10 sm:pb-20 sm:pt-14">
+            {showToc ? (
+              <nav aria-labelledby="toc-heading" className="mb-12 border-y border-line py-6">
+                <h2 id="toc-heading" className="font-sans text-base font-medium text-forest">
+                  In this article
+                </h2>
+                <ol className="mt-3 space-y-1">
+                  {sections.map((item) => (
+                    <li key={item.id}>
+                      <a href={`#${item.id}`} className="link inline-flex min-h-9 items-center">
+                        {item.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            ) : null}
+
+            <div className="prose-article" dangerouslySetInnerHTML={{ __html: html }} />
+
+            <footer className="mt-14 border-t border-line pt-8">
+              {post.tags.length > 0 ? (
+                <div className="mb-8">
+                  <h2 className="font-sans text-sm font-medium text-grey">Topics</h2>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {post.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-[3px] border border-line px-3 py-1.5 text-[0.9375rem]"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              <p className="text-[0.9375rem] text-grey">
+                The views expressed in this article are the author’s own.
+              </p>
+              <ShareLinks title={post.title} url={absoluteUrl(postPath(post.slug))} />
+              <p className="mt-8">
+                <Link
+                  href="/insights"
+                  className="link inline-flex min-h-11 items-center font-medium"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    className="mr-2 size-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M17 10H4M9 5l-5 5 5 5" />
+                  </svg>
+                  Back to Insights
+                </Link>
+              </p>
+            </footer>
+          </Container>
+        </div>
+      </article>
+
+      {related.length > 0 ? (
+        <section aria-labelledby="related-heading" className="border-t border-line bg-ivory">
+          <Container className="py-16 sm:py-20">
+            <h2 id="related-heading" className="display-md">
+              Related reading
+            </h2>
+            <ul className="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <InsightCard post={item} />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
+
+      <CallToAction />
+    </>
+  );
+}

@@ -1,0 +1,107 @@
+# Architecture & Product Decisions — Yayandi.com
+
+Record changes here. Do not silently reverse accepted decisions.
+
+## ADR-001 — Next.js App Router
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Context:** New executive personal website with static editorial content, article routes and modern metadata needs.
+- **Decision:** Next.js 16 App Router with strict TypeScript and Tailwind CSS 4.
+- **Rationale:** Both routers can be SEO-friendly. App Router is the current Next.js architecture, uses Server Components by default and provides the Metadata API.
+- **Consequences:** Every public page is statically generated. Only four small Client Components exist (desktop nav highlight, mobile menu, Insights filter, copy-biography button). App Router is not claimed to rank better.
+
+## ADR-002 — Vercel hosting
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Decision:** Deploy on Vercel from GitHub with the default Next.js preset and no environment variables.
+- **Rationale:** Native Next.js support and automatic production/preview deployments.
+- **Consequences:** Deployment, domain and DNS are owner actions and are **not verified** by this build (see DEVELOPER_HANDOFF).
+
+## ADR-003 — Pages CMS + GitHub Markdown
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Context:** The project folder supplied for this build was not a Git repository and contained no `.pages.yml`, so there was no existing CMS configuration to preserve.
+- **Decision:** Pages CMS is the editing interface; Markdown files in `content/posts/` are the source of truth. A new `.pages.yml` was written against the Pages CMS documentation as published on 2026-12-21.
+- **Rationale:** A non-technical editor can publish without a database-backed CMS.
+- **Consequences:** The site renders from committed files and does not depend on Pages CMS being available. The configuration is syntax-checked and covered by tests, but has **not been opened in the live CMS**; that check is an owner action.
+
+## ADR-004 — Draft and publish semantics
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Decision:** An article is public only when its front matter contains `draft: false`. A missing or empty `draft` is treated as draft. Drafts are excluded from listings, static routes, related articles, the sitemap and RSS; their URLs return 404.
+- **Rationale:** Every CMS save is a Git commit that can trigger a production deployment, so the renderer must do the filtering.
+- **Consequences:** A published article with invalid metadata fails the build with a message naming the file and field. An invalid _draft_ is skipped with a warning, so unfinished work can never break the live site. The simple production-branch model is kept; no preview route was added. Publication dates are display dates only — a future-dated article with `draft: false` is public immediately.
+
+## ADR-005 — Stable slugs and extensionless canonical URLs
+
+- **Date:** 2026-12-21
+- **Status:** Accepted (refines the earlier ".html where practical" note)
+- **Context:** The editorial guide suggested `/insights/slug.html`. In Next.js that means a dynamic segment containing a dot, which is unusual for static output and easy to get subtly wrong with hosting rewrites.
+- **Decision:** The canonical article URL is `/insights/<slug>` with no extension. `/insights/<slug>.html` and the old `/about.html`-style addresses permanently redirect (308) to the extensionless URL.
+- **Rationale:** One indexable URL per page, standard Next.js behaviour, and any link written in the old style still works.
+- **Consequences:** The slug is stored in front matter and never derived from the title. The CMS creates the file as `<slug>.md` and has rename switched off. To change a published slug, add a redirect in `next.config.ts`.
+
+## ADR-006 — Personal brand visual system
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Decision:** Deep Ash `#252A2D`, Warm Ivory `#F6F4EF`, Forest Green `#2E6653`, Muted Gold `#B99A5B`, Near Black `#202326`, Grey `#6B7073`, White `#FFFFFF`, defined once in `app/globals.css`. Typography: Open Sans for all text (headings, body, interface and articles), as requested by the site owner on 2026-12-21, self-hosted as a variable font under the SIL Open Font License.
+- **Rationale:** One highly legible family keeps the site consistent across devices; hierarchy comes from size, weight (600 for headings, 400 for text) and spacing rather than a second typeface. An earlier serif/grotesque pairing was replaced at the owner's request.
+- **Consequences:** Roughly 60% light / 40% dark: header, home hero, recognition, contact panel, call-to-action and footer are Deep Ash; everything else alternates Ivory and White. Muted Gold is used for text only on dark backgrounds because it lacks contrast on Ivory. Derived shades exist only for hover states, hairlines and secondary text on dark.
+
+## ADR-007 — No database, custom auth, analytics or forms
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Decision:** No database, accounts, analytics, tracking, newsletter, cookie banner, third-party embeds or contact-form backend.
+- **Consequences:** Contact is by `mailto:` and LinkedIn links. Fonts are self-hosted, so no visitor data goes to a font service. The short `/privacy` page from the earlier prototype was kept and updated; it must be revised if any integration is added.
+
+## ADR-008 — Source-backed content and approval
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Decision:** All copy comes from Section 5 of `docs/BUILD_PROMPT.md` and lives in `lib/site.ts`. Nothing was added: no metrics, testimonials, logos, dates or quotations.
+- **Consequences:** Short connecting phrases written for the layout (section headings, one-line home summaries of five initiatives, page introductions, the grouping of the Work page) are listed in DEVELOPER_HANDOFF for approval. Time-sensitive facts are flagged there too.
+
+## ADR-009 — Reference image usage
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Decision:** The supplied portfolio image informed scale and confidence only: a dark, large-type opening and one hand-drawn line. Its teal/neon palette, testimonial block and project mock-ups were not used.
+- **Consequences:** The hand-drawn line appears twice (home hero and the call-to-action), in Muted Gold, and draws itself once on load; it is static when reduced motion is requested.
+
+## ADR-010 — Portrait slot without a placeholder
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Context:** No genuine portrait was supplied, and a fake or stock portrait is not acceptable.
+- **Decision:** `site.portrait` in `lib/site.ts` is `null`. The home hero and About page have two layouts: typographic (now) and portrait-led (automatic once a photo is configured).
+- **Consequences:** Nothing on the live site looks like a missing image. Adding the photo is a two-line change.
+
+## ADR-011 — The three launch essays stay as drafts
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Context:** The earlier content guide contained three proposed first-person essays marked "approve wording and add actual publication dates before going live".
+- **Decision:** They were converted to `content/posts/*.md` unchanged, with their existing slugs, `draft: true`, and a holding date of 2026-12-21.
+- **Consequences:** Insights shows a genuine "being prepared" state until Yayandi approves each essay, sets its date and switches Draft off. The tags on these three files were added as suggestions and should be reviewed with the text.
+
+## ADR-012 — Safe Markdown pipeline and local images only
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Decision:** `unified` + `remark-parse` + `remark-gfm` + `remark-rehype` (raw HTML dropped) + `rehype-sanitize` + `rehype-slug`. Cover and inline images must be files under `/uploads/` or `/images/`; remote, missing or path-traversal images are removed and a warning is logged.
+- **Rationale:** Editorial content can never inject scripts, and the site never loads images from arbitrary hosts.
+- **Consequences:** MDX components are not supported. Inline article images are plain `<img>` elements with real width/height and lazy loading (not `next/image`), so they should be compressed before upload. Cover images use `next/image`.
+
+## ADR-013 — CMS delete and rename switched off
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Decision:** `operations: { rename: false, delete: false }` on the Blog Posts collection.
+- **Rationale:** Protects published URLs from accidents. Pages CMS documents this as an interface restriction that applies to everyone, including managers.
+- **Consequences:** To retire an article, switch Draft back on. To remove a file completely, a developer deletes it in GitHub. Per-collection roles are a Pages CMS Pro feature and are not relied on.

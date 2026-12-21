@@ -1,0 +1,186 @@
+# Developer Handoff — Yayandi.com
+
+Status on 2026-12-21: the website is built and passes all local checks. Nothing has been pushed,
+deployed, connected or invited — those steps need the account owner.
+
+## 1. What was built
+
+A multi-page personal website for Mohammed Bayero Yayandi:
+
+| Page     | Address            | Contents                                                                                                                              |
+| -------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Home     | `/`                | Opening statement, areas of work, five featured initiatives, latest insights, collaboration invitation                                |
+| About    | `/about`           | Biography, experience timeline, recognition and fellowships, copy-ready biographies for organisers                                    |
+| Work     | `/work`            | Ten selected initiatives in three groups: organisations founded, programmes and initiatives, partnerships through YandyTech Community |
+| Insights | `/insights`        | Published articles with category filter and search, or an honest empty state                                                          |
+| Article  | `/insights/<slug>` | Article with contents list, tags, share links and related reading                                                                     |
+| Contact  | `/contact`         | Two email addresses, LinkedIn, collaboration areas, speaking topics                                                                   |
+| Privacy  | `/privacy`         | Short, accurate notice (linked from the footer only)                                                                                  |
+
+Also: custom not-found page, `sitemap.xml`, `robots.txt`, `rss.xml`, generated social image,
+structured data, security headers and redirects from `.html` addresses.
+
+## 2. Stack
+
+- Next.js 16.5 App Router, React 19, TypeScript 6 (strict), Tailwind CSS 4
+- Markdown: `gray-matter`, `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `rehype-sanitize`, `rehype-slug`, `rehype-stringify`; `image-size` for image dimensions
+- Tests: Vitest · Lint: ESLint 9 with `eslint-config-next` · Format: Prettier
+- Font: Open Sans (variable, self-hosted in `app/fonts/`, SIL Open Font License)
+- Package manager: npm (`package-lock.json` committed) · Node 20.9+ (22 recommended)
+- No environment variables, database, authentication or analytics
+
+## 3. Repository structure
+
+See the tree in `README.md`. Differences from the structure suggested in the build prompt:
+
+- `lib/site.ts` holds all copy and facts in one typed file rather than spreading them through pages.
+- `lib/content/format.ts` holds browser-safe helpers, separate from the file-reading code.
+- `app/privacy/`, `app/rss.xml/`, `app/manifest.ts`, `app/opengraph-image.tsx` and `app/icon.svg` were added.
+- `legacy/` holds the earlier prototype. It is excluded from linting, type checking and the build, and can be deleted once nobody needs it.
+
+## 4. Local development
+
+```bash
+npm install        # once
+npm run dev        # http://localhost:3000
+npm run check      # lint + typecheck + tests + production build
+npm start          # serve the production build
+```
+
+## 5. Content management
+
+- **Articles:** `content/posts/<slug>.md` · **Images:** `public/uploads/` (served at `/uploads/...`)
+- **CMS collection:** `posts`, labelled "Blog Posts", defined in `.pages.yml`
+- **Front matter:**
+
+```yaml
+---
+title: "Article title" # required
+slug: "stable-short-hyphenated-slug" # required; lowercase letters, numbers, hyphens
+date: "2026-12-21" # required; YYYY-MM-DD
+updated: "" # optional; shown only if later than date
+excerpt: "One or two sentences." # required
+cover: "/uploads/cover-image.webp" # optional; must be under /uploads/ or /images/
+cover_alt: "Description of the image" # optional
+category: "Technology & Innovation" # required
+tags: # optional
+  - "Responsible AI"
+draft: true # public only when false
+seo_title: "" # optional; falls back to title
+seo_description: "" # optional; falls back to excerpt
+author: "Mohammed Bayero Yayandi" # optional; this is the fallback
+---
+```
+
+- **Draft behaviour:** anything other than `draft: false` is hidden from lists, routes, sitemap and RSS, and its URL returns 404. An invalid draft is skipped with a build warning.
+- **Published behaviour:** appears after the next deployment. Invalid metadata on a published article fails the build with a message naming the file and field — the previous version of the site stays live.
+- **URL convention:** `/insights/<slug>`, no extension. `.html` variants redirect.
+- **Categories:** defined in two places that must match — `categories` in `lib/site.ts` and the `category` field in `.pages.yml`. A test fails if they drift. Add "Community Resilience" to both when the first such article is ready.
+- **Changing a published slug:** add a redirect in `next.config.ts` (there is a commented example), then change the slug.
+- **Upload behaviour:** configured as safe filenames, images only, 2 MB limit. **Not yet verified in the live CMS.**
+
+### Pages CMS setup
+
+1. Sign in at https://app.pagescms.org with the GitHub account that owns the repository and open the repository.
+2. Confirm **Blog Posts** appears in the sidebar and the three draft essays are listed.
+3. Open **Write a New Article** and check every field against `docs/EDITOR_GUIDE.md`.
+4. Upload a test image; confirm it is committed to `public/uploads/` and the saved path starts with `/uploads/`.
+5. Check two details that could not be tested without the live CMS: that **Updated Date** starts empty, and that the hidden **Author** field does not block saving. Neither affects the public site — the renderer ignores an Updated Date that is not later than the publication date and falls back to the site author — but if either is awkward for the editor, adjust that field in `.pages.yml`.
+6. Invite Yayandi as a collaborator by email (Pages CMS → the project's collaborators page).
+
+**Permissions:** collaborators can edit only what `.pages.yml` exposes — here, Blog Posts and the uploads folder. Finer per-collection roles are a paid (Pro) feature of hosted Pages CMS and are not needed for this setup. Delete and rename are switched off in the configuration; this applies to everyone using the CMS.
+
+**Preview:** Pages CMS can work on a non-production branch, and Vercel builds a preview for each branch. That workflow was not set up or tested. If previews of unpublished articles become important, the simplest route is a `preview` branch selected in Pages CMS and merged into the production branch when ready.
+
+## 6. Vercel deployment
+
+1. Push the project to GitHub (default branch `main`).
+2. In Vercel: **Add New → Project → Import** the repository.
+3. Accept the detected settings: Framework Preset **Next.js**, Root Directory `./`, default build and output settings, no environment variables.
+4. Deploy. Check the build log shows the six pages plus one line per published article.
+5. **Settings → Domains:** add `yayandi.com` and `www.yayandi.com`. Vercel shows the exact DNS records to create at the domain registrar; use the values it displays rather than values copied from elsewhere. Set `yayandi.com` as the primary domain so `www` redirects to it.
+6. Wait for Vercel to show the domain as valid and the certificate as issued, then open https://yayandi.com.
+
+Every push to `main` — including every save in Pages CMS — triggers a production deployment. Pushes to other branches create preview deployments. Vercel's preview addresses carry a `noindex` header by default.
+
+Recommended in GitHub: protect `main` against force-pushes and deletion. Do not require pull requests on `main` unless the CMS is moved to a branch workflow, because Pages CMS commits directly to the branch it is working on.
+
+## 7. Owner actions and launch approval checklist
+
+Nothing below has been independently verified. Each item needs Yayandi's confirmation.
+
+**Facts and wording**
+
+- [ ] First-person copy on Home and About approved.
+- [ ] **Education (time-sensitive):** "currently pursuing a Bachelor of Science in Computer Science at Ahmadu Bello University, Zaria, through its Distance Learning Centre", and the HND from Kaduna Polytechnic. Appears on About and in the short biography.
+- [ ] Every role, organisation and date in the experience timeline — especially "Independent Consultant, IREGS World (2026)" and the two roles marked "Current role".
+- [ ] Recognition wording and years; that the three fellowships are correctly named. No dates were added where none were supplied.
+- [ ] Both email addresses and the LinkedIn URL. Confirm he is content for the Gmail address to be public.
+- [ ] All ten project links open the intended pages (Muryanmu currently points to the YandyTech home page).
+
+**Wording written for the layout** (not in the content guide; short and factual, but please approve)
+
+- [ ] Work page grouping and headings: "Organisations I founded", "Programmes and initiatives", "Partnerships through YandyTech Community", and their one-line introductions. In particular, confirm SolutionLab and YE-CAN sit correctly under "Programmes and initiatives … connected to my work".
+- [ ] One-line summaries of the five featured initiatives on the home page (condensed from the Work descriptions).
+- [ ] Page introductions on About, Work and Privacy; the "Start a conversation" button; the Insights empty-state message; the not-found page.
+- [ ] Structured data describes him as Nigerian, with both job titles and both organisations.
+
+**Articles**
+
+- [ ] Each of the three essays read and approved, real publication date set, suggested tags reviewed, Draft switched off.
+
+**Images**
+
+- [ ] A genuine portrait supplied with the right to publish it. Recommended: at least 1200 × 1500 px, portrait orientation, JPEG or WebP under 400 KB. Then set `site.portrait` in `lib/site.ts`.
+- [ ] Any logos or project photographs supplied with permission. None are used at present.
+- [ ] Optional: a redacted public CV, if one is to be offered. None is linked at present.
+
+**Accounts**
+
+- [ ] Project pushed to GitHub and imported into Vercel; first deployment checked.
+- [ ] Pages CMS shows Blog Posts; upload tested.
+- [ ] `yayandi.com` connected and DNS verified.
+- [ ] Yayandi invited to Pages CMS with his preferred email; sign-in and one test save completed.
+
+**Future additions need a fresh review:** testimonials, impact figures, case studies, analytics, a contact form or a newsletter. The privacy page must be updated in the same change as any of the last three.
+
+## 8. QA evidence
+
+Recorded in `docs/BUILD_STATE.md`: command results, the manual checks performed, and a plain list
+of what was not verified. `docs/QA_CHECKLIST.md` is the repeatable version.
+
+## 9. Known limitations
+
+- No portrait or imagery yet; the typographic layout is used.
+- Drafts cannot be previewed on a public address.
+- Per-collection editor permissions are not available without Pages CMS Pro.
+- The CMS rich-text editor's handling of image descriptions was not tested; cover images have their own description field.
+- Inline article images are served as uploaded, so they should be compressed first.
+- Markdown only: no MDX components, embeds or raw HTML.
+- Lighthouse scores have not been measured.
+
+## 10. Troubleshooting
+
+| Symptom                                                         | Likely cause and fix                                                                                                                                         |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Vercel build fails with `Invalid article "x.md" — field "date"` | A published article has invalid front matter. Fix that field in the CMS or GitHub; the message names it. The live site is unaffected until a build succeeds. |
+| Build log says `Skipping draft with a problem`                  | Informational. A draft is incomplete; it stays hidden.                                                                                                       |
+| Published article does not appear                               | Check `draft: false` (exactly), that the deployment finished, and that the slug is unique.                                                                   |
+| Build log says a cover or inline image "was not found"          | The path does not match a file in `public/uploads/`. Re-upload through the CMS. The article still renders without it.                                        |
+| "Module not found: Can't resolve 'fs'" during build             | A Client Component imported from `lib/content/posts.ts`. Import shared helpers from `lib/content/format.ts` instead.                                         |
+| Unstyled page while testing locally                             | `npm run build` was run while `npm start` was still serving the old build. Stop the server, rebuild, start again.                                            |
+| Category test fails                                             | `lib/site.ts` and `.pages.yml` list different categories. Make them match.                                                                                   |
+
+## 11. Final acceptance
+
+- [x] Production build passes (local).
+- [x] All public routes work (local).
+- [x] Drafts are not publicly exposed (tested: list, route, sitemap, RSS).
+- [x] SEO metadata, sitemap and robots checked (local).
+- [x] Phone, tablet and desktop layouts reviewed in headless Chrome.
+- [x] Keyboard navigation, focus, contrast and reduced motion checked.
+- [ ] Real-device and screen-reader checks.
+- [ ] Pages CMS editing tested in the live CMS.
+- [ ] Vercel production deployment verified.
+- [ ] Domain and DNS verified.
+- [ ] Content approved by Yayandi.
