@@ -1,22 +1,23 @@
 ---
 title: "Beyond the Certificate: Building a Career in the Digital Economy"
-slug: "beyond-the-certificate"
-date: "2026-12-21"
+slug: beyond-the-certificate
+date: 2026-12-21
 updated: ""
-excerpt: "Credentials can open a door. The more important question is what you can build, solve and contribute once you are inside."
-cover: ""
-cover_alt: ""
-category: "Economic Inclusion"
+excerpt: >-
+  Credentials can open a door. The more important question is what you can
+  build, solve and contribute once you are inside.
+category: Economic Inclusion
 tags:
-  - "Careers"
-  - "Digital economy"
-  - "Skills"
+  - Careers
+  - Digital economy
+  - Skills
 draft: true
-seo_title: ""
-seo_description: ""
-author: "Mohammed Bayero Yayandi"
+seo_title: "Beyond the Certificate: Building a Career in the Digital Economy"
+seo_description: >-
+  Credentials can open a door. The more important question is what you can
+  build, solve and contribute once you are inside.
+author: Mohammed Bayero Yayandi
 ---
-
 A certificate can be an important milestone. It can demonstrate that we completed a course, passed an assessment or invested time in learning something new. But we should not confuse a record of learning with the ability to apply it. In a digital economy that changes quickly, the capacity to learn continuously and translate knowledge into useful outcomes matters increasingly.
 
 This is not an argument against formal education. Education builds foundations, and qualifications can be essential in many professions. It is an argument for looking beyond the qualification itself. What can you do with what you know? Who can benefit from it? How do you demonstrate that your skills are improving?
