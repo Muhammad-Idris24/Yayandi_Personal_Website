@@ -81,7 +81,7 @@ export function EnquiryForm({
           type="submit"
           className="inline-flex min-h-12 items-center justify-center rounded-[3px] bg-forest px-6 py-3 text-base font-medium leading-tight text-white transition-colors duration-150 hover:bg-forest-deep"
         >
-          Open in my email app
+          Send
         </button>
         <p role="status" className="mt-3 text-[0.9375rem] text-[#3d4245]">
           {opened

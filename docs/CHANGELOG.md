@@ -2,6 +2,22 @@
 
 Newest first.
 
+## 2026-12-24 — Jobberman results
+
+**Changed**
+
+- My Work: the 70% women and 5% people with disabilities result no longer says "in 2026", as instructed by the owner. yandytech.org/jobberman reports those shares for 2026 only.
+
+**Removed**
+
+- My Work: the "68,533 people mobilised" result.
+
+## 2026-12-24 — Enquiry form button
+
+**Changed**
+
+- The button on the Contact form now says "Send" (was "Open in my email app"). It still opens the visitor's email app.
+
 ## 2026-12-24 — The whole site can be edited in Pages CMS
 
 **Added**
