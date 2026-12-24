@@ -60,10 +60,10 @@ export type SitePhoto = {
 export const photos = {
   /** Home page hero. */
   hero: {
-    src: "/images/hero-bench.jpg",
-    width: 1895,
-    height: 1706,
-    alt: "Mohammed Bayero Yayandi working on a laptop on a park bench",
+    src: "/images/hero-bench-laptop.jpg",
+    width: 1665,
+    height: 1350,
+    alt: "Mohammed Bayero Yayandi on a park bench, holding a laptop and looking to one side",
     position: "52% 50%",
   },
   /** Home page, "Engagements". */

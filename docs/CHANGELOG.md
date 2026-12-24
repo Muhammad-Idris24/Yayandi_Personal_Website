@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-24 — New hero photograph
+
+**Changed**
+
+- The home hero uses a different photograph from the same park-bench set, chosen by the owner.
+
 ## 2026-12-24 — Changes from Yayandi's site audit
 
 **Added**
