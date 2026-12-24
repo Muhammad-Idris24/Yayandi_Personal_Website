@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { navigation } from "@/lib/site";
+import type { NavigationItem } from "@/lib/content/site";
 import { isActive } from "./NavLinks";
 
 /**
@@ -12,7 +12,7 @@ import { isActive } from "./NavLinks";
  * - Choosing a link, or tabbing/clicking outside, closes it.
  * - While open, focus moves to the first link.
  */
-export function MobileNavigation() {
+export function MobileNavigation({ items }: { items: NavigationItem[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const panelId = useId();
@@ -81,7 +81,7 @@ export function MobileNavigation() {
           className="pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-6 pt-2 sm:px-8"
         >
           <ul>
-            {navigation.map((item) => {
+            {items.map((item) => {
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href} className="border-b border-ash-line last:border-b-0">

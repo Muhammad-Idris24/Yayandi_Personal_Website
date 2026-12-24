@@ -9,11 +9,10 @@ import { PhotoStrip } from "@/components/sections/PhotoStrip";
 import { InsightsPreview } from "@/components/sections/InsightsPreview";
 import { getPublishedPosts } from "@/lib/content/posts";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { photos, site } from "@/lib/site";
+import { home } from "@/lib/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: site.title,
-  description: site.description,
+  ...home.seo,
   path: "/",
   absoluteTitle: true,
 });
@@ -28,9 +27,9 @@ export default function HomePage() {
       <FeaturedInitiatives />
       <PhotoStrip
         id="engagements-heading"
-        title="Engagements"
-        photos={photos.homeEngagements}
-        link={{ label: "See speaking and engagements", href: "/speaking" }}
+        title={home.engagements.heading}
+        photos={home.engagements.photos}
+        link={{ label: home.engagements.linkLabel, href: "/speaking" }}
       />
       <Affiliations />
       <InsightsPreview posts={posts} />

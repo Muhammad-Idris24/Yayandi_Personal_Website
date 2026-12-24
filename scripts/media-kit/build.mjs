@@ -1,6 +1,6 @@
 /**
- * Builds public/downloads/mohammed-bayero-yayandi-media-kit.pdf from the copy in lib/site.ts.
- * Run from the project folder (Node 22.18+), giving the path to Chrome or Edge:
+ * Builds public/downloads/mohammed-bayero-yayandi-media-kit.pdf from the content in content/site/.
+ * Run from the project folder, giving the path to Chrome or Edge:
  *   node scripts/media-kit/build.mjs "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
  */
 import { execFileSync } from "node:child_process";
@@ -9,16 +9,13 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
-import {
-  biographies,
-  education,
-  experience,
-  fellowships,
-  home,
-  mediaKit,
-  recognition,
-  site,
-} from "../../lib/site.ts";
+
+const read = (name) => JSON.parse(fs.readFileSync(`content/site/${name}.json`, "utf8"));
+const { biographies, education, mediaKit, ...about } = read("about");
+const { awards: recognition, fellowships } = about.recognition;
+const experience = about.experience.items;
+const roles = read("home").hero.roles;
+const site = { ...read("settings"), url: "https://yayandi.com", portrait: about.portrait };
 
 const browser = process.argv[2];
 if (!browser) throw new Error("Give the path to Chrome or Edge as the first argument.");
@@ -48,8 +45,11 @@ section p { margin-top: 1.5mm; }
 .meta { color: #5c6164; }
 a { color: #2e6653; }
 </style></head><body>
-<header><div><h1>${esc(site.name)}</h1><p class="roles">${esc(home.roles.join(" · "))}</p>
-<p class="lines">${home.positions.map(esc).join("<br>")}</p></div>
+<header><div><h1>${esc(site.name)}</h1><p class="roles">${esc(roles.join(" · "))}</p>
+<p class="lines">${experience
+  .filter((item) => item.current)
+  .map((item) => esc(`${item.role}, ${item.organisation}`))
+  .join("<br>")}</p></div>
 <img alt="" src="data:image/jpeg;base64,${photo.toString("base64")}"></header>
 <section><h2>Short biography</h2><p>${esc(biographies.short)}</p></section>
 <section><h2>One-line biography</h2><p>${esc(biographies.oneLine)}</p></section>

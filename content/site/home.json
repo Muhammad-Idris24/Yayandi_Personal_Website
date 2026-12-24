@@ -1,0 +1,122 @@
+{
+  "seo": {
+    "title": "Mohammed Bayero Yayandi — Founder, Entrepreneur & Technology Ecosystem Builder",
+    "description": "Mohammed Bayero Yayandi is a Nigerian entrepreneur, development practitioner, technology ecosystem builder, Founder and CEO of YandyTech Community and Founder and Chairman of Navis Green Ltd."
+  },
+  "hero": {
+    "roles": ["Founder", "Entrepreneur", "Development Practitioner"],
+    "headline": ["Building ecosystems.", "Expanding opportunities.", "Transforming communities."],
+    "intro": "I’m Mohammed Bayero Yayandi. I work at the intersection of technology, workforce development, entrepreneurship and sustainable development to build institutions, empower people and advance inclusive economic opportunities.",
+    "primaryButton": {
+      "label": "Explore my work",
+      "href": "/work"
+    },
+    "secondaryButton": {
+      "label": "Get to know me",
+      "href": "/about"
+    },
+    "photo": {
+      "src": "/images/hero-bench-laptop.jpg",
+      "alt": "Mohammed Bayero Yayandi on a park bench, holding a laptop and looking to one side",
+      "position": "52% 50%"
+    }
+  },
+  "impact": {
+    "heading": "Leadership in action",
+    "figures": [
+      {
+        "value": "2018",
+        "label": "Building YandyTech Community since",
+        "confirmed": true
+      },
+      {
+        "value": "143,844",
+        "label": "Participants trained through the Jobberman partnership, 2025 to date",
+        "confirmed": true
+      },
+      {
+        "value": "02",
+        "label": "Organisations founded",
+        "confirmed": true
+      },
+      {
+        "value": "18",
+        "label": "Northern states with informal education partnerships through YandyTech",
+        "confirmed": false
+      }
+    ]
+  },
+  "areas": {
+    "heading": "Areas of work",
+    "items": [
+      {
+        "title": "Technology, innovation & digital transformation",
+        "text": "Making digital tools, responsible AI and inclusive innovation more useful and accessible to people, institutions and communities."
+      },
+      {
+        "title": "Decent work, entrepreneurship & economic inclusion",
+        "text": "Connecting skills development, enterprise support and access to opportunities with meaningful pathways to decent work."
+      },
+      {
+        "title": "Community resilience & sustainable development",
+        "text": "Exploring community-led responses to digital harms, democratic challenges, climate risks and social exclusion."
+      }
+    ]
+  },
+  "practice": {
+    "heading": "From ideas to practice",
+    "intro": "Organisations and programmes where this work takes shape.",
+    "linkLabel": "See all selected work"
+  },
+  "engagements": {
+    "heading": "Engagements",
+    "linkLabel": "See speaking and engagements",
+    "photos": [
+      {
+        "src": "/images/cop31-panel.jpg",
+        "alt": "Mohammed Bayero Yayandi speaking on a panel, gesturing as other panellists listen",
+        "caption": "Speaking at the Just Transition Pavilion, COP31, Antalya."
+      },
+      {
+        "src": "/images/roundtable.jpg",
+        "alt": "Mohammed Bayero Yayandi speaking into a microphone at a table with other participants",
+        "caption": "Contributing to a roundtable discussion."
+      },
+      {
+        "src": "/images/cop31-antalya.jpg",
+        "alt": "Mohammed Bayero Yayandi standing beside a large COP31 Türkiye Antalya sign",
+        "caption": "At COP31 in Antalya, Türkiye."
+      }
+    ]
+  },
+  "affiliations": {
+    "heading": "Selected professional affiliations and engagements",
+    "intro": "Institutions I have worked with, trained with or been recognised by.",
+    "items": [
+      {
+        "name": "Global Citizen",
+        "relationship": "Marketing and Reward Associate / Fellow, 2021–2022"
+      },
+      {
+        "name": "United Network of Young Peacebuilders",
+        "relationship": "Member, Pool of Trainers, 2023–2025"
+      },
+      {
+        "name": "UNESCO-APCEIU",
+        "relationship": "Fellow"
+      },
+      {
+        "name": "Human Rights Watch",
+        "relationship": "Research Assistant, 2019"
+      },
+      {
+        "name": "British Council",
+        "relationship": "Selected among the 75 Most Inspiring Stories, British Council Nigeria"
+      },
+      {
+        "name": "Oxfam in Nigeria",
+        "relationship": "Youth Spotlight Award, with Nigeria Youth SDGs, 2023"
+      }
+    ]
+  }
+}

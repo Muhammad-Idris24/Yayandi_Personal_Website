@@ -143,7 +143,7 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Date:** 2026-12-24
 - **Status:** Accepted
 - **Context:** The audit suggested "143,844 participants trained" and asked for it to be verified. The linked page, yandytech.org/jobberman, reports 75,023 trained (April–November 2026) and 68,533 mobilised, not trained, in 2025.
-- **Decision:** Publish 75,023 with its period. "18 northern states" has no public source, so it is stored with `confirmed: false` and is not shown.
+- **Decision:** 75,023 was published first. On 2026-12-24 the site owner confirmed 143,844 trained from 2025 to date, which is now shown. yandytech.org/jobberman should be updated to match. "18 northern states" has no public source, so it is stored with `confirmed: false` and is not shown.
 
 ## ADR-019 — Engagement details come from the photographs
 
@@ -157,3 +157,12 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Status:** Accepted (updates ADR-007)
 - **Decision:** The form prepares a `mailto:` message. Nothing is sent to or stored by the site, so no email service, spam protection or cookie notice is needed.
 - **Consequences:** Visitors need an email app. Direct submission would need an email provider and a revised privacy page.
+
+## ADR-021 — Whole site editable in Pages CMS
+
+- **Date:** 2026-12-24
+- **Status:** Accepted (extends ADR-003; `photos`, `site.portrait` and `impactFigures` in earlier entries now live in `content/site/`)
+- **Context:** The owner asked for the CMS to edit the whole site, not only the articles.
+- **Decision:** The text and photos of each page are one JSON file in `content/site/`, with one form each in `.pages.yml`. `lib/content/site.ts` validates them at build time. Page addresses, design, form labels and small fixed labels stay in code. Saving a page publishes it; there is no draft step.
+- **Rationale:** One file per page keeps the forms short and the history readable. A failed check stops the deployment, so Vercel keeps serving the previous version.
+- **Consequences:** Facts can now be changed without a developer, so the approval rule (ADR-008) depends on the editor. A CMS save writes only the fields in `.pages.yml`; a test compares the forms with the validators so that none is missed. Client components cannot import `lib/content/site.ts` and receive their text as props.

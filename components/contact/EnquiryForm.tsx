@@ -2,7 +2,12 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { enquiryTypes, site } from "@/lib/site";
+
+type FormProps = {
+  types: { id: string; label: string }[];
+  /** The address the prepared email is sent to. */
+  email: string;
+};
 
 const field =
   "mt-1.5 block w-full rounded-[3px] border border-ink/40 bg-white px-4 text-base hover:border-ink";
@@ -11,20 +16,24 @@ const field =
  * Prepares an email in the visitor's own email app (docs/DECISIONS.md, ADR-020).
  * Nothing is sent to or stored by this website.
  */
-export function EnquiryForm({ initialType = "" }: { initialType?: string }) {
+export function EnquiryForm({
+  types,
+  email,
+  initialType = "",
+}: FormProps & { initialType?: string }) {
   const [opened, setOpened] = useState(false);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const text = (name: string) => String(data.get(name) ?? "").trim();
-    const type = enquiryTypes.find((item) => item.id === text("type"))?.label ?? "Enquiry";
+    const type = types.find((item) => item.id === text("type"))?.label ?? "Enquiry";
     const organisation = text("organisation");
     const subject = `${type}: ${text("name")}${organisation ? `, ${organisation}` : ""}`;
     const body = [text("message"), "", text("name"), ...(organisation ? [organisation] : [])].join(
       "\r\n",
     );
-    window.location.href = `mailto:${site.emails[0]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   }
 
@@ -55,7 +64,7 @@ export function EnquiryForm({ initialType = "" }: { initialType?: string }) {
           <option value="" disabled>
             Choose one
           </option>
-          {enquiryTypes.map((item) => (
+          {types.map((item) => (
             <option key={item.id} value={item.id}>
               {item.label}
             </option>
@@ -76,7 +85,7 @@ export function EnquiryForm({ initialType = "" }: { initialType?: string }) {
         </button>
         <p role="status" className="mt-3 text-[0.9375rem] text-[#3d4245]">
           {opened
-            ? `Your email app should now show the message. If nothing opened, write to ${site.emails[0]}.`
+            ? `Your email app should now show the message. If nothing opened, write to ${email}.`
             : ""}
         </p>
       </div>
@@ -85,8 +94,8 @@ export function EnquiryForm({ initialType = "" }: { initialType?: string }) {
 }
 
 /** Preselects the enquiry type from the address, e.g. /contact?enquiry=speaking#enquiry. */
-export function EnquiryFormFromUrl() {
+export function EnquiryFormFromUrl(props: FormProps) {
   const requested = useSearchParams().get("enquiry");
-  const match = enquiryTypes.find((item) => item.id === requested);
-  return <EnquiryForm key={match?.id ?? "none"} initialType={match?.id} />;
+  const match = props.types.find((item) => item.id === requested);
+  return <EnquiryForm key={match?.id ?? "none"} {...props} initialType={match?.id} />;
 }

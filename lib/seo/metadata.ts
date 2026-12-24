@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { readLocalImageSize } from "@/lib/content/images";
+import { settings } from "@/lib/content/site";
 import { site } from "@/lib/site";
 
 export function absoluteUrl(pathname = "/"): string {
@@ -6,19 +8,18 @@ export function absoluteUrl(pathname = "/"): string {
 }
 
 export const rssAlternate = {
-  "application/rss+xml": [{ url: "/rss.xml", title: `Insights — ${site.name}` }],
+  "application/rss+xml": [{ url: "/rss.xml", title: `Insights — ${settings.name}` }],
 };
 
 /**
  * The 1200 × 630 sharing card shown by LinkedIn, WhatsApp, Facebook, Slack, X and others.
- * The file is public/images/social-card.jpg; its design source is scripts/social-card/card.html.
+ * Chosen in Site Settings in the CMS. The design source of the original is scripts/social-card/.
  */
 export const defaultSocialImage = {
-  url: "/images/social-card.jpg",
-  width: 1200,
-  height: 630,
-  type: "image/jpeg",
-  alt: "Mohammed Bayero Yayandi — Founder and CEO of YandyTech Community, Founder and Chairman of Navis Green Ltd. Building technology ecosystems that expand opportunity.",
+  url: settings.shareImage.src,
+  ...readLocalImageSize(settings.shareImage.src)!,
+  type: `image/${settings.shareImage.src.split(".").pop()!.toLowerCase().replace("jpg", "jpeg")}`,
+  alt: settings.shareImage.alt,
 };
 
 type PageMeta = {
@@ -43,7 +44,7 @@ export function pageMetadata({
   absoluteTitle,
   type = "website",
 }: PageMeta): Metadata {
-  const fullTitle = absoluteTitle ? title : `${title} — ${site.name}`;
+  const fullTitle = absoluteTitle ? title : `${title} — ${settings.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -55,7 +56,7 @@ export function pageMetadata({
       url: path,
       title: fullTitle,
       description,
-      siteName: site.name,
+      siteName: settings.name,
       locale: site.locale,
       images: [defaultSocialImage],
     },

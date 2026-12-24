@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { Figure } from "@/components/ui/Figure";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
-import type { SitePhoto } from "@/lib/site";
+import type { SitePhoto } from "@/lib/content/site";
 
 type Props = {
   id: string;

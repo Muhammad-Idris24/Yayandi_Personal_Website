@@ -2,20 +2,20 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
-import { initiatives } from "@/lib/site";
+import { allInitiatives, home } from "@/lib/content/site";
 
 /** "From ideas to practice": an editorial index of featured work, each row linking to the Work page. */
 export function FeaturedInitiatives() {
-  const featured = initiatives.filter((item) => item.featured);
+  const featured = allInitiatives.filter((item) => item.featured);
   return (
     <section aria-labelledby="practice-heading" className="bg-white">
       <Container className="py-10 sm:py-12 lg:py-16">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading id="practice-heading" title="From ideas to practice">
-            Organisations and programmes where this work takes shape.
+          <SectionHeading id="practice-heading" title={home.practice.heading}>
+            {home.practice.intro}
           </SectionHeading>
           <p className="shrink-0">
-            <TextLink href="/work">See all selected work</TextLink>
+            <TextLink href="/work">{home.practice.linkLabel}</TextLink>
           </p>
         </div>
 
@@ -29,7 +29,9 @@ export function FeaturedInitiatives() {
                 <span className="display-sm transition-colors duration-150 group-hover:text-forest md:col-span-5">
                   {item.name}
                 </span>
-                <span className="text-[#3d4245] md:col-span-6">{item.homeSummary}</span>
+                <span className="text-[#3d4245] md:col-span-6">
+                  {item.homeSummary ?? item.description}
+                </span>
                 <span
                   aria-hidden="true"
                   className="hidden justify-self-end text-forest transition-transform duration-150 group-hover:translate-x-1 md:col-span-1 md:block"

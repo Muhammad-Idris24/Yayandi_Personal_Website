@@ -1,0 +1,127 @@
+{
+  "seo": {
+    "title": "Work",
+    "description": "Selected organisations, programmes and partnerships in Mohammed Bayero Yayandi's work, including YandyTech Community, Navis Green Ltd, DWELab, the YandyTech Innovation Fund and SolutionLab."
+  },
+  "heading": "Selected work",
+  "intro": "Organisations, programmes and partnerships across technology, economic inclusion and community resilience.",
+  "founded": {
+    "heading": "Organisations I founded",
+    "intro": "The two institutions I founded and continue to lead.",
+    "items": [
+      {
+        "id": "yandytech-community",
+        "name": "YandyTech Community",
+        "description": "Founded in 2018, YandyTech Community is a Nigerian youth-led non-profit organisation advancing technology-driven community development.",
+        "role": "Founder and CEO. I lead institutional strategy, partnerships, programme design and organisational development.",
+        "url": "https://yandytech.org/",
+        "featured": true,
+        "homeSummary": "A Nigerian youth-led non-profit advancing technology-driven community development."
+      },
+      {
+        "id": "navis-green",
+        "name": "Navis Green Ltd",
+        "description": "A diversified Nigerian enterprise focused on commercially viable and responsible solutions across agritech, logistics, sustainability, market expansion, venture development and related business services.",
+        "role": "Founder and Chairman. I provide strategic direction, governance and partnership leadership, focused on responsible growth and long-term value creation.",
+        "url": "https://navisgreen.com",
+        "featured": true,
+        "homeSummary": "A diversified Nigerian enterprise building commercially viable and responsible solutions."
+      }
+    ]
+  },
+  "caseStudies": [
+    {
+      "id": "jobberman-case-study",
+      "title": "Expanding economic opportunities for young Nigerians",
+      "themes": ["Workforce development", "Employability", "Economic inclusion"],
+      "figure": {
+        "value": "143,844",
+        "label": "Participants trained through YandyTech’s Jobberman partnership, 2025 to date"
+      },
+      "intro": "Through YandyTech Community’s partnership with Jobberman, our work has supported young people in developing workplace readiness, entrepreneurship and soft skills for economic participation.",
+      "challenge": "Young people seeking economic opportunities need accessible training in soft skills, entrepreneurship and workplace readiness.",
+      "contribution": "Institutional leadership, strategic partnerships and programme oversight.",
+      "results": [
+        "143,844 people trained from 2025 to date.",
+        "70% of those trained in 2026 were women and 5% were people with disabilities.",
+        "68,533 people mobilised between May and December 2025."
+      ],
+      "source": "Programme results reported by YandyTech Community.",
+      "link": {
+        "label": "Explore the programme",
+        "href": "https://yandytech.org/jobberman"
+      }
+    }
+  ],
+  "initiatives": {
+    "heading": "Programmes and initiatives",
+    "intro": "Selected programmes, labs and networks connected to my work. Each speaks in its own institutional voice on its own website.",
+    "items": [
+      {
+        "id": "dwelab",
+        "name": "Decent Work & Entrepreneurship Lab (DWELab)",
+        "description": "Supporting young people and entrepreneurs through work-readiness, skills development, entrepreneurship support and pathways towards productive livelihoods.",
+        "url": "https://yandytech.org/dwelabs",
+        "featured": true,
+        "homeSummary": "Work-readiness, skills and entrepreneurship support towards productive livelihoods."
+      },
+      {
+        "id": "yif",
+        "name": "YandyTech Innovation Fund (YIF)",
+        "description": "Supporting emerging entrepreneurs as they develop, test and strengthen ideas that respond to real community and economic needs.",
+        "url": "https://yandytech.org/yif",
+        "featured": true,
+        "homeSummary": "Backing emerging entrepreneurs as they develop, test and strengthen ideas."
+      },
+      {
+        "id": "solutionlab",
+        "name": "SolutionLab",
+        "description": "An innovation space exploring applied research and practical technology solutions, including educational technology, artificial intelligence and digital public-interest applications.",
+        "url": "https://solutionlab.ng/",
+        "featured": true,
+        "homeSummary": "An innovation space for applied research and practical technology solutions."
+      },
+      {
+        "id": "tech4peace",
+        "name": "Tech4Peace & Citizen Lab",
+        "description": "Exploring the role of technology, digital literacy, community-led peacebuilding and civic participation in strengthening peaceful and resilient societies.",
+        "url": "https://yandytech.org/tech4peace",
+        "featured": false
+      },
+      {
+        "id": "ye-can",
+        "name": "Youth for Environment and Climate Action Network (YE-CAN)",
+        "description": "Engaging young people in climate action, environmental responsibility and locally grounded approaches to resilience through YE-CAN.",
+        "url": "https://ye-can.org/",
+        "featured": false
+      },
+      {
+        "id": "muryanmu",
+        "name": "Muryanmu (Our Voice)",
+        "description": "Exploring trustworthy civic information, media and information literacy, and meaningful community participation through a civic technology initiative.",
+        "url": "https://muryanmu.org/",
+        "featured": false
+      }
+    ]
+  },
+  "partnerships": {
+    "heading": "Partnerships through YandyTech Community",
+    "intro": "Work delivered by YandyTech Community alongside wider programmes and partners.",
+    "items": [
+      {
+        "id": "jobberman",
+        "name": "Jobberman partnership",
+        "description": "Through YandyTech Community, contributing to accessible soft-skills, entrepreneurship and workplace readiness training for young people seeking economic opportunities.",
+        "url": "https://yandytech.org/jobberman",
+        "featured": false
+      },
+      {
+        "id": "3mtt",
+        "name": "3 Million Technical Talent (3MTT)",
+        "description": "Supporting community engagement and technical learning pathways through YandyTech Community’s work with the 3MTT programme.",
+        "url": "https://yandytech.org/3mtt",
+        "featured": false
+      }
+    ]
+  }
+}

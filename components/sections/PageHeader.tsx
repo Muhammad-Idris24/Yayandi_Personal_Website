@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { Figure } from "@/components/ui/Figure";
-import type { SitePhoto } from "@/lib/site";
+import type { SitePhoto } from "@/lib/content/site";
 
 type Props = { title: string; children?: ReactNode; photo?: SitePhoto };
 

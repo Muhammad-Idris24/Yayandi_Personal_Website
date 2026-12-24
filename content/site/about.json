@@ -1,0 +1,170 @@
+{
+  "seo": {
+    "title": "About",
+    "description": "About Mohammed Bayero Yayandi: a Nigerian development practitioner and entrepreneur working at the intersection of technology, youth development, enterprise and social impact."
+  },
+  "heading": "About",
+  "intro": "Development practitioner, entrepreneur, and founder of YandyTech Community and Navis Green Ltd.",
+  "paragraphs": [
+    "I am a Nigerian development practitioner and entrepreneur working at the intersection of technology, youth development, enterprise and social impact. I founded YandyTech Community in 2018 to help young people and underserved communities access the knowledge, tools and opportunities they need to shape their own futures. I am also the Founder and Chairman of Navis Green Ltd, a diversified Nigerian enterprise developing commercially sustainable solutions across agritech, logistics, sustainability, market expansion, venture development and related business services.",
+    "My experience spans digital transformation, research and data analytics, programme design and implementation, training and facilitation, digital rights and advocacy, peacebuilding and organisational development. I have worked with civil society organisations, public institutions, development partners and grassroots communities to translate ambitious ideas into practical interventions.",
+    "This website is my space to reflect, share lessons from practice, ask difficult questions and connect with people working towards a more inclusive and sustainable future. The views expressed in my personal articles are my own."
+  ],
+  "portrait": {
+    "src": "/images/portrait.jpg",
+    "alt": "Mohammed Bayero Yayandi, smiling with arms folded",
+    "position": "50% 18%"
+  },
+  "journey": {
+    "heading": "My journey and philosophy",
+    "steps": [
+      {
+        "period": "2018",
+        "title": "Why I founded YandyTech Community",
+        "text": "The starting point was access. I founded YandyTech Community to help young people and underserved communities reach the knowledge, tools and opportunities they need to shape their own futures."
+      },
+      {
+        "period": "2019–2025",
+        "title": "Becoming an ecosystem builder",
+        "text": "Alongside YandyTech, I supported disability rights research at Human Rights Watch, advocacy campaigns at Global Citizen, digital economy strategy at Natview and youth peacebuilding training with UNOY. That work brought me together with civil society, public institutions, development partners and grassroots communities."
+      },
+      {
+        "period": "2025",
+        "title": "Why I founded Navis Green",
+        "text": "I founded Navis Green Ltd to develop commercially sustainable solutions across agritech, logistics, sustainability, market expansion and venture development, with a focus on responsible growth and long-term value."
+      }
+    ],
+    "belief": "I believe technology is most meaningful when it solves problems that people actually experience.",
+    "philosophy": "My approach brings together research, community engagement, partnership development and practical experimentation. I am particularly interested in how technology and public-interest innovation can expand economic opportunity, strengthen institutions and support more resilient communities.",
+    "identities": [
+      {
+        "title": "The Institution Builder",
+        "text": "YandyTech Community and Navis Green Ltd."
+      },
+      {
+        "title": "The Ecosystem Builder",
+        "text": "Technology, entrepreneurship, workforce development and innovation."
+      },
+      {
+        "title": "The Development Practitioner",
+        "text": "Economic inclusion, community resilience and sustainable development."
+      },
+      {
+        "title": "The Thought Leader",
+        "text": "Research, public policy, writing, speaking and global engagements."
+      }
+    ]
+  },
+  "experience": {
+    "heading": "Leadership journey and milestones",
+    "items": [
+      {
+        "role": "Founder & Chief Executive Officer",
+        "organisation": "YandyTech Community",
+        "period": "2018–present",
+        "current": true,
+        "text": "Institution building, strategic partnerships, programme leadership, youth development and technology-driven social impact."
+      },
+      {
+        "role": "Founder & Chairman",
+        "organisation": "Navis Green Ltd",
+        "period": "2025–present",
+        "current": true,
+        "text": "Strategic leadership, governance, partnerships and enterprise development across agritech, logistics, sustainability, market expansion, venture development and business solutions."
+      },
+      {
+        "role": "Independent Consultant",
+        "organisation": "International Resilience Evaluation & Governance Systems (IREGS World)",
+        "period": "2026",
+        "current": false,
+        "text": "Digital development, capacity-building frameworks, research, MEL and technology-enabled resilience."
+      },
+      {
+        "role": "Member, Pool of Trainers",
+        "organisation": "United Network of Young Peacebuilders (UNOY)",
+        "period": "2023–2025",
+        "current": false,
+        "text": "Youth peacebuilding training, facilitation and advocacy."
+      },
+      {
+        "role": "Technical Advisor / Digital Transformation Consultant",
+        "organisation": "Natview Technology and Natview Foundation for Technology Innovation",
+        "period": "2022–2023",
+        "current": false,
+        "text": "Digital economy strategy, capacity assessment, stakeholder engagement and staff development."
+      },
+      {
+        "role": "Marketing and Reward Associate / Fellow",
+        "organisation": "Global Citizen",
+        "period": "2021–2022",
+        "current": false,
+        "text": "Advocacy campaigns, digital engagement and programme support."
+      },
+      {
+        "role": "Research Assistant",
+        "organisation": "Human Rights Watch",
+        "period": "2019",
+        "current": false,
+        "text": "Research support, interviews and stakeholder engagement on disability rights."
+      }
+    ]
+  },
+  "education": {
+    "heading": "Education and professional development",
+    "text": "I see learning as a lifelong responsibility, not simply a collection of qualifications.",
+    "items": [
+      {
+        "status": "In progress",
+        "title": "Bachelor of Science in Computer Science",
+        "institution": "Ahmadu Bello University, Zaria (Distance Learning Centre)"
+      },
+      {
+        "status": "Completed",
+        "title": "Higher National Diploma in Mineral and Petroleum Resources Engineering",
+        "institution": "Kaduna Polytechnic"
+      }
+    ]
+  },
+  "recognition": {
+    "heading": "Selected recognition",
+    "awardsHeading": "Awards and selections",
+    "awards": [
+      {
+        "title": "Youth Spotlight Award",
+        "by": "Nigeria Youth SDGs and Oxfam in Nigeria",
+        "year": "2023"
+      },
+      {
+        "title": "Unsung Hero Award",
+        "by": "Aspilos Foundation",
+        "year": "2020"
+      },
+      {
+        "title": "Selected among the 75 Most Inspiring Stories",
+        "by": "British Council Nigeria"
+      }
+    ],
+    "fellowshipsHeading": "Fellowships",
+    "fellowships": ["BeyGOOD Global Citizen Fellow", "UNESCO-APCEIU Fellow", "RiseUp Fellow"],
+    "photo": {
+      "src": "/images/youth-spotlight-award.jpg",
+      "alt": "The Youth Spotlight Award, a glass plaque in a presentation box"
+    }
+  },
+  "biographies": {
+    "heading": "Biography for event organisers",
+    "intro": "Ready-to-use text for programmes, introductions and speaker pages.",
+    "short": "Mohammed Bayero Yayandi is a Nigerian development practitioner, technology and innovation ecosystem builder, Founder and Chief Executive Officer of YandyTech Community, and Founder and Chairman of Navis Green Ltd. His work spans digital transformation, youth economic inclusion, entrepreneurship, sustainable enterprise and community resilience. He has experience in programme design, research, capacity-building, advocacy, partnership development and inclusive innovation, and is pursuing a BSc in Computer Science at Ahmadu Bello University, Zaria.",
+    "oneLine": "Mohammed Bayero Yayandi is a development practitioner and entrepreneur, Founder and CEO of YandyTech Community and Founder and Chairman of Navis Green Ltd, working at the intersection of technology, youth economic inclusion, enterprise and community resilience.",
+    "photo": {
+      "src": "/images/press-headshot.jpg",
+      "alt": "Headshot of Mohammed Bayero Yayandi outdoors, wearing glasses and a patterned cap"
+    }
+  },
+  "mediaKit": {
+    "heading": "Media kit",
+    "text": "Biographies, roles, experience and recognition in one document, with a headshot for programmes and press.",
+    "pdf": "/downloads/mohammed-bayero-yayandi-media-kit.pdf",
+    "headshot": "/images/press-headshot.jpg"
+  }
+}

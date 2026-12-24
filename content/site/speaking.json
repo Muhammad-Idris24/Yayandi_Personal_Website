@@ -1,0 +1,97 @@
+{
+  "seo": {
+    "title": "Speaking & Engagements",
+    "description": "Conferences, panels, workshops and international fellowships of Mohammed Bayero Yayandi, including COP31, COY21 and the Civic Tech Lab. Invite him to speak at your event."
+  },
+  "heading": "Speaking & engagements",
+  "intro": "Keynotes, panel discussions, workshops and practical learning sessions on technology, workforce development, innovation, civic engagement and leadership.",
+  "engagements": {
+    "heading": "Selected engagements",
+    "items": [
+      {
+        "id": "cso-un-dialogue-2026",
+        "event": "CSO–UN Dialogue on Peacebuilding",
+        "date": "14–15 December 2026",
+        "role": "Participant, representing YandyTech Community",
+        "topic": "Peacebuilding",
+        "photo": {
+          "src": "/images/cso-un-dialogue.jpg",
+          "alt": "Mohammed Bayero Yayandi seated in a conference hall behind a #CSODialogueUN sign"
+        }
+      },
+      {
+        "id": "cop31-just-transition",
+        "event": "COP31, Just Transition Pavilion",
+        "date": "14 November 2026",
+        "location": "Antalya, Türkiye",
+        "host": "African Women and Youth Climate Centre (AFRYWOCC)",
+        "role": "Panel speaker, as Founder and Chairman of Navis Green Ltd",
+        "topic": "Just Transition and the Future of Work for Young People: Skills, Inclusion, and Decent Work",
+        "photo": {
+          "src": "/images/cop31-nigeria-pavilion.jpg",
+          "alt": "Mohammed Bayero Yayandi in front of the Nigeria pavilion at COP31",
+          "caption": "At the Nigeria pavilion, COP31."
+        }
+      },
+      {
+        "id": "coy21",
+        "event": "COY21, the 21st Conference of Children and Youth on Climate Change",
+        "date": "2026",
+        "location": "Türkiye",
+        "host": "YOUNGO",
+        "role": "Delegate",
+        "topic": "Youth and climate change",
+        "photo": {
+          "src": "/images/coy21-stage.jpg",
+          "alt": "Mohammed Bayero Yayandi in front of a COY21 conference backdrop"
+        }
+      },
+      {
+        "id": "civic-tech-lab-2026",
+        "event": "Civic Tech Lab: In-Person Convening & Co-Creation Workshop",
+        "date": "4–7 August 2026",
+        "location": "Nairobi, Kenya",
+        "host": "Digital Democracy Initiative",
+        "role": "Participant",
+        "topic": "Co-creating civic technology for inclusive participation",
+        "photo": {
+          "src": "/images/civic-tech-lab-nairobi.jpg",
+          "alt": "Mohammed Bayero Yayandi standing beside a Civic Tech Lab banner"
+        }
+      },
+      {
+        "id": "yandytech-community-fest-2026",
+        "event": "YandyTech Community Fest 2026",
+        "date": "2026",
+        "host": "YandyTech Community",
+        "role": "On-stage conversation, as Founder and CEO",
+        "photo": {
+          "src": "/images/yandytech-community-fest.jpg",
+          "alt": "Mohammed Bayero Yayandi seated on an outdoor stage in conversation with a host"
+        },
+        "link": {
+          "label": "About the festival",
+          "href": "https://yandytech.org/festival/"
+        }
+      }
+    ]
+  },
+  "training": {
+    "heading": "Facilitation and fellowships",
+    "facilitationHeading": "Facilitation",
+    "facilitation": [
+      {
+        "role": "Member, Pool of Trainers",
+        "organisation": "United Network of Young Peacebuilders (UNOY)",
+        "period": "2023–2025",
+        "text": "Youth peacebuilding training, facilitation and advocacy."
+      }
+    ],
+    "fellowshipsHeading": "Fellowships"
+  },
+  "invitation": {
+    "heading": "Invite me to speak",
+    "text": "Tell me about your event, the audience, the date and the topic you have in mind.",
+    "button": "Invite me to speak"
+  }
+}

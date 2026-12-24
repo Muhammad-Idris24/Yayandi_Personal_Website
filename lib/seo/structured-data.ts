@@ -1,5 +1,6 @@
 import type { Post } from "@/lib/content/posts";
 import { postPath } from "@/lib/content/format";
+import { about, home, settings } from "@/lib/content/site";
 import { site } from "@/lib/site";
 import { absoluteUrl } from "./metadata";
 
@@ -15,24 +16,19 @@ export function personSchema() {
   return {
     "@type": "Person",
     "@id": PERSON_ID,
-    name: site.name,
+    name: settings.name,
     url: absoluteUrl("/"),
-    description:
-      "Nigerian entrepreneur, development practitioner and technology ecosystem builder, Founder and CEO of YandyTech Community and Founder and Chairman of Navis Green Ltd.",
+    description: settings.searchProfile.description,
     nationality: { "@type": "Country", name: "Nigeria" },
-    jobTitle: ["Founder and Chief Executive Officer", "Founder and Chairman"],
-    worksFor: [
-      { "@type": "Organization", name: "YandyTech Community", url: "https://yandytech.org/" },
-      { "@type": "Organization", name: "Navis Green Ltd", url: "https://navisgreen.com" },
-    ],
-    knowsAbout: [
-      "Technology ecosystem building",
-      "Workforce development",
-      "Social entrepreneurship",
-      "Sustainable development",
-    ],
-    sameAs: [site.linkedin],
-    ...(site.portrait ? { image: absoluteUrl(site.portrait.src) } : {}),
+    jobTitle: settings.searchProfile.roles.map((role) => role.title),
+    worksFor: settings.searchProfile.roles.map((role) => ({
+      "@type": "Organization",
+      name: role.organisation,
+      url: role.url,
+    })),
+    knowsAbout: settings.searchProfile.expertise,
+    sameAs: [settings.linkedin],
+    image: absoluteUrl(about.portrait.src),
   };
 }
 
@@ -43,7 +39,7 @@ export function profilePageSchema() {
     "@type": "ProfilePage",
     "@id": `${absoluteUrl("/about")}#profile`,
     url: absoluteUrl("/about"),
-    name: `About ${site.name}`,
+    name: `About ${settings.name}`,
     inLanguage: site.language,
     isPartOf: { "@id": WEBSITE_ID },
     // The full Person record is in the site-wide graph (app/layout.tsx); this points to it.
@@ -56,8 +52,8 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     url: absoluteUrl("/"),
-    name: site.name,
-    description: site.description,
+    name: settings.name,
+    description: home.seo.description,
     inLanguage: site.language,
     publisher: { "@id": PERSON_ID },
   };

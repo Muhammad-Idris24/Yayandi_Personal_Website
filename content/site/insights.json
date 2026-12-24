@@ -1,0 +1,17 @@
+{
+  "seo": {
+    "title": "Insights",
+    "description": "Ideas and perspectives from Mohammed Bayero Yayandi: reflections from practice on technology, economic inclusion, community resilience and leadership."
+  },
+  "heading": "Ideas & perspectives",
+  "intro": "Reflections from practice on technology, economic inclusion, community resilience and leadership.",
+  "photo": {
+    "src": "/images/cso-dialogue-desk.jpg",
+    "alt": "Mohammed Bayero Yayandi at a conference desk with a laptop"
+  },
+  "readAllLabel": "Read all insights",
+  "empty": {
+    "heading": "The first articles are being prepared.",
+    "text": "New writing will appear here once it is published. Until then, you can explore [selected work](/work) or [get in touch](/contact)."
+  }
+}

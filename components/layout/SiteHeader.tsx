@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { site } from "@/lib/site";
+import { navigation, settings } from "@/lib/content/site";
 import { MobileNavigation } from "./MobileNavigation";
 import { NavLinks } from "./NavLinks";
 
@@ -11,20 +11,20 @@ export function SiteHeader() {
       <Container className="flex min-h-[4.25rem] items-center justify-between gap-6 md:min-h-20">
         <Link
           href="/"
-          aria-label={`${site.name} — home`}
+          aria-label={`${settings.name} — home`}
           className="text-[1.0625rem] font-semibold leading-none tracking-[-0.015em] text-white sm:text-[1.125rem]"
         >
           <span aria-hidden="true" className="xs:hidden">
-            M. B. Yayandi
+            {settings.mobileName}
           </span>
           <span aria-hidden="true" className="hidden xs:inline">
-            {site.name}
+            {settings.name}
           </span>
         </Link>
         <nav aria-label="Primary" className="hidden lg:block">
-          <NavLinks />
+          <NavLinks items={navigation} />
         </nav>
-        <MobileNavigation />
+        <MobileNavigation items={navigation} />
       </Container>
     </header>
   );

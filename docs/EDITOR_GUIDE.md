@@ -1,16 +1,20 @@
 # Yayandi's Publishing Guide
 
-This guide explains how to write and publish articles in the **Insights** section of yayandi.com
-using Pages CMS. You do not need to touch code or GitHub.
+This guide explains how to edit yayandi.com using Pages CMS: the articles in the **Insights** section
+(sections 1 to 6) and the text and photos of every other page (section 7). You do not need to touch
+code or GitHub.
 
 > The button and field names below match the site's configuration. Pages CMS occasionally changes
 > the wording of its own buttons, so a label may differ slightly from what you see here.
 
 ## The one rule to remember
 
-**Saving is not publishing.** An article appears on the website only when the **Draft** switch is
+**For articles, saving is not publishing.** An article appears on the website only when the **Draft** switch is
 **off** and you have saved. While Draft is on, you can save as often as you like and nothing shows
 on the public site.
+
+**For pages, saving is publishing.** Pages have no Draft switch: a saved change is live after two to
+three minutes.
 
 ## 1. Sign in
 
@@ -79,15 +83,54 @@ few minutes. For a significant change, set **Updated Date** so readers can see i
   one; ask the site maintainer if a file must be removed completely.
 - Pasting in HTML code does not work; it is removed for safety. Use the editor's own formatting.
 
-## 7. If something goes wrong
+## 7. Edit the pages
 
-| What you see                                     | What to do                                                                                                                              |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| The article is not on the site after ten minutes | Check that Draft is off and that you saved. If it still does not appear, contact the site maintainer — a required field may be invalid. |
-| An image is missing on the live article          | It was probably linked from another website. Upload it through the editor instead.                                                      |
-| You changed or overwrote something by mistake    | Contact the site maintainer promptly. Every save is recorded, so earlier versions can be restored.                                      |
+Each page has its own entry in the menu on the left:
 
-## 8. A note on voice
+| Entry                      | What you can change there                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home Page**              | Opening text, buttons and photo, impact figures, areas of work, engagement photos, affiliations                                               |
+| **About**                  | Biography, portrait, journey, experience, education, awards, fellowships, media kit                                                           |
+| **My Work**                | Organisations, programmes, partnerships and case studies                                                                                      |
+| **Speaking & Engagements** | Engagements with their photos, facilitation roles, the invitation to speak                                                                    |
+| **Insights Page**          | The heading, introduction and photo above the articles                                                                                        |
+| **Contact**                | Introduction, photo, types of enquiry, collaboration areas                                                                                    |
+| **Privacy**                | The privacy notice                                                                                                                            |
+| **Site Settings**          | Name, email addresses, LinkedIn, menu labels, footer, the green invitation band, the image shown when a link is shared, search-engine profile |
+
+1. Open the entry, make your change and select **Save**.
+2. Wait two to three minutes, then check the page on yayandi.com.
+
+Good to know:
+
+- **Lists** (engagements, roles, awards and so on) can be added to, reordered and shortened. New
+  engagements and roles go at the top.
+- **Impact figures** have a **Show on the Website** switch. Keep it off until the figure is confirmed.
+- **The Home page list "From ideas to practice"** is filled from My Work. Switch on **Show on the
+  Home Page** for an entry to add it.
+- **Fellowships** are edited once, in About, and also appear on Speaking & Engagements.
+- **Some facts appear in more than one place.** The Jobberman figure is in Home Page and in My Work.
+  Your roles are in the biographies, the experience list and the search descriptions. Change them all.
+- **Photos:** choose or upload them in **Site Photos**. Resize to about 2000 pixels wide and under
+  2 MB, and use each photo on one page only. Photos straight from a phone can contain the location
+  where they were taken, so remove it before uploading.
+- **Do not delete a file in Site Photos or Downloads** unless you are sure no page uses it. The
+  website cannot update while a photo is missing.
+- **The media kit PDF does not change by itself.** After changing a biography or role, ask the site
+  maintainer for a new one, then upload it in About.
+- The page addresses, colours, layout, the words on the enquiry form and small labels such as "The
+  challenge" are part of the design. Ask the site maintainer to change those.
+
+## 8. If something goes wrong
+
+| What you see                                     | What to do                                                                                                                                                                           |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The article is not on the site after ten minutes | Check that Draft is off and that you saved. If it still does not appear, contact the site maintainer — a required field may be invalid.                                              |
+| A page change is not live after ten minutes      | Something in the form could not be used, for example a deleted photo. The website keeps showing the previous version. Undo the last change and save, or contact the site maintainer. |
+| An image is missing on the live article          | It was probably linked from another website. Upload it through the editor instead.                                                                                                   |
+| You changed or overwrote something by mistake    | Contact the site maintainer promptly. Every save is recorded, so earlier versions can be restored.                                                                                   |
+
+## 9. A note on voice
 
 This is your personal website. Where an article touches on YandyTech Community, Navis Green Ltd or
 a partner organisation, make clear whether you are giving your own view or the organisation's

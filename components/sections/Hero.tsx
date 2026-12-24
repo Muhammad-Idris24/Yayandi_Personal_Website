@@ -2,15 +2,16 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GoldStroke } from "@/components/ui/GoldStroke";
 import { OptimisedImage } from "@/components/ui/OptimisedImage";
-import { home, photos } from "@/lib/site";
+import { home } from "@/lib/content/site";
 
 /**
  * Home page opening.
- * Text on Deep Ash at the left, the hero photograph (`photos.hero` in lib/site.ts) filling the right
+ * Text on Deep Ash at the left, the hero photograph (`hero.photo` in content/site/home.json) filling the right
  * side behind a diagonal edge. On phones and tablets the photograph sits below the text.
  */
 export function Hero() {
-  const portrait = photos.hero;
+  const { hero } = home;
+  const portrait = hero.photo;
   return (
     <section className="on-dark relative isolate overflow-hidden bg-ash text-white">
       <GoldStroke
@@ -48,31 +49,23 @@ export function Hero() {
           }`}
         >
           <span aria-hidden="true" className="block h-1 w-8 rounded-full bg-gold" />
-          <p className="mt-5 font-display text-base font-bold uppercase tracking-[0.08em]">
-            {home.name}
-          </p>
-          <p className="mt-1.5 text-[0.8125rem] font-medium uppercase leading-relaxed tracking-[0.06em] text-gold">
-            {home.roles.join(" · ")}
+          <p className="mt-5 text-[0.8125rem] font-medium uppercase leading-relaxed tracking-[0.06em] text-gold">
+            {hero.roles.join(" · ")}
           </p>
           <h1 className="display-lg mt-4">
-            {home.headline.map((line) => (
+            {hero.headline.map((line) => (
               <span key={line} className="sm:block">
                 {line}{" "}
               </span>
             ))}
           </h1>
-          <p className="lead justified mt-5 max-w-[36rem] text-[#e4e6e6]">{home.intro}</p>
+          <p className="lead justified mt-5 max-w-[36rem] text-[#e4e6e6]">{hero.intro}</p>
           <div className="mt-6 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
-            <Button href={home.primaryCta.href}>{home.primaryCta.label}</Button>
-            <Button href={home.secondaryCta.href} variant="outline-light">
-              {home.secondaryCta.label}
+            <Button href={hero.primaryButton.href}>{hero.primaryButton.label}</Button>
+            <Button href={hero.secondaryButton.href} variant="outline-light">
+              {hero.secondaryButton.label}
             </Button>
           </div>
-          <ul className="mt-6 flex flex-col gap-1 text-[0.9375rem] text-mist">
-            {home.positions.map((position) => (
-              <li key={position}>{position}</li>
-            ))}
-          </ul>
         </div>
       </Container>
 

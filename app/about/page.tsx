@@ -12,38 +12,25 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { profilePageSchema } from "@/lib/seo/structured-data";
-import {
-  aboutParagraphs,
-  biographies,
-  education,
-  experience,
-  mediaKit,
-  photos,
-  site,
-} from "@/lib/site";
+import { about } from "@/lib/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
-  description:
-    "About Mohammed Bayero Yayandi: a Nigerian development practitioner and entrepreneur working at the intersection of technology, youth development, enterprise and social impact.",
+  ...about.seo,
   path: "/about",
   type: "profile",
 });
 
 export default function AboutPage() {
-  const [opening, ...rest] = aboutParagraphs;
-  const portrait = site.portrait;
+  const [opening, ...rest] = about.paragraphs;
+  const { portrait, education, recognition, biographies, mediaKit } = about;
   return (
     <>
       <JsonLd data={profilePageSchema()} />
-      <PageHeader title="About">
-        Development practitioner, entrepreneur, and founder of YandyTech Community and Navis Green
-        Ltd.
-      </PageHeader>
+      <PageHeader title={about.heading}>{about.intro}</PageHeader>
 
       <section aria-label="Biography" className="bg-white">
         <Container className="grid gap-8 py-10 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
-          <div className={portrait ? "lg:col-span-7" : "lg:col-span-8 lg:col-start-3"}>
+          <div className="lg:col-span-7">
             <p className="justified text-base font-medium">{opening}</p>
             <div className="mt-5 space-y-4 text-base leading-[1.75] text-[#2c3033]">
               {rest.map((paragraph) => (
@@ -53,16 +40,14 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-          {portrait ? (
-            <Figure
-              photo={portrait}
-              aspect="aspect-[4/5]"
-              sizes="(min-width: 1024px) 36vw, 92vw"
-              quality={90}
-              priority
-              className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
-            />
-          ) : null}
+          <Figure
+            photo={portrait}
+            aspect="aspect-[4/5]"
+            sizes="(min-width: 1024px) 36vw, 92vw"
+            quality={90}
+            priority
+            className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
+          />
         </Container>
       </section>
 
@@ -70,9 +55,9 @@ export default function AboutPage() {
 
       <section aria-labelledby="experience-heading" className="border-t border-line bg-ivory">
         <Container className="py-10 sm:py-12 lg:py-16">
-          <SectionHeading id="experience-heading" title="Leadership journey and milestones" />
+          <SectionHeading id="experience-heading" title={about.experience.heading} />
           <div className="mt-6 md:mt-8">
-            <ExperienceTimeline items={experience} />
+            <ExperienceTimeline items={about.experience.items} />
           </div>
         </Container>
       </section>
@@ -81,7 +66,7 @@ export default function AboutPage() {
         <Container className="grid gap-6 py-10 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
           <SectionHeading
             id="education-heading"
-            title="Education and professional development"
+            title={education.heading}
             className="lg:col-span-5"
           >
             {education.text}
@@ -101,13 +86,13 @@ export default function AboutPage() {
       <section aria-labelledby="recognition-heading" className="on-dark bg-ash text-white">
         <Container className="grid gap-8 py-10 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
           <div className="lg:col-span-8">
-            <SectionHeading id="recognition-heading" title="Selected recognition" />
+            <SectionHeading id="recognition-heading" title={recognition.heading} />
             <div className="mt-6 md:mt-8">
               <RecognitionList />
             </div>
           </div>
           <Figure
-            photo={photos.award}
+            photo={recognition.photo}
             aspect="aspect-[4/5]"
             sizes="(min-width: 1024px) 28vw, 70vw"
             className="mx-auto w-full max-w-xs lg:col-span-4 lg:max-w-none"
@@ -117,12 +102,12 @@ export default function AboutPage() {
 
       <section aria-labelledby="bio-heading" className="bg-white">
         <Container className="py-10 sm:py-12 lg:py-16">
-          <SectionHeading id="bio-heading" title="Biography for event organisers">
-            Ready-to-use text for programmes, introductions and speaker pages.
+          <SectionHeading id="bio-heading" title={biographies.heading}>
+            {biographies.intro}
           </SectionHeading>
           <div className="mt-6 grid gap-8 md:mt-8 md:grid-cols-12 md:gap-8 lg:gap-12">
             <Figure
-              photo={photos.press}
+              photo={biographies.photo}
               aspect="aspect-[4/5]"
               sizes="(min-width: 768px) 24vw, 60vw"
               className="mx-auto w-full max-w-[16rem] md:col-span-3 md:max-w-none"
@@ -143,11 +128,8 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="mt-8 border-t border-line pt-6">
-            <h3 className="display-sm">Media kit</h3>
-            <p className="mt-2 max-w-[40rem] text-[#3d4245]">
-              Biographies, roles, experience and recognition in one document, with a headshot for
-              programmes and press.
-            </p>
+            <h3 className="display-sm">{mediaKit.heading}</h3>
+            <p className="mt-2 max-w-[40rem] text-[#3d4245]">{mediaKit.text}</p>
             <div className="mt-4 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
               <Button href={mediaKit.pdf} download>
                 Download media kit (PDF)

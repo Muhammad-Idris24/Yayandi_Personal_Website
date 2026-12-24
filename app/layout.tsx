@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { defaultSocialImage, rssAlternate } from "@/lib/seo/metadata";
 import { siteGraph } from "@/lib/seo/structured-data";
+import { home, settings } from "@/lib/content/site";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -24,25 +25,25 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s — ${site.name}` },
-  description: site.description,
-  applicationName: site.name,
-  authors: [{ name: site.name, url: site.url }],
-  creator: site.name,
+  title: { default: home.seo.title, template: `%s — ${settings.name}` },
+  description: home.seo.description,
+  applicationName: settings.name,
+  authors: [{ name: settings.name, url: site.url }],
+  creator: settings.name,
   // Canonical URLs are set per page (lib/seo/metadata.ts) so error pages never inherit one.
   alternates: { types: rssAlternate },
   openGraph: {
     type: "website",
-    siteName: site.name,
-    title: site.title,
-    description: site.description,
+    siteName: settings.name,
+    title: home.seo.title,
+    description: home.seo.description,
     locale: site.locale,
     images: [defaultSocialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: site.title,
-    description: site.description,
+    title: home.seo.title,
+    description: home.seo.description,
     images: [defaultSocialImage],
   },
   robots: { index: true, follow: true },

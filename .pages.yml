@@ -1,16 +1,104 @@
 # Pages CMS configuration for yayandi.com
 # Docs: https://pagescms.org/docs/configuration/
 #
-# This file controls what the editor can see and change. Only the Blog Posts collection and the
-# uploads folder are exposed; source code, navigation and site settings are not editable here.
-# Keep the category list in sync with `categories` in lib/site.ts.
+# This file controls what the editor can see and change: the articles (content/posts), the text and
+# photos of every page (content/site) and the files they use. Source code and design are not editable.
+#
+# - The page forms must match the readers in lib/content/site.ts; a test compares them.
+# - Keep the article categories in sync with `categories` in lib/site.ts.
+# - Deleting and renaming are switched off to protect published addresses and pages. A developer can
+#   still remove a file through GitHub.
 
 media:
-  input: public/uploads
-  output: /uploads
-  rename: safe
-  maxsize: 2MB
-  extensions: [jpg, jpeg, png, webp, avif]
+  - name: uploads
+    label: Article Images
+    input: public/uploads
+    output: /uploads
+    rename: safe
+    maxsize: 2MB
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - avif
+  - name: images
+    label: Site Photos
+    input: public/images
+    output: /images
+    rename: safe
+    maxsize: 2MB
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - avif
+  - name: downloads
+    label: Downloads
+    input: public/downloads
+    output: /downloads
+    rename: safe
+    maxsize: 5MB
+    extensions:
+      - pdf
+
+components:
+  seo:
+    label: Search Result
+    type: object
+    description: How this page appears in Google and in the browser tab.
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: description
+        label: Page Description
+        type: text
+        required: true
+        description: One or two sentences, about 160 characters.
+  link:
+    type: object
+    fields:
+      - name: label
+        label: Text
+        type: string
+        required: true
+      - name: href
+        label: Address
+        type: string
+        required: true
+        description: Start with / for a page on this site, for example **/work**, or https:// for another website.
+        pattern:
+          regex: ^(/|https://)\S*$
+          message: Start with / or https://
+  photo:
+    type: object
+    fields:
+      - name: src
+        label: Photo
+        type: image
+        required: true
+        description: Landscape or portrait, up to 2 MB. Use each photo on one page only.
+        options:
+          media: images
+      - name: alt
+        label: Photo Description
+        type: string
+        required: true
+        description: Describe the photo for readers who cannot see it.
+      - name: caption
+        label: Caption
+        type: string
+        description: Optional. Shown under the photo. State only what is confirmed.
+      - name: position
+        label: Focus Point
+        type: string
+        description: "Optional. Which part of the photo to keep when it is cropped: left-to-right %, then top-to-bottom %. For example **50% 20%** keeps the top centre."
+        pattern:
+          regex: ^(\d{1,3}% \d{1,3}%)?$
+          message: Use two percentages, for example 50% 30%
 
 content:
   - name: posts
@@ -21,16 +109,23 @@ content:
     subfolders: false
     create:
       label: Write a New Article
-    # Deleting and renaming are switched off in the CMS to protect published URLs.
-    # A developer can still remove a file through GitHub if it is ever needed.
     operations:
       rename: false
       delete: false
     view:
-      fields: [title, category, date, draft]
+      fields:
+        - title
+        - category
+        - date
+        - draft
       primary: title
-      sort: [date, title]
-      search: [title, excerpt, tags]
+      sort:
+        - date
+        - title
+      search:
+        - title
+        - excerpt
+        - tags
       default:
         sort: date
         order: desc
@@ -45,7 +140,7 @@ content:
         required: true
         description: "The article's web address: yayandi.com/insights/**your-slug**. Lowercase letters, numbers and hyphens only. Do not change it after the article is published."
         pattern:
-          regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+          regex: ^[a-z0-9]+(-[a-z0-9]+)*$
           message: Use lowercase letters, numbers and single hyphens only, for example building-digital-skills
       - name: date
         label: Publication Date
@@ -68,7 +163,7 @@ content:
       - name: cover
         label: Featured Image
         type: image
-        description: "Optional but recommended. Landscape, about 1600 × 900 pixels, WebP or JPEG, under 400 KB."
+        description: Optional but recommended. Landscape, about 1600 × 900 pixels, WebP or JPEG, under 400 KB.
       - name: cover_alt
         label: Featured Image Description
         type: string
@@ -109,3 +204,1219 @@ content:
         label: Article Content
         type: rich-text
         required: true
+  - name: home
+    label: Home Page
+    icon: house
+    type: file
+    path: content/site/home.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: hero
+        label: Opening Section
+        type: object
+        required: true
+        fields:
+          - name: roles
+            label: Roles
+            type: string
+            required: true
+            description: The small gold line above the headline.
+            list:
+              min: 1
+          - name: headline
+            label: Headline
+            type: string
+            required: true
+            description: One entry per line. Keep each line short.
+            list:
+              min: 1
+          - name: intro
+            label: Introduction
+            type: text
+            required: true
+          - name: primaryButton
+            label: First Button
+            component: link
+            required: true
+          - name: secondaryButton
+            label: Second Button
+            component: link
+            required: true
+          - name: photo
+            label: Photo
+            component: photo
+            required: true
+      - name: impact
+        label: Impact Figures
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: figures
+            label: Figures
+            type: object
+            description: Three figures look best.
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{value} — {label}"
+            fields:
+              - name: value
+                label: Figure
+                type: string
+                required: true
+              - name: label
+                label: What It Measures
+                type: string
+                required: true
+                description: Include the period, for example 2025 to date.
+              - name: confirmed
+                label: Show on the Website
+                type: boolean
+                default: false
+                description: Switch on only when the figure is confirmed and has a source.
+      - name: areas
+        label: Areas of Work
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Areas
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+      - name: practice
+        label: From Ideas to Practice
+        type: object
+        required: true
+        description: "The entries come from My Work: switch on **Show on the Home Page** there."
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Introduction
+            type: text
+            required: true
+          - name: linkLabel
+            label: Link Text
+            type: string
+            required: true
+      - name: engagements
+        label: Engagement Photos
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: linkLabel
+            label: Link Text
+            type: string
+            required: true
+          - name: photos
+            label: Photos
+            type: object
+            required: true
+            description: Three photos fill one row.
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{caption}"
+            fields:
+              - name: src
+                label: Photo
+                type: image
+                required: true
+                description: Landscape or portrait, up to 2 MB. Use each photo on one page only.
+                options:
+                  media: images
+              - name: alt
+                label: Photo Description
+                type: string
+                required: true
+                description: Describe the photo for readers who cannot see it.
+              - name: caption
+                label: Caption
+                type: string
+                description: Optional. Shown under the photo. State only what is confirmed.
+              - name: position
+                label: Focus Point
+                type: string
+                description: "Optional. Which part of the photo to keep when it is cropped: left-to-right %, then top-to-bottom %. For example **50% 20%** keeps the top centre."
+                pattern:
+                  regex: ^(\d{1,3}% \d{1,3}%)?$
+                  message: Use two percentages, for example 50% 30%
+      - name: affiliations
+        label: Affiliations
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Introduction
+            type: text
+            required: true
+          - name: items
+            label: Institutions
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                label: Institution
+                type: string
+                required: true
+              - name: relationship
+                label: Relationship
+                type: string
+                required: true
+                description: The exact relationship and years. Do not call an institution a partner unless it is one.
+      - name: seo
+        component: seo
+        required: true
+  - name: about
+    label: About
+    icon: user
+    type: file
+    path: content/site/about.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        type: text
+        required: true
+      - name: portrait
+        label: Portrait
+        component: photo
+        required: true
+      - name: paragraphs
+        label: Biography Paragraphs
+        type: text
+        required: true
+        list:
+          min: 1
+      - name: journey
+        label: Journey and Philosophy
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: steps
+            label: Milestones
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{period}: {title}"
+            fields:
+              - name: period
+                label: Period
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+          - name: belief
+            label: Belief
+            type: text
+            required: true
+            description: Shown as a quotation.
+          - name: philosophy
+            label: Philosophy
+            type: text
+            required: true
+          - name: identities
+            label: Identities
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+      - name: experience
+        label: Professional Experience
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Roles
+            type: object
+            required: true
+            description: Newest first.
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{role}, {organisation}"
+            fields:
+              - name: role
+                label: Role
+                type: string
+                required: true
+              - name: organisation
+                label: Organisation
+                type: string
+                required: true
+              - name: period
+                label: Period
+                type: string
+                required: true
+              - name: current
+                label: Current Role
+                type: boolean
+                default: false
+                description: Adds the Current role label.
+              - name: text
+                label: Summary
+                type: text
+                required: true
+      - name: education
+        label: Education
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Introduction
+            type: text
+            required: true
+          - name: items
+            label: Qualifications
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: status
+                label: Status
+                type: string
+                required: true
+                description: For example In progress or Completed.
+              - name: title
+                label: Qualification
+                type: string
+                required: true
+              - name: institution
+                label: Institution
+                type: string
+                required: true
+      - name: recognition
+        label: Recognition
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: awardsHeading
+            label: Awards Heading
+            type: string
+            required: true
+          - name: awards
+            label: Awards
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Award
+                type: string
+                required: true
+              - name: by
+                label: Awarded By
+                type: string
+                required: true
+              - name: year
+                label: Year
+                type: string
+                description: Optional.
+          - name: fellowshipsHeading
+            label: Fellowships Heading
+            type: string
+            required: true
+          - name: fellowships
+            label: Fellowships
+            type: string
+            required: true
+            description: Also shown on Speaking & Engagements.
+            list:
+              min: 1
+          - name: photo
+            label: Photo
+            component: photo
+            required: true
+      - name: biographies
+        label: Biography for Event Organisers
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Introduction
+            type: text
+            required: true
+          - name: short
+            label: Short Biography
+            type: text
+            required: true
+          - name: oneLine
+            label: One-line Biography
+            type: text
+            required: true
+          - name: photo
+            label: Photo
+            component: photo
+            required: true
+      - name: mediaKit
+        label: Media Kit
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+          - name: pdf
+            label: Media Kit PDF
+            type: file
+            required: true
+            description: The PDF does not update by itself. Upload a new one if the biography or roles change.
+            options:
+              media: downloads
+          - name: headshot
+            label: Headshot to Download
+            type: image
+            required: true
+            options:
+              media: images
+      - name: seo
+        component: seo
+        required: true
+  - name: work
+    label: My Work
+    icon: briefcase
+    type: file
+    path: content/site/work.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        type: text
+        required: true
+      - name: founded
+        label: Organisations I Founded
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Introduction
+            type: text
+            required: true
+          - name: items
+            label: Entries
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: id
+                label: ID
+                type: string
+                hidden: true
+              - name: name
+                label: Name
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: role
+                label: My Role
+                type: text
+                description: Optional.
+              - name: url
+                label: Website
+                type: string
+                required: true
+                pattern:
+                  regex: ^https://\S+$
+                  message: Use a full address starting with https://
+              - name: featured
+                label: Show on the Home Page
+                type: boolean
+                default: false
+                description: Adds this entry to the Home page list.
+              - name: homeSummary
+                label: Home Page Summary
+                type: text
+                description: Optional. A shorter sentence for the Home page. Leave empty to use the description.
+      - name: caseStudies
+        label: Case Studies
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: id
+            label: ID
+            type: string
+            hidden: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: themes
+            label: Themes
+            type: string
+            required: true
+            list:
+              min: 1
+          - name: figure
+            label: Main Figure
+            type: object
+            required: true
+            fields:
+              - name: value
+                label: Figure
+                type: string
+                required: true
+              - name: label
+                label: What It Measures
+                type: string
+                required: true
+          - name: intro
+            label: Introduction
+            type: text
+            required: true
+          - name: challenge
+            label: The Challenge
+            type: text
+            required: true
+          - name: contribution
+            label: My Contribution
+            type: text
+            required: true
+          - name: results
+            label: Results
+            type: text
+            required: true
+            description: Confirmed results only, each with its period.
+            list:
+              min: 1
+          - name: lessons
+            label: Lessons Learned
+            type: text
+            description: Optional. Hidden while empty.
+          - name: source
+            label: Source of the Results
+            type: text
+            required: true
+          - name: link
+            label: Link (optional)
+            component: link
+      - name: initiatives
+        label: Programmes and Initiatives
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Introduction
+            type: text
+            required: true
+          - name: items
+            label: Entries
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: id
+                label: ID
+                type: string
+                hidden: true
+              - name: name
+                label: Name
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: role
+                label: My Role
+                type: text
+                description: Optional.
+              - name: url
+                label: Website
+                type: string
+                required: true
+                pattern:
+                  regex: ^https://\S+$
+                  message: Use a full address starting with https://
+              - name: featured
+                label: Show on the Home Page
+                type: boolean
+                default: false
+                description: Adds this entry to the Home page list.
+              - name: homeSummary
+                label: Home Page Summary
+                type: text
+                description: Optional. A shorter sentence for the Home page. Leave empty to use the description.
+      - name: partnerships
+        label: Partnerships
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Introduction
+            type: text
+            required: true
+          - name: items
+            label: Entries
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: id
+                label: ID
+                type: string
+                hidden: true
+              - name: name
+                label: Name
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: role
+                label: My Role
+                type: text
+                description: Optional.
+              - name: url
+                label: Website
+                type: string
+                required: true
+                pattern:
+                  regex: ^https://\S+$
+                  message: Use a full address starting with https://
+              - name: featured
+                label: Show on the Home Page
+                type: boolean
+                default: false
+                description: Adds this entry to the Home page list.
+              - name: homeSummary
+                label: Home Page Summary
+                type: text
+                description: Optional. A shorter sentence for the Home page. Leave empty to use the description.
+      - name: seo
+        component: seo
+        required: true
+  - name: speaking
+    label: Speaking & Engagements
+    icon: mic
+    type: file
+    path: content/site/speaking.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        type: text
+        required: true
+      - name: engagements
+        label: Engagements
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Engagements
+            type: object
+            required: true
+            description: Newest first. Leave out any detail that is not known.
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{event}"
+            fields:
+              - name: id
+                label: ID
+                type: string
+                hidden: true
+              - name: event
+                label: Event
+                type: string
+                required: true
+              - name: date
+                label: Date
+                type: string
+                required: true
+              - name: location
+                label: Location
+                type: string
+                description: Optional.
+              - name: host
+                label: Host
+                type: string
+                description: Optional.
+              - name: role
+                label: My Role
+                type: string
+                required: true
+              - name: topic
+                label: Topic
+                type: text
+                description: Optional.
+              - name: photo
+                label: Photo
+                component: photo
+                required: true
+              - name: link
+                label: Link (optional)
+                component: link
+      - name: training
+        label: Facilitation and Fellowships
+        type: object
+        required: true
+        description: The fellowships themselves are edited in About.
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: facilitationHeading
+            label: Facilitation Heading
+            type: string
+            required: true
+          - name: facilitation
+            label: Facilitation Roles
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{role}"
+            fields:
+              - name: role
+                label: Role
+                type: string
+                required: true
+              - name: organisation
+                label: Organisation
+                type: string
+                required: true
+              - name: period
+                label: Period
+                type: string
+                required: true
+              - name: text
+                label: Summary
+                type: text
+                required: true
+          - name: fellowshipsHeading
+            label: Fellowships Heading
+            type: string
+            required: true
+      - name: invitation
+        label: Speaking Invitation
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+          - name: button
+            label: Button Text
+            type: string
+            required: true
+      - name: seo
+        component: seo
+        required: true
+  - name: insights
+    label: Insights Page
+    icon: newspaper
+    type: file
+    path: content/site/insights.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        type: text
+        required: true
+      - name: photo
+        label: Photo
+        component: photo
+        required: true
+      - name: readAllLabel
+        label: Home Page Link Text
+        type: string
+        required: true
+      - name: empty
+        label: When No Article Is Published
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+            description: Links can be written as **[text](address)**.
+      - name: seo
+        component: seo
+        required: true
+  - name: contact
+    label: Contact
+    icon: mail
+    type: file
+    path: content/site/contact.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        type: text
+        required: true
+      - name: photo
+        label: Photo
+        component: photo
+        required: true
+      - name: reach
+        label: Get in Touch
+        type: object
+        required: true
+        description: Email addresses and LinkedIn are edited in Site Settings.
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+      - name: enquiry
+        label: Enquiry Form
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+          - name: types
+            label: Types of Enquiry
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - name: id
+                label: ID
+                type: string
+                hidden: true
+              - name: label
+                label: Label
+                type: string
+                required: true
+      - name: collaboration
+        label: Collaboration
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Areas
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+      - name: seo
+        component: seo
+        required: true
+  - name: privacy
+    label: Privacy
+    icon: shield
+    type: file
+    path: content/site/privacy.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        type: text
+        required: true
+      - name: sections
+        label: Sections
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{heading}"
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+            description: Links can be written as **[text](address)**. Leave an empty line between paragraphs. This page must stay accurate.
+      - name: seo
+        component: seo
+        required: true
+  - name: settings
+    label: Site Settings
+    icon: settings
+    type: file
+    path: content/site/settings.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: name
+        label: Full Name
+        type: string
+        required: true
+      - name: shortName
+        label: Short Name
+        type: string
+        required: true
+        description: Used when the site is saved to a phone's home screen.
+      - name: mobileName
+        label: Name on Small Phones
+        type: string
+        required: true
+        description: Shown at the top of the page on narrow screens.
+      - name: tagline
+        label: Tagline
+        type: string
+        required: true
+        description: Shown in the footer. No full stop.
+      - name: emails
+        label: Email Addresses
+        type: string
+        required: true
+        description: The first address receives messages from the enquiry form. The Privacy page also mentions it.
+        list:
+          min: 1
+      - name: linkedin
+        label: LinkedIn Address
+        type: string
+        required: true
+        pattern:
+          regex: ^https://\S+$
+          message: Use a full address starting with https://
+      - name: menu
+        label: Menu Labels
+        type: object
+        required: true
+        fields:
+          - name: home
+            label: Home
+            type: string
+            required: true
+          - name: about
+            label: About
+            type: string
+            required: true
+          - name: work
+            label: My Work
+            type: string
+            required: true
+          - name: speaking
+            label: Speaking & Engagements
+            type: string
+            required: true
+          - name: insights
+            label: Insights
+            type: string
+            required: true
+          - name: contact
+            label: Contact
+            type: string
+            required: true
+      - name: footer
+        label: Footer
+        type: object
+        required: true
+        fields:
+          - name: siteHeading
+            label: Links Heading
+            type: string
+            required: true
+          - name: contactHeading
+            label: Contact Heading
+            type: string
+            required: true
+          - name: note
+            label: Note
+            type: string
+            required: true
+            description: Shown after the copyright line.
+      - name: callToAction
+        label: Green Invitation Band
+        type: object
+        required: true
+        description: Shown at the foot of most pages.
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+          - name: button
+            label: Button Text
+            type: string
+            required: true
+      - name: notFound
+        label: Page Not Found
+        type: object
+        required: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+            description: Links can be written as **[text](address)**.
+      - name: shareImage
+        label: Sharing Image
+        type: object
+        required: true
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+            description: Exactly 1200 × 630 pixels, JPEG or PNG. Shown when a link is shared on LinkedIn or WhatsApp.
+            options:
+              media: images
+          - name: alt
+            label: Image Description
+            type: text
+            required: true
+      - name: searchProfile
+        label: Profile for Search Engines
+        type: object
+        required: true
+        description: Not shown on the pages. It helps Google understand who you are.
+        fields:
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: roles
+            label: Current Roles
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}, {organisation}"
+            fields:
+              - name: title
+                label: Role
+                type: string
+                required: true
+              - name: organisation
+                label: Organisation
+                type: string
+                required: true
+              - name: url
+                label: Website
+                type: string
+                required: true
+                pattern:
+                  regex: ^https://\S+$
+                  message: Use a full address starting with https://
+          - name: expertise
+            label: Areas of Expertise
+            type: string
+            required: true
+            list:
+              min: 1

@@ -1,5 +1,6 @@
 import { ExternalIcon } from "@/components/ui/TextLink";
-import { hostnameOf, type Initiative } from "@/lib/site";
+import type { Initiative } from "@/lib/content/site";
+import { hostnameOf } from "@/lib/site";
 
 /** One entry on the Work page. `prominent` is used for the two founded organisations. */
 export function WorkCard({ item, prominent = false }: { item: Initiative; prominent?: boolean }) {

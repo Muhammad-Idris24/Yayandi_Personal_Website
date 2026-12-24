@@ -1,5 +1,5 @@
 import { OptimisedImage } from "@/components/ui/OptimisedImage";
-import type { SitePhoto } from "@/lib/site";
+import type { SitePhoto } from "@/lib/content/site";
 
 type Props = {
   photo: SitePhoto;

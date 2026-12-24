@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { GoldStroke } from "@/components/ui/GoldStroke";
-import { home } from "@/lib/site";
+import { settings } from "@/lib/content/site";
 
 /**
  * Collaboration invitation used at the foot of most pages.
  * It is Forest Green so that it reads as its own band, clearly separate from the Deep Ash footer.
  */
 export function CallToAction({
-  heading = home.collaboration.heading,
-  text = home.collaboration.text,
+  heading = settings.callToAction.heading,
+  text = settings.callToAction.text,
   href = "/contact",
-  label = "Start a conversation",
+  label = settings.callToAction.button,
 }: {
   heading?: string;
   text?: string;

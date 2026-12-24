@@ -1,6 +1,7 @@
 import type { Post } from "@/lib/content/posts";
 import { postPath } from "@/lib/content/format";
-import { insightsIntro, site } from "@/lib/site";
+import { insights, settings } from "@/lib/content/site";
+import { site } from "@/lib/site";
 import { absoluteUrl } from "./metadata";
 
 function escapeXml(value: string): string {
@@ -37,9 +38,9 @@ export function buildRssFeed(posts: Post[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml(`Insights — ${site.name}`)}</title>
+    <title>${escapeXml(`Insights — ${settings.name}`)}</title>
     <link>${absoluteUrl("/insights")}</link>
-    <description>${escapeXml(insightsIntro.text)}</description>
+    <description>${escapeXml(insights.intro)}</description>
     <language>${site.language}</language>
     <atom:link href="${absoluteUrl("/rss.xml")}" rel="self" type="application/rss+xml" />${lastBuild}
 ${items}

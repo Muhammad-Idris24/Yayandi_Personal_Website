@@ -1,25 +1,25 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ExternalIcon } from "@/components/ui/TextLink";
-import { navigation, site } from "@/lib/site";
+import { navigation, settings } from "@/lib/content/site";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
   const linkClass =
-    "inline-flex min-h-9 items-center text-mist transition-colors duration-150 hover:text-white";
+    "inline-flex min-h-8 items-center text-mist transition-colors duration-150 hover:text-white";
   return (
     <footer className="on-dark border-t-[3px] border-gold bg-ash text-white">
-      <Container className="grid gap-8 py-10 md:grid-cols-12 md:gap-8 md:py-12">
-        <div className="md:col-span-5">
+      <Container className="grid gap-6 py-7 md:grid-cols-[1fr_auto] md:gap-x-8 md:gap-y-5 lg:grid-cols-[1fr_auto_auto] lg:gap-x-16 md:py-8">
+        <div className="md:col-span-2 lg:col-span-1">
           <p className="text-xl font-semibold leading-tight tracking-[-0.015em] sm:text-2xl">
-            {site.name}
+            {settings.name}
           </p>
-          <p className="mt-3 max-w-sm text-mist">{site.tagline}.</p>
+          <p className="mt-2 max-w-sm text-mist">{settings.tagline}.</p>
         </div>
 
-        <nav aria-label="Footer" className="md:col-span-3">
-          <h2 className="font-sans text-sm font-medium text-gold">Site</h2>
-          <ul className="mt-3">
+        <nav aria-label="Footer">
+          <h2 className="font-sans text-sm font-medium text-gold">{settings.footer.siteHeading}</h2>
+          <ul className="mt-1.5 grid grid-cols-2 gap-x-6 md:grid-cols-[auto_1fr]">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={linkClass}>
@@ -30,10 +30,12 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <div className="md:col-span-4">
-          <h2 className="font-sans text-sm font-medium text-gold">Contact</h2>
-          <ul className="mt-3">
-            {site.emails.map((email) => (
+        <div>
+          <h2 className="font-sans text-sm font-medium text-gold">
+            {settings.footer.contactHeading}
+          </h2>
+          <ul className="mt-1.5">
+            {settings.emails.map((email) => (
               <li key={email}>
                 <a href={`mailto:${email}`} className={`${linkClass} break-all`}>
                   {email}
@@ -42,7 +44,7 @@ export function SiteFooter() {
             ))}
             <li>
               <a
-                href={site.linkedin}
+                href={settings.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={linkClass}
@@ -56,22 +58,13 @@ export function SiteFooter() {
         </div>
       </Container>
 
-      <Container className="flex flex-col gap-2 border-t border-ash-line pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-7 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
+      <Container className="flex flex-col gap-2 border-t border-ash-line pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {year} {site.name}. Views in personal articles are my own.
+          © {year} {settings.name}. {settings.footer.note}
         </p>
-        <ul className="flex gap-6">
-          <li>
-            <Link href="/privacy" className="hover:text-white">
-              Privacy
-            </Link>
-          </li>
-          <li>
-            <a href="/rss.xml" className="hover:text-white">
-              RSS feed
-            </a>
-          </li>
-        </ul>
+        <Link href="/privacy" className="hover:text-white">
+          Privacy
+        </Link>
       </Container>
     </footer>
   );

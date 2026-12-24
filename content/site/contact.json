@@ -1,0 +1,60 @@
+{
+  "seo": {
+    "title": "Contact",
+    "description": "Contact Mohammed Bayero Yayandi about speaking and facilitation, advisory and consultancy, research, programme design and strategic collaboration."
+  },
+  "heading": "Contact",
+  "intro": "I welcome thoughtful conversations, speaking invitations and collaborative opportunities aligned with my work.",
+  "photo": {
+    "src": "/images/at-desk.jpg",
+    "alt": "Mohammed Bayero Yayandi smiling at his desk",
+    "position": "50% 30%"
+  },
+  "reach": {
+    "heading": "Get in touch",
+    "text": "For professional inquiries, please email me with a brief introduction, the purpose of your message and any relevant dates or documents."
+  },
+  "enquiry": {
+    "heading": "Send an enquiry",
+    "text": "Choose the type of enquiry and write your message. It opens in your own email app, ready for you to review and send.",
+    "types": [
+      {
+        "id": "speaking",
+        "label": "Speaking"
+      },
+      {
+        "id": "consultancy",
+        "label": "Consultancy"
+      },
+      {
+        "id": "partnerships",
+        "label": "Strategic partnerships"
+      },
+      {
+        "id": "media",
+        "label": "Media interview"
+      },
+      {
+        "id": "general",
+        "label": "General enquiry"
+      }
+    ]
+  },
+  "collaboration": {
+    "heading": "Speaking, consultancy and collaboration",
+    "items": [
+      {
+        "title": "Speaking & facilitation",
+        "text": "Keynotes, panel discussions, workshops and practical learning sessions on technology, workforce development, innovation, civic engagement and leadership."
+      },
+      {
+        "title": "Advisory & consultancy",
+        "text": "Programme design, digital transformation, youth economic inclusion, research and monitoring, evaluation and learning, and capacity-building."
+      },
+      {
+        "title": "Strategic collaboration",
+        "text": "Partnerships with organisations, researchers, public institutions and ecosystem builders working on inclusive and sustainable development."
+      }
+    ]
+  }
+}

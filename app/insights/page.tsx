@@ -6,12 +6,10 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { getPublishedCategories, getPublishedPosts } from "@/lib/content/posts";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { insightsIntro, photos } from "@/lib/site";
+import { insights } from "@/lib/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Insights",
-  description:
-    "Ideas and perspectives from Mohammed Bayero Yayandi: reflections from practice on technology, economic inclusion, community resilience and leadership.",
+  ...insights.seo,
   path: "/insights",
 });
 
@@ -32,8 +30,8 @@ export default function InsightsPage() {
   );
   return (
     <>
-      <PageHeader title={insightsIntro.heading} photo={photos.insights}>
-        {insightsIntro.text}
+      <PageHeader title={insights.heading} photo={insights.photo}>
+        {insights.intro}
       </PageHeader>
       <section aria-label="Articles" className="bg-white">
         <Container className="py-10 sm:py-12 lg:py-16">

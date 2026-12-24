@@ -7,7 +7,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { SKIP, visit } from "unist-util-visit";
-import { isLocalImagePath, PUBLIC_DIR, readLocalImageSize } from "./posts";
+import { isLocalImagePath, PUBLIC_DIR, readLocalImageSize } from "./images";
 
 /**
  * Markdown → safe HTML.

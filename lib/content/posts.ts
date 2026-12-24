@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { imageSize } from "image-size";
-import { categories, site } from "@/lib/site";
+import { categories } from "@/lib/site";
 import type { PostImage } from "./format";
+import { isLocalImagePath, PUBLIC_DIR, readLocalImageSize } from "./images";
+import { settings } from "./site";
 
 /**
  * Article content layer.
@@ -16,14 +17,9 @@ import type { PostImage } from "./format";
  */
 
 export const POSTS_DIR = path.join(process.cwd(), "content", "posts");
-export const PUBLIC_DIR = path.join(process.cwd(), "public");
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-/** Images must live in the repository: public/uploads (CMS) or public/images (developer). */
-const LOCAL_IMAGE_PATTERN =
-  /^\/(?:uploads|images)\/[A-Za-z0-9][A-Za-z0-9._\-/ %()]*\.(?:jpe?g|png|webp|avif|gif)$/i;
-
 export type { CardPost, PostImage } from "./format";
 
 export type Post = {
@@ -77,34 +73,6 @@ export function normaliseDate(value: unknown): string {
 
 export function isSafeSlug(slug: string): boolean {
   return slug.length <= 120 && SLUG_PATTERN.test(slug);
-}
-
-/** True for a repository-hosted image path with no traversal. */
-export function isLocalImagePath(src: string): boolean {
-  return LOCAL_IMAGE_PATTERN.test(src) && !src.includes("..") && !src.includes("//");
-}
-
-/** Reads width/height for a local image under /public. Returns null if missing or unreadable. */
-export function readLocalImageSize(
-  src: string,
-  publicDir: string = PUBLIC_DIR,
-): { width: number; height: number } | null {
-  if (!isLocalImagePath(src)) return null;
-  let decoded: string;
-  try {
-    decoded = decodeURIComponent(src);
-  } catch {
-    return null;
-  }
-  const absolute = path.join(/* turbopackIgnore: true */ publicDir, decoded);
-  if (!absolute.startsWith(publicDir + path.sep)) return null;
-  try {
-    const { width, height } = imageSize(fs.readFileSync(/* turbopackIgnore: true */ absolute));
-    if (!width || !height) return null;
-    return { width, height };
-  } catch {
-    return null;
-  }
 }
 
 export function estimateReadingMinutes(markdown: string): number {
@@ -210,7 +178,7 @@ export function parsePost(raw: string, file: string, publicDir: string = PUBLIC_
     category,
     tags,
     draft,
-    author: asTrimmedString(data.author) || site.name,
+    author: asTrimmedString(data.author) || settings.name,
     seoTitle: asTrimmedString(data.seo_title) || title,
     seoDescription: asTrimmedString(data.seo_description) || excerpt,
     cover,
@@ -311,3 +279,4 @@ export function getPublishedCategories(posts: Post[]): string[] {
 }
 
 export { formatDate, postPath } from "./format";
+export { isLocalImagePath, readLocalImageSize } from "./images";

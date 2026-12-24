@@ -1,14 +1,15 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { impactFigures } from "@/lib/site";
+import { home } from "@/lib/content/site";
 
-/** "Leadership in action": confirmed figures only (see `impactFigures` in lib/site.ts). */
+/** "Leadership in action": confirmed figures only (the "Show on the website" switch in the CMS). */
 export function ImpactFigures() {
-  const figures = impactFigures.filter((figure) => figure.confirmed);
+  const figures = home.impact.figures.filter((figure) => figure.confirmed);
+  if (figures.length === 0) return null;
   return (
     <section aria-labelledby="impact-heading" className="bg-white">
       <Container className="py-10 sm:py-12 lg:py-16">
-        <SectionHeading id="impact-heading" title="Leadership in action" />
+        <SectionHeading id="impact-heading" title={home.impact.heading} />
         <ul className="mt-6 grid gap-7 sm:auto-cols-fr sm:grid-flow-col md:mt-8 md:gap-10">
           {figures.map((figure) => (
             <li key={figure.label} className="flex flex-col border-t-2 border-gold pt-4">

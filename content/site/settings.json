@@ -1,0 +1,55 @@
+{
+  "name": "Mohammed Bayero Yayandi",
+  "shortName": "Yayandi",
+  "mobileName": "M. B. Yayandi",
+  "tagline": "Technology, opportunity and resilient communities",
+  "emails": ["yayandi@yandytech.org", "yayandybayero@gmail.com"],
+  "linkedin": "https://www.linkedin.com/in/mohammed-bayero-yayandi/",
+  "menu": {
+    "home": "Home",
+    "about": "About",
+    "work": "My Work",
+    "speaking": "Speaking & Engagements",
+    "insights": "Insights",
+    "contact": "Contact"
+  },
+  "footer": {
+    "siteHeading": "Site",
+    "contactHeading": "Contact",
+    "note": "Views in personal articles are my own."
+  },
+  "callToAction": {
+    "heading": "Let’s turn ideas into meaningful impact.",
+    "text": "Interested in speaking, research, programme design or collaboration? I welcome conversations with people working towards inclusive development.",
+    "button": "Start a conversation"
+  },
+  "notFound": {
+    "heading": "This page could not be found.",
+    "text": "The address may have changed, or the article may not be published yet. These links will get you back on track."
+  },
+  "shareImage": {
+    "src": "/images/social-card.jpg",
+    "alt": "Mohammed Bayero Yayandi — Founder and CEO of YandyTech Community, Founder and Chairman of Navis Green Ltd. Building technology ecosystems that expand opportunity."
+  },
+  "searchProfile": {
+    "description": "Nigerian entrepreneur, development practitioner and technology ecosystem builder, Founder and CEO of YandyTech Community and Founder and Chairman of Navis Green Ltd.",
+    "roles": [
+      {
+        "title": "Founder and Chief Executive Officer",
+        "organisation": "YandyTech Community",
+        "url": "https://yandytech.org/"
+      },
+      {
+        "title": "Founder and Chairman",
+        "organisation": "Navis Green Ltd",
+        "url": "https://navisgreen.com"
+      }
+    ],
+    "expertise": [
+      "Technology ecosystem building",
+      "Workforce development",
+      "Social entrepreneurship",
+      "Sustainable development"
+    ]
+  }
+}

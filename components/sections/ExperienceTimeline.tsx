@@ -1,4 +1,4 @@
-import type { Experience } from "@/lib/site";
+import type { Experience } from "@/lib/content/site";
 
 /** Professional experience as an ordered list; current roles are labelled in words, not colour alone. */
 export function ExperienceTimeline({ items }: { items: Experience[] }) {

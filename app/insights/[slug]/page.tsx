@@ -17,6 +17,7 @@ import {
 } from "@/lib/content/posts";
 import { absoluteUrl, defaultSocialImage, rssAlternate } from "@/lib/seo/metadata";
 import { articleGraph } from "@/lib/seo/structured-data";
+import { settings } from "@/lib/content/site";
 import { site } from "@/lib/site";
 
 type Params = { slug: string };
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       url: path,
       title: post.seoTitle,
       description: post.seoDescription,
-      siteName: site.name,
+      siteName: settings.name,
       locale: site.locale,
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,

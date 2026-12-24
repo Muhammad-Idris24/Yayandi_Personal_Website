@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { home, settings } from "@/lib/content/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: site.name,
-    short_name: site.shortName,
-    description: site.description,
+    name: settings.name,
+    short_name: settings.shortName,
+    description: home.seo.description,
     start_url: "/",
     display: "browser",
     background_color: "#F6F4EF",

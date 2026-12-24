@@ -25,6 +25,9 @@ Run `npm run check` (lint → type check → tests → production build). All fo
 
 - [ ] `.pages.yml` opens in Pages CMS without a configuration warning
 - [ ] **Blog Posts** appears; every field in `docs/EDITOR_GUIDE.md` is shown
+- [ ] Home Page, About, My Work, Speaking & Engagements, Insights Page, Contact, Privacy and Site Settings open with their current text and photos
+- [ ] Saving a page after changing one word changes only that word in the commit on GitHub
+- [ ] A new engagement saved without optional fields appears correctly on `/speaking`
 - [ ] A new article starts with Draft on
 - [ ] The Slug field rejects capitals and spaces
 - [ ] An uploaded image lands in `public/uploads/` and its path starts with `/uploads/`

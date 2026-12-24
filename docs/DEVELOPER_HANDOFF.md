@@ -34,7 +34,7 @@ structured data, security headers and redirects from `.html` addresses.
 
 See the tree in `README.md`. Differences from the structure suggested in the build prompt:
 
-- `lib/site.ts` holds all copy and facts in one typed file rather than spreading them through pages.
+- `content/site/*.json` holds the text and photos of every page, one file per page; `lib/content/site.ts` validates it. `lib/site.ts` holds only technical constants and the article categories.
 - `lib/content/format.ts` holds browser-safe helpers, separate from the file-reading code.
 - `app/privacy/`, `app/rss.xml/`, `app/manifest.ts` and `app/icon.svg` were added; `scripts/social-card/` holds the design source of the sharing card.
 - `legacy/` holds the earlier prototype. It is excluded from linting, type checking and the build, and can be deleted once nobody needs it.
@@ -49,6 +49,10 @@ npm start          # serve the production build
 ```
 
 ## 5. Content management
+
+- **Pages:** `content/site/<page>.json`, one form each in `.pages.yml`. **Images:** `public/images/` · **Media kit PDF:** `public/downloads/`
+- **Adding a page field:** add it to the JSON file, to the reader in `lib/content/site.ts` and to `.pages.yml`. A test fails if the last two differ, because a CMS save drops any field that `.pages.yml` does not list.
+- **Invalid page content** fails the build with a message such as `Invalid page content — Home → hero → intro: this field is required`. The live site is unaffected.
 
 - **Articles:** `content/posts/<slug>.md` · **Images:** `public/uploads/` (served at `/uploads/...`)
 - **CMS collection:** `posts`, labelled "Blog Posts", defined in `.pages.yml`
@@ -83,13 +87,13 @@ author: "Mohammed Bayero Yayandi" # optional; this is the fallback
 ### Pages CMS setup
 
 1. Sign in at https://app.pagescms.org with the GitHub account that owns the repository and open the repository.
-2. Confirm **Blog Posts** appears in the sidebar and the three draft essays are listed.
+2. Confirm **Blog Posts**, the seven pages and **Site Settings** appear in the sidebar, and that the three draft essays are listed. Open one page, change a word, save, and check the commit on GitHub changes only that word.
 3. Open **Write a New Article** and check every field against `docs/EDITOR_GUIDE.md`.
 4. Upload a test image; confirm it is committed to `public/uploads/` and the saved path starts with `/uploads/`.
 5. Check two details that could not be tested without the live CMS: that **Updated Date** starts empty, and that the hidden **Author** field does not block saving. Neither affects the public site — the renderer ignores an Updated Date that is not later than the publication date and falls back to the site author — but if either is awkward for the editor, adjust that field in `.pages.yml`.
 6. Invite Yayandi as a collaborator by email (Pages CMS → the project's collaborators page).
 
-**Permissions:** collaborators can edit only what `.pages.yml` exposes — here, Blog Posts and the uploads folder. Finer per-collection roles are a paid (Pro) feature of hosted Pages CMS and are not needed for this setup. Delete and rename are switched off in the configuration; this applies to everyone using the CMS.
+**Permissions:** collaborators can edit only what `.pages.yml` exposes — here, the articles, the page content, and the uploads, images and downloads folders. Finer per-collection roles are a paid (Pro) feature of hosted Pages CMS and are not needed for this setup. Delete and rename are switched off in the configuration; this applies to everyone using the CMS.
 
 **Preview:** Pages CMS can work on a non-production branch, and Vercel builds a preview for each branch. That workflow was not set up or tested. If previews of unpublished articles become important, the simplest route is a `preview` branch selected in Pages CMS and merged into the production branch when ready.
 
@@ -112,11 +116,11 @@ Nothing below has been independently verified. Each item needs Yayandi's confirm
 
 **From the 2026-12-24 audit**
 
-- [ ] Jobberman figure: the site shows 75,023 trained (yandytech.org), not the audit's 143,844. If 143,844 is right, correct yandytech.org first.
-- [ ] "18 northern states": confirm, then set `confirmed: true` in `impactFigures` (`lib/site.ts`).
+- [ ] Update yandytech.org/jobberman to show the 143,844 total (2025 to date) that this site now uses; it lists 75,023 trained in 2026 and 68,533 mobilised in 2025.
+- [ ] "18 northern states": confirm, then switch on **Show on the Website** for it in the CMS (Home Page → Impact Figures).
 - [ ] "My journey and philosophy" wording on About.
 - [ ] Engagement details on `/speaking`; exact dates for COY21 and the Community Fest.
-- [ ] Set up a mailbox for hello@yayandi.com (the domain has no working mail service), then add it first in `site.emails`.
+- [ ] Set up a mailbox for hello@yayandi.com (the domain has no working mail service), then add it first in Site Settings → Email Addresses in the CMS.
 - [ ] Results and lessons learned for further case studies; lessons for Jobberman.
 - [ ] Links for awards; a full CV; testimonials.
 - [ ] After changing biographies, roles or experience, rebuild the media kit (`scripts/media-kit/build.mjs`).
@@ -145,7 +149,7 @@ Nothing below has been independently verified. Each item needs Yayandi's confirm
 
 - [ ] The portrait now on the home page, About page and sharing card (`public/images/portrait.jpg`) is approved by Yayandi, with the right to publish it.
 - [ ] The wording on the sharing card: "Development practitioner & ecosystem builder", both roles, and "Building technology ecosystems that expand opportunity across Nigeria and beyond."
-- [ ] The twelve photographs now on the site (listed in `photos` in `lib/site.ts`) are approved for publication, including those that show other people.
+- [ ] The twelve photographs now on the site (listed in `content/site/`) are approved for publication, including those that show other people.
 - [ ] The photo captions are correct: "Speaking at the Just Transition Pavilion, COP31, Antalya", "Contributing to a roundtable discussion", "At COP31 in Antalya, Türkiye", "On stage at the YandyTech Community Fest", "At the Civic Tech Lab convening in Nairobi, Kenya", "At COY21, the 21st Conference of Children and Youth on Climate Change". They were written from the signs and banners visible in each photo.
 - [ ] No organisation logos are used.
 - [ ] Optional: a redacted public CV, if one is to be offered. None is linked at present.
@@ -153,7 +157,7 @@ Nothing below has been independently verified. Each item needs Yayandi's confirm
 **Accounts**
 
 - [ ] Project pushed to GitHub and imported into Vercel; first deployment checked.
-- [ ] Pages CMS shows Blog Posts; upload tested.
+- [ ] Pages CMS shows Blog Posts, the pages and Site Settings; upload tested.
 - [ ] `yayandi.com` connected and DNS verified.
 - [ ] Yayandi invited to Pages CMS with his preferred email; sign-in and one test save completed.
 
@@ -176,15 +180,16 @@ of what was not verified. `docs/QA_CHECKLIST.md` is the repeatable version.
 
 ## 10. Troubleshooting
 
-| Symptom                                                         | Likely cause and fix                                                                                                                                         |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Vercel build fails with `Invalid article "x.md" — field "date"` | A published article has invalid front matter. Fix that field in the CMS or GitHub; the message names it. The live site is unaffected until a build succeeds. |
-| Build log says `Skipping draft with a problem`                  | Informational. A draft is incomplete; it stays hidden.                                                                                                       |
-| Published article does not appear                               | Check `draft: false` (exactly), that the deployment finished, and that the slug is unique.                                                                   |
-| Build log says a cover or inline image "was not found"          | The path does not match a file in `public/uploads/`. Re-upload through the CMS. The article still renders without it.                                        |
-| "Module not found: Can't resolve 'fs'" during build             | A Client Component imported from `lib/content/posts.ts`. Import shared helpers from `lib/content/format.ts` instead.                                         |
-| Unstyled page while testing locally                             | `npm run build` was run while `npm start` was still serving the old build. Stop the server, rebuild, start again.                                            |
-| Category test fails                                             | `lib/site.ts` and `.pages.yml` list different categories. Make them match.                                                                                   |
+| Symptom                                                         | Likely cause and fix                                                                                                                                                  |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vercel build fails with `Invalid article "x.md" — field "date"` | A published article has invalid front matter. Fix that field in the CMS or GitHub; the message names it. The live site is unaffected until a build succeeds.          |
+| Vercel build fails with `Invalid page content — …`              | A page form has an empty required field, a bad link or a missing photo. The message names the page and field. Fix it in the CMS or revert the last commit.            |
+| Build log says `Skipping draft with a problem`                  | Informational. A draft is incomplete; it stays hidden.                                                                                                                |
+| Published article does not appear                               | Check `draft: false` (exactly), that the deployment finished, and that the slug is unique.                                                                            |
+| Build log says a cover or inline image "was not found"          | The path does not match a file in `public/uploads/`. Re-upload through the CMS. The article still renders without it.                                                 |
+| "Module not found: Can't resolve 'fs'" during build             | A Client Component imported from `lib/content/posts.ts` or `lib/content/site.ts`. Import shared helpers from `lib/content/format.ts`, and pass page content as props. |
+| Unstyled page while testing locally                             | `npm run build` was run while `npm start` was still serving the old build. Stop the server, rebuild, start again.                                                     |
+| Category test fails                                             | `lib/site.ts` and `.pages.yml` list different categories. Make them match.                                                                                            |
 
 ## 11. Final acceptance
 

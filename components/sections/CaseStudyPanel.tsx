@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { TextLink } from "@/components/ui/TextLink";
-import type { CaseStudy } from "@/lib/site";
+import type { CaseStudy } from "@/lib/content/site";
 
 /** An impact case study: challenge, contribution, results and (when supplied) lessons learned. */
 export function CaseStudyPanel({ study }: { study: CaseStudy }) {
@@ -47,9 +47,11 @@ export function CaseStudyPanel({ study }: { study: CaseStudy }) {
               <p className="mt-1.5 text-[#e4e6e6]">{study.lessons}</p>
             </div>
           ) : null}
-          <p>
-            <TextLink href={study.link.href}>{study.link.label}</TextLink>
-          </p>
+          {study.link ? (
+            <p>
+              <TextLink href={study.link.href}>{study.link.label}</TextLink>
+            </p>
+          ) : null}
         </div>
       </Container>
     </section>

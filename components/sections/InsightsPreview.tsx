@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 import type { Post } from "@/lib/content/posts";
-import { insightsIntro } from "@/lib/site";
+import { insights } from "@/lib/content/site";
 
 /** Home page preview of the latest published articles (never drafts). */
 export function InsightsPreview({ posts }: { posts: Post[] }) {
@@ -12,12 +12,12 @@ export function InsightsPreview({ posts }: { posts: Post[] }) {
     <section aria-labelledby="insights-heading" className="border-t border-line bg-ivory">
       <Container className="py-10 sm:py-12 lg:py-16">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading id="insights-heading" title={insightsIntro.heading}>
-            {insightsIntro.text}
+          <SectionHeading id="insights-heading" title={insights.heading}>
+            {insights.intro}
           </SectionHeading>
           {posts.length > 0 ? (
             <p className="shrink-0">
-              <TextLink href="/insights">Read all insights</TextLink>
+              <TextLink href="/insights">{insights.readAllLabel}</TextLink>
             </p>
           ) : null}
         </div>

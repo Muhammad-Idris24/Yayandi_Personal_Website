@@ -1,13 +1,14 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { journey } from "@/lib/site";
+import { about } from "@/lib/content/site";
 
 /** About page: why the two organisations were founded, and the thinking behind the work. */
 export function Journey() {
+  const { journey } = about;
   return (
     <section aria-labelledby="journey-heading" className="border-t border-line bg-white">
       <Container className="py-10 sm:py-12 lg:py-16">
-        <SectionHeading id="journey-heading" title="My journey and philosophy" />
+        <SectionHeading id="journey-heading" title={journey.heading} />
         <ol className="mt-6 grid gap-7 md:mt-8 md:grid-cols-3 md:gap-8 lg:gap-10">
           {journey.steps.map((step) => (
             <li key={step.title} className="border-t-2 border-gold pt-4">

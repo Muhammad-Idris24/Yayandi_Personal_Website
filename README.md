@@ -1,11 +1,11 @@
 # yayandi.com
 
 Personal website of **Mohammed Bayero Yayandi** — a multi-page executive site (Home, About, Work,
-Insights, Contact) with an article section that he edits himself through Pages CMS.
+Speaking & Engagements, Insights, Contact) whose pages and articles he edits himself through Pages CMS.
 
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4
 - **Hosting:** Vercel (no environment variables, no database)
-- **Content:** Markdown files in `content/posts/`, edited with [Pages CMS](https://pagescms.org) and stored in Git
+- **Content:** articles in `content/posts/` (Markdown) and page content in `content/site/` (JSON), edited with [Pages CMS](https://pagescms.org) and stored in Git
 - **Domain:** https://yayandi.com
 
 ## Requirements
@@ -32,12 +32,13 @@ Node.js 20.9 or newer (22 recommended; see `.nvmrc`) and npm.
 app/                  Pages and routes (layout, home, about, work, insights, contact, privacy,
                       sitemap, robots, RSS feed, social image, not-found)
 components/           layout/ (header, footer, navigation) · sections/ · insights/ · ui/
-lib/site.ts           ALL site copy and facts: bio, roles, initiatives, contact details, portrait slot
-lib/content/          Article loading, validation, draft filtering, safe Markdown rendering
+lib/site.ts           Technical constants and article categories
+lib/content/          Page content validation (site.ts, schema.ts), article loading, validation, draft filtering, safe Markdown rendering
 lib/seo/              Metadata helpers, JSON-LD structured data, RSS
+content/site/         Text and photos of every page (JSON) — edited through Pages CMS
 content/posts/        Articles (Markdown + YAML front matter) — edited through Pages CMS
-public/uploads/       Images uploaded through Pages CMS
-public/images/        Developer-managed images: portrait.jpg and social-card.jpg (sharing card)
+public/uploads/       Article images uploaded through Pages CMS
+public/images/        Site photos and the sharing card — edited through Pages CMS
 scripts/social-card/  Design source and instructions for the sharing card
 .pages.yml            Pages CMS configuration
 tests/                Automated tests and clearly marked test fixtures
@@ -57,9 +58,9 @@ The day-to-day workflow for the editor is in [`docs/EDITOR_GUIDE.md`](docs/EDITO
 
 ## Changing site copy
 
-Edit `lib/site.ts`. To replace the portrait, put the new photo in `public/images/` and update
-`site.portrait` in that file; the home and About pages pick it up automatically. Then regenerate
-the sharing card (see `scripts/social-card/README.md`).
+Edit the page in Pages CMS, or its file in `content/site/`. If the portrait, name or roles change,
+also regenerate the sharing card (see `scripts/social-card/README.md`) and the media kit
+(`scripts/media-kit/build.mjs`).
 
 ## Deployment
 

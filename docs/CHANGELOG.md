@@ -2,6 +2,31 @@
 
 Newest first.
 
+## 2026-12-24 — The whole site can be edited in Pages CMS
+
+**Added**
+
+- Pages CMS forms for Home, About, My Work, Speaking & Engagements, Insights, Contact, Privacy and Site Settings. Articles work as before.
+- Media folders in the CMS for site photos and the media kit PDF.
+- Checks that stop a deployment, and keep the previous version online, when page content is incomplete or a photo is missing.
+
+**Changed**
+
+- Page text and photos moved from `lib/site.ts` to `content/site/*.json`. The pages themselves look and read the same.
+- The media kit script takes the roles under the name from the current roles in About. The published PDF was not rebuilt.
+
+## 2026-12-24 — Shorter hero and footer
+
+**Changed**
+
+- Jobberman figure on Home and My Work: 143,844 trained, 2025 to date (was 75,023, April–November 2026), as instructed by the owner.
+- The footer is more compact: site links sit in two columns, with less spacing.
+
+**Removed**
+
+- Name line and the two founder roles from the home hero.
+- RSS link from the footer. The feed itself still works at `/rss.xml`.
+
 ## 2026-12-24 — New hero photograph
 
 **Changed**

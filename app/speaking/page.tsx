@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Container } from "@/components/ui/Container";
@@ -6,27 +7,24 @@ import { Figure } from "@/components/ui/Figure";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { collaborationAreas, engagements, experience, fellowships } from "@/lib/site";
+import { about, speaking } from "@/lib/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Speaking & Engagements",
-  description:
-    "Conferences, panels, workshops and international fellowships of Mohammed Bayero Yayandi, including COP31, COY21 and the Civic Tech Lab. Invite him to speak at your event.",
+  ...speaking.seo,
   path: "/speaking",
 });
 
 export default function SpeakingPage() {
-  const speaking = collaborationAreas[0];
-  const trainer = experience.find((item) => item.role === "Member, Pool of Trainers");
+  const { engagements, training, invitation } = speaking;
   return (
     <>
-      <PageHeader title="Speaking & engagements">{speaking.text}</PageHeader>
+      <PageHeader title={speaking.heading}>{speaking.intro}</PageHeader>
 
       <section aria-labelledby="engagements-heading" className="bg-white">
         <Container className="py-10 sm:py-12 lg:py-16">
-          <SectionHeading id="engagements-heading" title="Selected engagements" />
+          <SectionHeading id="engagements-heading" title={engagements.heading} />
           <ol className="mt-6 border-t border-ink md:mt-8">
-            {engagements.map((item) => {
+            {engagements.items.map((item) => {
               const details = [
                 { term: "Date", value: item.date },
                 { term: "Location", value: item.location },
@@ -70,22 +68,30 @@ export default function SpeakingPage() {
 
       <section aria-labelledby="training-heading" className="border-t border-line bg-ivory">
         <Container className="py-10 sm:py-12 lg:py-16">
-          <SectionHeading id="training-heading" title="Facilitation and fellowships" />
+          <SectionHeading id="training-heading" title={training.heading} />
           <div className="mt-6 grid gap-8 md:mt-8 md:grid-cols-2 md:gap-10 lg:gap-12">
-            {trainer ? (
+            {training.facilitation.length > 0 ? (
               <div className="border-t border-ink/80 pt-5">
-                <h3 className="font-sans text-base font-medium text-forest">Facilitation</h3>
-                <p className="display-sm mt-3">{trainer.role}</p>
-                <p className="mt-1">
-                  {trainer.organisation}, {trainer.period}
-                </p>
-                <p className="mt-2 text-[#3d4245]">{trainer.text}</p>
+                <h3 className="font-sans text-base font-medium text-forest">
+                  {training.facilitationHeading}
+                </h3>
+                {training.facilitation.map((item) => (
+                  <Fragment key={`${item.role}-${item.organisation}`}>
+                    <p className="display-sm mt-3">{item.role}</p>
+                    <p className="mt-1">
+                      {item.organisation}, {item.period}
+                    </p>
+                    <p className="mt-2 text-[#3d4245]">{item.text}</p>
+                  </Fragment>
+                ))}
               </div>
             ) : null}
             <div className="border-t border-ink/80 pt-5">
-              <h3 className="font-sans text-base font-medium text-forest">Fellowships</h3>
+              <h3 className="font-sans text-base font-medium text-forest">
+                {training.fellowshipsHeading}
+              </h3>
               <ul className="mt-3 space-y-2">
-                {fellowships.map((item) => (
+                {about.recognition.fellowships.map((item) => (
                   <li key={item} className="display-sm">
                     {item}
                   </li>
@@ -97,10 +103,10 @@ export default function SpeakingPage() {
       </section>
 
       <CallToAction
-        heading="Invite me to speak"
-        text="Tell me about your event, the audience, the date and the topic you have in mind."
+        heading={invitation.heading}
+        text={invitation.text}
         href="/contact?enquiry=speaking#enquiry"
-        label="Invite me to speak"
+        label={invitation.button}
       />
     </>
   );

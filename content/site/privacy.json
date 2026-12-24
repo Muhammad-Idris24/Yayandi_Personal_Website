@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Privacy",
+    "description": "How yayandi.com handles information: no user accounts, no analytics, no advertising trackers, and a contact form that stores nothing."
+  },
+  "heading": "Privacy",
+  "intro": "Information about how this personal website handles data.",
+  "sections": [
+    {
+      "heading": "What this website collects",
+      "text": "This website has no user accounts, no analytics and no advertising trackers. It does not set cookies. Fonts and images are served from this website itself."
+    },
+    {
+      "heading": "The contact form",
+      "text": "The form on the Contact page prepares a message in your own email app. What you type is not sent to or stored by this website; I receive it only if you send that email."
+    },
+    {
+      "heading": "If you email me",
+      "text": "If you contact me by email, I receive the information you choose to provide and may use it to respond to your inquiry."
+    },
+    {
+      "heading": "Hosting and external links",
+      "text": "The hosting provider may process technical information, such as IP addresses, that is necessary to deliver the website and keep it secure. External websites linked from here, including LinkedIn, YandyTech Community and Navis Green, have their own privacy practices."
+    },
+    {
+      "heading": "Questions",
+      "text": "For questions about this website, email [yayandi@yandytech.org](mailto:yayandi@yandytech.org)."
+    }
+  ]
+}
