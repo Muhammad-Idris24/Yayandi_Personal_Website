@@ -130,3 +130,30 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Context:** The owner found the pages too spaced out and the footer indistinguishable from the dark band above it, and asked for justified text.
 - **Decision:** The collaboration band is Forest Green with a white button; the footer stays Deep Ash with a 3 px Muted Gold top rule. Section padding is 40 / 48 / 64 px (phone / tablet / desktop), down from 64 / 80 / 96. Paragraph text uses `text-align: justify` with hyphenation through the `.justified` class; headings, captions, lists of names and navigation stay left-aligned.
 - **Consequences:** White on Forest Green is 6.7:1. Justified text in narrow columns on small phones can show uneven word spacing; hyphenation reduces this but does not remove it. "Suggested speaking topics" was removed from Contact at the owner's request, which departs from Section 5.9 of the build prompt.
+
+## ADR-017 — Manrope, Inter and Source Serif 4
+
+- **Date:** 2026-12-24
+- **Status:** Accepted (replaces the typography part of ADR-006)
+- **Decision:** Manrope for headings and figures, Inter for text and navigation, Source Serif 4 for articles and quotations, as Yayandi's audit asked. Loaded with `next/font/google`, which downloads them at build time and serves them from this site. Body text is 16 px or less.
+- **Consequences:** Building needs internet access. Visitors still make no third-party font requests. The Open Sans files remain only for `scripts/social-card/`.
+
+## ADR-018 — Impact figures must match a source
+
+- **Date:** 2026-12-24
+- **Status:** Accepted
+- **Context:** The audit suggested "143,844 participants trained" and asked for it to be verified. The linked page, yandytech.org/jobberman, reports 75,023 trained (April–November 2026) and 68,533 mobilised, not trained, in 2025.
+- **Decision:** Publish 75,023 with its period. "18 northern states" has no public source, so it is stored with `confirmed: false` and is not shown.
+
+## ADR-019 — Engagement details come from the photographs
+
+- **Date:** 2026-12-24
+- **Status:** Accepted
+- **Decision:** Dates, hosts, roles and topics were read from event slides, banners and badges. Unknown details are left out. The "one use per image" rule (ADR-015) is kept.
+
+## ADR-020 — Enquiry form without a backend
+
+- **Date:** 2026-12-24
+- **Status:** Accepted (updates ADR-007)
+- **Decision:** The form prepares a `mailto:` message. Nothing is sent to or stored by the site, so no email service, spam protection or cookie notice is needed.
+- **Consequences:** Visitors need an email app. Direct submission would need an email provider and a revised privacy page.

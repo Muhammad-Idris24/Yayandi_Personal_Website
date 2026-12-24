@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/"), changeFrequency: "monthly", priority: 1 },
     { url: absoluteUrl("/about"), changeFrequency: "yearly", priority: 0.8 },
     { url: absoluteUrl("/work"), changeFrequency: "yearly", priority: 0.8 },
+    { url: absoluteUrl("/speaking"), changeFrequency: "monthly", priority: 0.8 },
     {
       url: absoluteUrl("/insights"),
       changeFrequency: "weekly",

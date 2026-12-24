@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Inter, Manrope, Source_Serif_4 } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -9,17 +9,17 @@ import { siteGraph } from "@/lib/seo/structured-data";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Open Sans is used for all text on the site. It is self-hosted (SIL Open Font License),
-// so no requests go to third-party font services.
-const openSans = localFont({
-  src: [
-    { path: "./fonts/OpenSans-latin-wght.woff2", weight: "300 800", style: "normal" },
-    { path: "./fonts/OpenSans-latin-wght-italic.woff2", weight: "300 800", style: "italic" },
-  ],
-  variable: "--font-open-sans",
+// Next.js downloads these at build time and serves them from this site, so visitors' browsers make
+// no requests to third-party font services. Each is a variable font under the SIL Open Font License.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+// Articles and quotations only, so it is not preloaded on every page.
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-source-serif",
   display: "swap",
-  preload: true,
-  fallback: ["system-ui", "Segoe UI", "Arial", "sans-serif"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -59,7 +59,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={site.language} className={openSans.variable}>
+    <html
+      lang={site.language}
+      className={`${inter.variable} ${manrope.variable} ${sourceSerif.variable}`}
+    >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

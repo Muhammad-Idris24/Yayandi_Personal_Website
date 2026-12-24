@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GoldStroke } from "@/components/ui/GoldStroke";
 import { OptimisedImage } from "@/components/ui/OptimisedImage";
-import { home, photos, site } from "@/lib/site";
+import { home, photos } from "@/lib/site";
 
 /**
  * Home page opening.
@@ -48,9 +48,18 @@ export function Hero() {
           }`}
         >
           <span aria-hidden="true" className="block h-1 w-8 rounded-full bg-gold" />
-          <p className="mt-5 text-[0.9375rem] text-gold">{site.tagline}</p>
-          <h1 className={`display-xl mt-4 ${portrait ? "max-w-[18ch]" : "max-w-[20ch]"}`}>
-            {home.headline}
+          <p className="mt-5 font-display text-base font-bold uppercase tracking-[0.08em]">
+            {home.name}
+          </p>
+          <p className="mt-1.5 text-[0.8125rem] font-medium uppercase leading-relaxed tracking-[0.06em] text-gold">
+            {home.roles.join(" · ")}
+          </p>
+          <h1 className="display-lg mt-4">
+            {home.headline.map((line) => (
+              <span key={line} className="sm:block">
+                {line}{" "}
+              </span>
+            ))}
           </h1>
           <p className="lead justified mt-5 max-w-[36rem] text-[#e4e6e6]">{home.intro}</p>
           <div className="mt-6 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
@@ -59,6 +68,11 @@ export function Hero() {
               {home.secondaryCta.label}
             </Button>
           </div>
+          <ul className="mt-6 flex flex-col gap-1 text-[0.9375rem] text-mist">
+            {home.positions.map((position) => (
+              <li key={position}>{position}</li>
+            ))}
+          </ul>
         </div>
       </Container>
 

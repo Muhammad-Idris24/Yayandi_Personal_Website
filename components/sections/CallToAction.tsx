@@ -7,7 +7,17 @@ import { home } from "@/lib/site";
  * Collaboration invitation used at the foot of most pages.
  * It is Forest Green so that it reads as its own band, clearly separate from the Deep Ash footer.
  */
-export function CallToAction() {
+export function CallToAction({
+  heading = home.collaboration.heading,
+  text = home.collaboration.text,
+  href = "/contact",
+  label = "Start a conversation",
+}: {
+  heading?: string;
+  text?: string;
+  href?: string;
+  label?: string;
+}) {
   return (
     <section
       aria-labelledby="cta-heading"
@@ -20,16 +30,16 @@ export function CallToAction() {
       <Container className="grid gap-6 py-10 sm:py-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-14">
         <div className="lg:col-span-8">
           <h2 id="cta-heading" className="display-md max-w-[24ch]">
-            {home.collaboration.heading}
+            {heading}
           </h2>
-          <p className="lead mt-3 max-w-[38rem] text-white/90">{home.collaboration.text}</p>
+          <p className="lead mt-3 max-w-[38rem] text-white/90">{text}</p>
         </div>
         <div className="lg:col-span-4 lg:justify-self-end">
           <Link
-            href="/contact"
+            href={href}
             className="inline-flex min-h-12 w-full items-center justify-center rounded-[3px] bg-white px-6 py-3 text-base font-medium leading-tight text-forest-deep transition-colors duration-150 hover:bg-ivory xs:w-auto"
           >
-            Start a conversation
+            {label}
           </Link>
         </div>
       </Container>

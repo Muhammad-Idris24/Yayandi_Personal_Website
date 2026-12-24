@@ -12,9 +12,10 @@ A multi-page personal website for Mohammed Bayero Yayandi:
 | Home     | `/`                | Opening statement, areas of work, five featured initiatives, latest insights, collaboration invitation                                |
 | About    | `/about`           | Biography, experience timeline, recognition and fellowships, copy-ready biographies for organisers                                    |
 | Work     | `/work`            | Ten selected initiatives in three groups: organisations founded, programmes and initiatives, partnerships through YandyTech Community |
+| Speaking | `/speaking`        | Engagements with date, host, role and topic; facilitation, fellowships, invitation to speak                                           |
 | Insights | `/insights`        | Published articles with category filter and search, or an honest empty state                                                          |
 | Article  | `/insights/<slug>` | Article with contents list, tags, share links and related reading                                                                     |
-| Contact  | `/contact`         | Two email addresses, LinkedIn, collaboration areas, speaking topics                                                                   |
+| Contact  | `/contact`         | Two email addresses, LinkedIn, enquiry form, collaboration areas                                                                      |
 | Privacy  | `/privacy`         | Short, accurate notice (linked from the footer only)                                                                                  |
 
 Also: custom not-found page, `sitemap.xml`, `robots.txt`, `rss.xml`, generated social image,
@@ -25,7 +26,7 @@ structured data, security headers and redirects from `.html` addresses.
 - Next.js 16.5 App Router, React 19, TypeScript 6 (strict), Tailwind CSS 4
 - Markdown: `gray-matter`, `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `rehype-sanitize`, `rehype-slug`, `rehype-stringify`; `image-size` for image dimensions
 - Tests: Vitest · Lint: ESLint 9 with `eslint-config-next` · Format: Prettier
-- Font: Open Sans (variable, self-hosted in `app/fonts/`, SIL Open Font License)
+- Fonts: Manrope, Inter and Source Serif 4 through `next/font/google` (downloaded at build, served from this site)
 - Package manager: npm (`package-lock.json` committed) · Node 20.9+ (22 recommended)
 - No environment variables, database, authentication or analytics
 
@@ -108,6 +109,17 @@ Recommended in GitHub: protect `main` against force-pushes and deletion. Do not 
 ## 7. Owner actions and launch approval checklist
 
 Nothing below has been independently verified. Each item needs Yayandi's confirmation.
+
+**From the 2026-12-24 audit**
+
+- [ ] Jobberman figure: the site shows 75,023 trained (yandytech.org), not the audit's 143,844. If 143,844 is right, correct yandytech.org first.
+- [ ] "18 northern states": confirm, then set `confirmed: true` in `impactFigures` (`lib/site.ts`).
+- [ ] "My journey and philosophy" wording on About.
+- [ ] Engagement details on `/speaking`; exact dates for COY21 and the Community Fest.
+- [ ] Set up a mailbox for hello@yayandi.com (the domain has no working mail service), then add it first in `site.emails`.
+- [ ] Results and lessons learned for further case studies; lessons for Jobberman.
+- [ ] Links for awards; a full CV; testimonials.
+- [ ] After changing biographies, roles or experience, rebuild the media kit (`scripts/media-kit/build.mjs`).
 
 **Facts and wording**
 

@@ -19,12 +19,14 @@ type Props = {
   children: ReactNode;
   variant?: Variant;
   className?: string;
+  /** For files in public/: downloads instead of navigating. */
+  download?: boolean;
 };
 
 /** A link styled as a button. Internal paths use client-side navigation; others open normally. */
-export function Button({ href, children, variant = "primary", className = "" }: Props) {
+export function Button({ href, children, variant = "primary", className = "", download }: Props) {
   const classes = `${base} ${variants[variant]} ${className}`;
-  if (href.startsWith("/")) {
+  if (href.startsWith("/") && !download) {
     return (
       <Link href={href} className={classes}>
         {children}
@@ -32,7 +34,7 @@ export function Button({ href, children, variant = "primary", className = "" }: 
     );
   }
   return (
-    <a href={href} className={classes}>
+    <a href={href} className={classes} download={download}>
       {children}
     </a>
   );

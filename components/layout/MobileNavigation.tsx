@@ -47,7 +47,7 @@ export function MobileNavigation() {
   }, [open]);
 
   return (
-    <div ref={wrapperRef} className="md:hidden">
+    <div ref={wrapperRef} className="lg:hidden">
       <button
         ref={buttonRef}
         type="button"

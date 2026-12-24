@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description:
-    "How yayandi.com handles information: no contact form, no user accounts, no analytics and no advertising trackers.",
+    "How yayandi.com handles information: no user accounts, no analytics, no advertising trackers, and a contact form that stores nothing.",
   path: "/privacy",
 });
 
@@ -27,9 +27,15 @@ export default function PrivacyPage() {
           <div>
             <h2 className="display-sm">What this website collects</h2>
             <p className="justified mt-3 text-[#2c3033]">
-              This website has no contact form, no user accounts, no analytics and no advertising
-              trackers. It does not set cookies. Fonts and images are served from this website
-              itself.
+              This website has no user accounts, no analytics and no advertising trackers. It does
+              not set cookies. Fonts and images are served from this website itself.
+            </p>
+          </div>
+          <div>
+            <h2 className="display-sm">The contact form</h2>
+            <p className="justified mt-3 text-[#2c3033]">
+              The form on the Contact page prepares a message in your own email app. What you type
+              is not sent to or stored by this website; I receive it only if you send that email.
             </p>
           </div>
           <div>

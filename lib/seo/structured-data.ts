@@ -18,12 +18,18 @@ export function personSchema() {
     name: site.name,
     url: absoluteUrl("/"),
     description:
-      "Development practitioner and entrepreneur, Founder and CEO of YandyTech Community and Founder and Chairman of Navis Green Ltd.",
+      "Nigerian entrepreneur, development practitioner and technology ecosystem builder, Founder and CEO of YandyTech Community and Founder and Chairman of Navis Green Ltd.",
     nationality: { "@type": "Country", name: "Nigeria" },
     jobTitle: ["Founder and Chief Executive Officer", "Founder and Chairman"],
     worksFor: [
       { "@type": "Organization", name: "YandyTech Community", url: "https://yandytech.org/" },
       { "@type": "Organization", name: "Navis Green Ltd", url: "https://navisgreen.com" },
+    ],
+    knowsAbout: [
+      "Technology ecosystem building",
+      "Workforce development",
+      "Social entrepreneurship",
+      "Sustainable development",
     ],
     sameAs: [site.linkedin],
     ...(site.portrait ? { image: absoluteUrl(site.portrait.src) } : {}),

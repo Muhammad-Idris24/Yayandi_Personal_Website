@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // One canonical address: www serves the same site, so send it to https://yayandi.com.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.yayandi.com" }],
+        destination: "https://yayandi.com/:path*",
+        permanent: true,
+      },
       // The earlier static site and the editorial guide used ".html" URLs.
       // The canonical convention is extensionless (see docs/DECISIONS.md, ADR-005),
       // so any ".html" address permanently redirects to it.

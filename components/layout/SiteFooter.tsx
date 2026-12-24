@@ -10,14 +10,14 @@ export function SiteFooter() {
   return (
     <footer className="on-dark border-t-[3px] border-gold bg-ash text-white">
       <Container className="grid gap-8 py-10 md:grid-cols-12 md:gap-8 md:py-12">
-        <div className="md:col-span-6">
+        <div className="md:col-span-5">
           <p className="text-xl font-semibold leading-tight tracking-[-0.015em] sm:text-2xl">
             {site.name}
           </p>
           <p className="mt-3 max-w-sm text-mist">{site.tagline}.</p>
         </div>
 
-        <nav aria-label="Footer" className="md:col-span-2">
+        <nav aria-label="Footer" className="md:col-span-3">
           <h2 className="font-sans text-sm font-medium text-gold">Site</h2>
           <ul className="mt-3">
             {navigation.map((item) => (

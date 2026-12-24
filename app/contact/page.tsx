@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { EnquiryForm, EnquiryFormFromUrl } from "@/components/contact/EnquiryForm";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -61,6 +63,24 @@ export default function ContactPage() {
               </a>
             </li>
           </ul>
+        </Container>
+      </section>
+
+      <section
+        id="enquiry"
+        aria-labelledby="enquiry-heading"
+        className="border-b border-line bg-ivory"
+      >
+        <Container className="grid gap-8 py-10 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
+          <SectionHeading id="enquiry-heading" title="Send an enquiry" className="lg:col-span-5">
+            Choose the type of enquiry and write your message. It opens in your own email app, ready
+            for you to review and send.
+          </SectionHeading>
+          <div className="lg:col-span-7">
+            <Suspense fallback={<EnquiryForm />}>
+              <EnquiryFormFromUrl />
+            </Suspense>
+          </div>
         </Container>
       </section>
 

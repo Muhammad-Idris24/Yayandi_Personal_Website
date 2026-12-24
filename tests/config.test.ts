@@ -78,11 +78,12 @@ describe("repository content", () => {
 });
 
 describe("site data", () => {
-  it("has exactly the five agreed navigation items", () => {
+  it("has exactly the six agreed navigation items", () => {
     expect(navigation.map((item) => item.label)).toEqual([
       "Home",
       "About",
-      "Work",
+      "My Work",
+      "Speaking & Engagements",
       "Insights",
       "Contact",
     ]);

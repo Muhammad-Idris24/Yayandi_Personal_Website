@@ -21,7 +21,7 @@ export function SiteHeader() {
             {site.name}
           </span>
         </Link>
-        <nav aria-label="Primary" className="hidden md:block">
+        <nav aria-label="Primary" className="hidden lg:block">
           <NavLinks />
         </nav>
         <MobileNavigation />

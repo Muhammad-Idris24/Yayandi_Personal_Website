@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { CallToAction } from "@/components/sections/CallToAction";
+import { CaseStudyPanel } from "@/components/sections/CaseStudyPanel";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { PhotoStrip } from "@/components/sections/PhotoStrip";
 import { WorkCard } from "@/components/sections/WorkCard";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { initiativeGroups, initiatives, photos, type Initiative } from "@/lib/site";
+import { caseStudies, initiativeGroups, initiatives, type Initiative } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Work",
@@ -40,6 +40,10 @@ export default function WorkPage() {
         </Container>
       </section>
 
+      {caseStudies.map((study) => (
+        <CaseStudyPanel key={study.id} study={study} />
+      ))}
+
       <section aria-labelledby="initiatives-heading" className="bg-white">
         <Container className="py-10 sm:py-12 lg:py-16">
           <SectionHeading id="initiatives-heading" title={initiativeGroups.initiative.heading}>
@@ -65,13 +69,6 @@ export default function WorkPage() {
           </div>
         </Container>
       </section>
-
-      <PhotoStrip
-        id="events-heading"
-        title="From events and convenings"
-        photos={photos.workEngagements}
-        tone="white"
-      />
 
       <CallToAction />
     </>

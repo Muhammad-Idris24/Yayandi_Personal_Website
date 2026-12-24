@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline";
+import { Journey } from "@/components/sections/Journey";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { RecognitionList } from "@/components/sections/RecognitionList";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { Figure } from "@/components/ui/Figure";
@@ -10,7 +12,15 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { profilePageSchema } from "@/lib/seo/structured-data";
-import { aboutParagraphs, biographies, experience, photos, site } from "@/lib/site";
+import {
+  aboutParagraphs,
+  biographies,
+  education,
+  experience,
+  mediaKit,
+  photos,
+  site,
+} from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
@@ -34,9 +44,7 @@ export default function AboutPage() {
       <section aria-label="Biography" className="bg-white">
         <Container className="grid gap-8 py-10 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
           <div className={portrait ? "lg:col-span-7" : "lg:col-span-8 lg:col-start-3"}>
-            <p className="justified text-[clamp(1.0625rem,1.02rem+0.25vw,1.1875rem)] font-medium leading-[1.6] tracking-[-0.008em]">
-              {opening}
-            </p>
+            <p className="justified text-base font-medium">{opening}</p>
             <div className="mt-5 space-y-4 text-base leading-[1.75] text-[#2c3033]">
               {rest.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)} className="justified">
@@ -58,12 +66,35 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      <Journey />
+
       <section aria-labelledby="experience-heading" className="border-t border-line bg-ivory">
         <Container className="py-10 sm:py-12 lg:py-16">
-          <SectionHeading id="experience-heading" title="Selected professional experience" />
+          <SectionHeading id="experience-heading" title="Leadership journey and milestones" />
           <div className="mt-6 md:mt-8">
             <ExperienceTimeline items={experience} />
           </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="education-heading" className="border-t border-line bg-white">
+        <Container className="grid gap-6 py-10 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
+          <SectionHeading
+            id="education-heading"
+            title="Education and professional development"
+            className="lg:col-span-5"
+          >
+            {education.text}
+          </SectionHeading>
+          <ul className="border-t border-ink lg:col-span-7">
+            {education.items.map((item) => (
+              <li key={item.title} className="border-b border-line py-5">
+                <p className="text-[0.9375rem] text-grey">{item.status}</p>
+                <h3 className="display-sm mt-1">{item.title}</h3>
+                <p className="mt-1 text-[#3d4245]">{item.institution}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -109,6 +140,21 @@ export default function AboutPage() {
               <div className="mt-auto pt-5">
                 <CopyButton text={biographies.oneLine} label="Copy one-line biography" />
               </div>
+            </div>
+          </div>
+          <div className="mt-8 border-t border-line pt-6">
+            <h3 className="display-sm">Media kit</h3>
+            <p className="mt-2 max-w-[40rem] text-[#3d4245]">
+              Biographies, roles, experience and recognition in one document, with a headshot for
+              programmes and press.
+            </p>
+            <div className="mt-4 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
+              <Button href={mediaKit.pdf} download>
+                Download media kit (PDF)
+              </Button>
+              <Button href={mediaKit.headshot} variant="outline-dark" download>
+                Download headshot (JPG)
+              </Button>
             </div>
           </div>
         </Container>

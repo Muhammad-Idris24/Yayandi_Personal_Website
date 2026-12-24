@@ -15,12 +15,12 @@
   --color-line: #dedad0;
   --color-mist: #c3c7c8; /* secondary text on Deep Ash */
 
-  /* One typeface for the whole site: Open Sans. `display` is kept as a separate token so
-     headings can be restyled in one place. */
+  /* Inter for text and navigation, Manrope for headings and figures, Source Serif 4 for articles
+     and quotations (docs/DECISIONS.md, ADR-017). */
   --font-sans:
-    var(--font-open-sans), "Open Sans", ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial,
-    sans-serif;
-  --font-display: var(--font-sans);
+    var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-manrope), var(--font-sans);
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
 
   --breakpoint-xs: 26rem;
   --breakpoint-3xl: 112rem;
@@ -121,7 +121,7 @@
     letter-spacing: -0.01em;
   }
   .lead {
-    font-size: clamp(1rem, 0.97rem + 0.2vw, 1.125rem);
+    font-size: 1rem;
     line-height: 1.65;
   }
 
@@ -177,8 +177,8 @@
 
   /* Article body typography (rendered from sanitised Markdown). */
   .prose-article {
-    font-family: var(--font-sans);
-    font-size: clamp(1rem, 0.98rem + 0.15vw, 1.0625rem);
+    font-family: var(--font-serif);
+    font-size: 1rem;
     line-height: 1.8;
     color: var(--color-ink);
   }

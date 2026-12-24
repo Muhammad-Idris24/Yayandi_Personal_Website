@@ -2,6 +2,24 @@
 
 Newest first.
 
+## 2026-12-24 — Changes from Yayandi's site audit
+
+**Added**
+
+- Speaking & Engagements page (`/speaking`), with five engagements and an "Invite me to speak" link that opens the enquiry form with Speaking selected.
+- Home: "Leadership in action" figures and "Selected professional affiliations and engagements".
+- About: "My journey and philosophy", "Education and professional development", and a downloadable media kit (PDF) and headshot.
+- Work: Jobberman impact case study (challenge, contribution, results).
+- Contact: enquiry form with five categories. It opens the visitor's own email app.
+- `www.yayandi.com` now redirects to `yayandi.com`.
+
+**Changed**
+
+- Home headline, introduction, page title and description; the main button is now "Explore my work".
+- Typography: Manrope, Inter and Source Serif 4 replace Open Sans. Body text is 16 px at most.
+- Menu: "Work" is now "My Work". The full menu appears from 1024 px instead of 768 px, to fit six items.
+- The three event photographs on Work moved to Speaking & Engagements.
+
 ## 2026-12-21 — Photography, tighter layout, footer separation
 
 **Added**

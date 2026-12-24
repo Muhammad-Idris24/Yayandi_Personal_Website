@@ -11,9 +11,9 @@ export const site = {
   name: "Mohammed Bayero Yayandi",
   shortName: "Yayandi",
   tagline: "Technology, opportunity and resilient communities",
-  title: "Mohammed Bayero Yayandi — Technology, opportunity and resilient communities",
+  title: "Mohammed Bayero Yayandi — Founder, Entrepreneur & Technology Ecosystem Builder",
   description:
-    "Mohammed Bayero Yayandi is a Nigerian development practitioner and entrepreneur, Founder and CEO of YandyTech Community, and Founder and Chairman of Navis Green Ltd. Explore his work, insights and opportunities for collaboration.",
+    "Mohammed Bayero Yayandi is a Nigerian entrepreneur, development practitioner, technology ecosystem builder, Founder and CEO of YandyTech Community and Founder and Chairman of Navis Green Ltd.",
   locale: "en_GB",
   language: "en-GB",
   emails: ["yayandi@yandytech.org", "yayandybayero@gmail.com"],
@@ -104,30 +104,40 @@ export const photos = {
     height: 2000,
     alt: "Headshot of Mohammed Bayero Yayandi outdoors, wearing glasses and a patterned cap",
   },
-  /** Work page, "From events and convenings". */
-  workEngagements: [
-    {
+  /** Speaking & Engagements page, one per entry in `engagements`. */
+  speaking: {
+    cop31: {
+      src: "/images/cop31-nigeria-pavilion.jpg",
+      width: 2000,
+      height: 1500,
+      alt: "Mohammed Bayero Yayandi in front of the Nigeria pavilion at COP31",
+      caption: "At the Nigeria pavilion, COP31.",
+    },
+    csoDialogue: {
+      src: "/images/cso-un-dialogue.jpg",
+      width: 2000,
+      height: 1500,
+      alt: "Mohammed Bayero Yayandi seated in a conference hall behind a #CSODialogueUN sign",
+    },
+    festival: {
       src: "/images/yandytech-community-fest.jpg",
       width: 2000,
       height: 1500,
       alt: "Mohammed Bayero Yayandi seated on an outdoor stage in conversation with a host",
-      caption: "On stage at the YandyTech Community Fest.",
     },
-    {
+    civicTechLab: {
       src: "/images/civic-tech-lab-nairobi.jpg",
       width: 2000,
       height: 1500,
       alt: "Mohammed Bayero Yayandi standing beside a Civic Tech Lab banner",
-      caption: "At the Civic Tech Lab convening in Nairobi, Kenya.",
     },
-    {
+    coy21: {
       src: "/images/coy21-stage.jpg",
       width: 2000,
       height: 1500,
       alt: "Mohammed Bayero Yayandi in front of a COY21 conference backdrop",
-      caption: "At COY21, the 21st Conference of Children and Youth on Climate Change.",
     },
-  ],
+  },
   /** Insights page header. */
   insights: {
     src: "/images/cso-dialogue-desk.jpg",
@@ -143,27 +153,73 @@ export const photos = {
     alt: "Mohammed Bayero Yayandi smiling at his desk",
     position: "50% 30%",
   },
-} satisfies Record<string, SitePhoto | SitePhoto[]>;
+} satisfies Record<string, SitePhoto | SitePhoto[] | Record<string, SitePhoto>>;
 
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Work", href: "/work" },
+  { label: "My Work", href: "/work" },
+  { label: "Speaking & Engagements", href: "/speaking" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 export const home = {
-  headline: "Building technology ecosystems that expand opportunity.",
+  name: "M. B. Yayandi",
+  roles: ["Founder", "Entrepreneur", "Development Practitioner"],
+  headline: ["Building ecosystems.", "Expanding opportunities.", "Transforming communities."],
   intro:
-    "I’m Mohammed Bayero Yayandi, a development practitioner and technology and innovation ecosystem builder, Founder and CEO of YandyTech Community, and Founder and Chairman of Navis Green Ltd. My work connects digital transformation, youth economic inclusion, entrepreneurship, sustainable enterprise and community resilience across Nigeria and beyond.",
-  primaryCta: { label: "Read my insights", href: "/insights" },
+    "I’m Mohammed Bayero Yayandi. I work at the intersection of technology, workforce development, entrepreneurship and sustainable development to build institutions, empower people and advance inclusive economic opportunities.",
+  positions: ["Founder & CEO, YandyTech Community", "Founder & Chairman, Navis Green Ltd"],
+  primaryCta: { label: "Explore my work", href: "/work" },
   secondaryCta: { label: "Get to know me", href: "/about" },
   collaboration: {
     heading: "Let’s turn ideas into meaningful impact.",
     text: "Interested in speaking, research, programme design or collaboration? I welcome conversations with people working towards inclusive development.",
   },
 };
+
+/**
+ * "Leadership in action" figures on the home page. Only entries with `confirmed: true` are shown.
+ * Each figure must match a public source or be confirmed by Yayandi before it is switched on.
+ */
+export const impactFigures: { value: string; label: string; confirmed: boolean }[] = [
+  { value: "2018", label: "Building YandyTech Community since", confirmed: true },
+  {
+    // Source: https://yandytech.org/jobberman (YandyTech M&E), checked 2026-12-24.
+    // The site audit quoted 143,844, which that page does not support: it reports 75,023 trained in
+    // 2026 and, separately, 68,533 mobilised (not trained) in 2025.
+    value: "75,023",
+    label: "Participants trained through the Jobberman partnership, April–November 2026",
+    confirmed: true,
+  },
+  { value: "02", label: "Organisations founded", confirmed: true },
+  {
+    // From the site audit. No public source found: set to true once Yayandi confirms it.
+    value: "18",
+    label: "Northern states with informal education partnerships through YandyTech",
+    confirmed: false,
+  },
+];
+
+/** Each relationship is described exactly; none of these institutions is presented as a partner. */
+export const affiliations = [
+  { name: "Global Citizen", relationship: "Marketing and Reward Associate / Fellow, 2021–2022" },
+  {
+    name: "United Network of Young Peacebuilders",
+    relationship: "Member, Pool of Trainers, 2023–2025",
+  },
+  { name: "UNESCO-APCEIU", relationship: "Fellow" },
+  { name: "Human Rights Watch", relationship: "Research Assistant, 2019" },
+  {
+    name: "British Council",
+    relationship: "Selected among the 75 Most Inspiring Stories, British Council Nigeria",
+  },
+  {
+    name: "Oxfam in Nigeria",
+    relationship: "Youth Spotlight Award, with Nigeria Youth SDGs, 2023",
+  },
+] as const;
 
 export const areasOfWork = [
   {
@@ -183,11 +239,74 @@ export const areasOfWork = [
 export const aboutParagraphs = [
   "I am a Nigerian development practitioner and entrepreneur working at the intersection of technology, youth development, enterprise and social impact. I founded YandyTech Community in 2018 to help young people and underserved communities access the knowledge, tools and opportunities they need to shape their own futures. I am also the Founder and Chairman of Navis Green Ltd, a diversified Nigerian enterprise developing commercially sustainable solutions across agritech, logistics, sustainability, market expansion, venture development and related business services.",
   "My experience spans digital transformation, research and data analytics, programme design and implementation, training and facilitation, digital rights and advocacy, peacebuilding and organisational development. I have worked with civil society organisations, public institutions, development partners and grassroots communities to translate ambitious ideas into practical interventions.",
-  "I believe technology is most meaningful when it solves problems that people actually experience. My approach brings together research, community engagement, partnership development and practical experimentation. I am particularly interested in how technology and public-interest innovation can expand economic opportunity, strengthen institutions and support more resilient communities.",
-  // TIME-SENSITIVE: education status must be confirmed by Yayandi before launch.
-  "I hold a Higher National Diploma in Mineral and Petroleum Resources Engineering from Kaduna Polytechnic and am currently pursuing a Bachelor of Science in Computer Science at Ahmadu Bello University, Zaria, through its Distance Learning Centre. I see learning as a lifelong responsibility, not simply a collection of qualifications.",
   "This website is my space to reflect, share lessons from practice, ask difficult questions and connect with people working towards a more inclusive and sustainable future. The views expressed in my personal articles are my own.",
 ] as const;
+
+/**
+ * About page, "My journey and philosophy". Assembled from facts already on the site.
+ * First-person wording: to be approved, and ideally personalised, by Yayandi.
+ */
+export const journey = {
+  steps: [
+    {
+      period: "2018",
+      title: "Why I founded YandyTech Community",
+      text: "The starting point was access. I founded YandyTech Community to help young people and underserved communities reach the knowledge, tools and opportunities they need to shape their own futures.",
+    },
+    {
+      period: "2019–2025",
+      title: "Becoming an ecosystem builder",
+      text: "Alongside YandyTech, I supported disability rights research at Human Rights Watch, advocacy campaigns at Global Citizen, digital economy strategy at Natview and youth peacebuilding training with UNOY. That work brought me together with civil society, public institutions, development partners and grassroots communities.",
+    },
+    {
+      period: "2025",
+      title: "Why I founded Navis Green",
+      text: "I founded Navis Green Ltd to develop commercially sustainable solutions across agritech, logistics, sustainability, market expansion and venture development, with a focus on responsible growth and long-term value.",
+    },
+  ],
+  belief:
+    "I believe technology is most meaningful when it solves problems that people actually experience.",
+  philosophy:
+    "My approach brings together research, community engagement, partnership development and practical experimentation. I am particularly interested in how technology and public-interest innovation can expand economic opportunity, strengthen institutions and support more resilient communities.",
+  identities: [
+    { title: "The Institution Builder", text: "YandyTech Community and Navis Green Ltd." },
+    {
+      title: "The Ecosystem Builder",
+      text: "Technology, entrepreneurship, workforce development and innovation.",
+    },
+    {
+      title: "The Development Practitioner",
+      text: "Economic inclusion, community resilience and sustainable development.",
+    },
+    {
+      title: "The Thought Leader",
+      text: "Research, public policy, writing, speaking and global engagements.",
+    },
+  ],
+} as const;
+
+export const education = {
+  // TIME-SENSITIVE: education status must be confirmed by Yayandi before launch.
+  items: [
+    {
+      status: "In progress",
+      title: "Bachelor of Science in Computer Science",
+      institution: "Ahmadu Bello University, Zaria (Distance Learning Centre)",
+    },
+    {
+      status: "Completed",
+      title: "Higher National Diploma in Mineral and Petroleum Resources Engineering",
+      institution: "Kaduna Polytechnic",
+    },
+  ],
+  text: "I see learning as a lifelong responsibility, not simply a collection of qualifications.",
+} as const;
+
+/** Files offered to event organisers. The PDF is generated from scripts/media-kit/. */
+export const mediaKit = {
+  pdf: "/downloads/mohammed-bayero-yayandi-media-kit.pdf",
+  headshot: "/images/press-headshot.jpg",
+} as const;
 
 export const biographies = {
   short:
@@ -398,6 +517,122 @@ export const initiatives: Initiative[] = [
     url: "https://yandytech.org/3mtt",
   },
 ];
+
+export type CaseStudy = {
+  id: string;
+  title: string;
+  themes: string[];
+  figure: { value: string; label: string };
+  intro: string;
+  challenge: string;
+  contribution: string;
+  results: string[];
+  /** Shown only when supplied. Must come from Yayandi: do not draft lessons on his behalf. */
+  lessons?: string;
+  source: string;
+  link: { label: string; href: string };
+};
+
+/** Work page case studies. Add one per major initiative as its results and lessons are confirmed. */
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "jobberman-case-study",
+    title: "Expanding economic opportunities for young Nigerians",
+    themes: ["Workforce development", "Employability", "Economic inclusion"],
+    figure: {
+      value: "75,023",
+      label: "Participants trained through YandyTech’s Jobberman partnership, April–November 2026",
+    },
+    intro:
+      "Through YandyTech Community’s partnership with Jobberman, our work has supported young people in developing workplace readiness, entrepreneurship and soft skills for economic participation.",
+    challenge:
+      "Young people seeking economic opportunities need accessible training in soft skills, entrepreneurship and workplace readiness.",
+    contribution: "Institutional leadership, strategic partnerships and programme oversight.",
+    results: [
+      "75,023 people trained between April and November 2026.",
+      "70% of those trained were women and 5% were people with disabilities.",
+      "68,533 people mobilised between May and December 2025.",
+    ],
+    source: "Programme results reported by YandyTech Community’s monitoring and evaluation team.",
+    link: { label: "Explore the programme", href: "https://yandytech.org/jobberman" },
+  },
+];
+
+export type Engagement = {
+  id: string;
+  event: string;
+  date: string;
+  location?: string;
+  host?: string;
+  role: string;
+  topic?: string;
+  photo: SitePhoto;
+  link?: { label: string; href: string };
+};
+
+/**
+ * Speaking & Engagements page, newest first. Every detail was read from the event's own slide,
+ * banner or badge in the owner's photographs. Leave a field out if it is not known.
+ */
+export const engagements: Engagement[] = [
+  {
+    id: "cso-un-dialogue-2026",
+    event: "CSO–UN Dialogue on Peacebuilding",
+    date: "14–15 December 2026",
+    role: "Participant, representing YandyTech Community",
+    topic: "Peacebuilding",
+    photo: photos.speaking.csoDialogue,
+  },
+  {
+    id: "cop31-just-transition",
+    event: "COP31, Just Transition Pavilion",
+    date: "14 November 2026",
+    location: "Antalya, Türkiye",
+    host: "African Women and Youth Climate Centre (AFRYWOCC)",
+    role: "Panel speaker, as Founder and Chairman of Navis Green Ltd",
+    topic:
+      "Just Transition and the Future of Work for Young People: Skills, Inclusion, and Decent Work",
+    photo: photos.speaking.cop31,
+  },
+  {
+    id: "coy21",
+    event: "COY21, the 21st Conference of Children and Youth on Climate Change",
+    date: "2026",
+    location: "Türkiye",
+    host: "YOUNGO",
+    role: "Delegate",
+    topic: "Youth and climate change",
+    photo: photos.speaking.coy21,
+  },
+  {
+    id: "civic-tech-lab-2026",
+    event: "Civic Tech Lab: In-Person Convening & Co-Creation Workshop",
+    date: "4–7 August 2026",
+    location: "Nairobi, Kenya",
+    host: "Digital Democracy Initiative",
+    role: "Participant",
+    topic: "Co-creating civic technology for inclusive participation",
+    photo: photos.speaking.civicTechLab,
+  },
+  {
+    id: "yandytech-community-fest-2026",
+    event: "YandyTech Community Fest 2026",
+    date: "2026",
+    host: "YandyTech Community",
+    role: "On-stage conversation, as Founder and CEO",
+    photo: photos.speaking.festival,
+    link: { label: "About the festival", href: "https://yandytech.org/festival/" },
+  },
+];
+
+/** Enquiry form categories. `id` is used in links such as /contact?enquiry=speaking#enquiry. */
+export const enquiryTypes = [
+  { id: "speaking", label: "Speaking" },
+  { id: "consultancy", label: "Consultancy" },
+  { id: "partnerships", label: "Strategic partnerships" },
+  { id: "media", label: "Media interview" },
+  { id: "general", label: "General enquiry" },
+] as const;
 
 export const collaborationAreas = [
   {
