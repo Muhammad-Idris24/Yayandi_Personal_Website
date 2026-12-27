@@ -39,6 +39,7 @@ content/site/         Text and photos of every page (JSON) — edited through Pa
 content/posts/        Articles (Markdown + YAML front matter) — edited through Pages CMS
 public/uploads/       Article images uploaded through Pages CMS
 public/images/        Site photos and the sharing card — edited through Pages CMS
+public/brand/         Logo and app icons (built by scripts/logo/build.mjs)
 scripts/social-card/  Design source and instructions for the sharing card
 .pages.yml            Pages CMS configuration
 tests/                Automated tests and clearly marked test fixtures

@@ -125,6 +125,8 @@ Nothing below has been independently verified. Each item needs Yayandi's confirm
 - [ ] Links for awards; a full CV; testimonials.
 - [ ] After changing biographies, roles or experience, rebuild the media kit (`scripts/media-kit/build.mjs`).
 
+- [ ] The white-and-gold version of the logo used on dark backgrounds (ADR-022).
+
 **Facts and wording**
 
 - [ ] First-person copy on Home and About approved.

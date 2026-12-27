@@ -72,7 +72,6 @@ export const schemas = {
   settings: object({
     name: text,
     shortName: text,
-    mobileName: text,
     tagline: text,
     emails: list(email),
     linkedin: webUrl,

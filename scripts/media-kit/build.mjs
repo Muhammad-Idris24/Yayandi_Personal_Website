@@ -24,6 +24,8 @@ const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const photo = await sharp(path.join("public", site.portrait.src)).resize(700).jpeg().toBuffer();
 
+const logo = fs.readFileSync("public/brand/logo-mark-reversed.svg").toString("base64");
+
 const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <title>${esc(site.name)} — Media kit</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600;700&display=block">
@@ -33,8 +35,9 @@ const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 body { font: 10pt/1.55 Inter, Arial, sans-serif; color: #202326; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 h1, h2, h3 { font-family: Manrope, Arial, sans-serif; line-height: 1.25; }
 header { display: flex; background: #252a2d; color: #fff; }
-header div { flex: 1; padding: 9mm; }
-header img { width: 48mm; height: 60mm; object-fit: cover; object-position: 50% 15%; }
+header div { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 5mm 9mm; }
+header > img { width: 50mm; height: 64mm; object-fit: cover; object-position: 50% 15%; }
+header .logo { display: block; width: 21mm; height: auto; margin-bottom: 4mm; }
 h1 { font-size: 21pt; }
 .roles { margin-top: 2mm; color: #b99a5b; }
 .lines { margin-top: 5mm; color: #c3c7c8; }
@@ -45,7 +48,7 @@ section p { margin-top: 1.5mm; }
 .meta { color: #5c6164; }
 a { color: #2e6653; }
 </style></head><body>
-<header><div><h1>${esc(site.name)}</h1><p class="roles">${esc(roles.join(" · "))}</p>
+<header><div><img class="logo" alt="" src="data:image/svg+xml;base64,${logo}"><h1>${esc(site.name)}</h1><p class="roles">${esc(roles.join(" · "))}</p>
 <p class="lines">${experience
   .filter((item) => item.current)
   .map((item) => esc(`${item.role}, ${item.organisation}`))

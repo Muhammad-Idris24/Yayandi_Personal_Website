@@ -166,3 +166,11 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Decision:** The text and photos of each page are one JSON file in `content/site/`, with one form each in `.pages.yml`. `lib/content/site.ts` validates them at build time. Page addresses, design, form labels and small fixed labels stay in code. Saving a page publishes it; there is no draft step.
 - **Rationale:** One file per page keeps the forms short and the history readable. A failed check stops the deployment, so Vercel keeps serving the previous version.
 - **Consequences:** Facts can now be changed without a developer, so the approval rule (ADR-008) depends on the editor. A CMS save writes only the fields in `.pages.yml`; a test compares the forms with the validators so that none is missed. Client components cannot import `lib/content/site.ts` and receive their text as props.
+
+## ADR-022 — Logo use
+
+- **Date:** 2026-12-27
+- **Status:** Accepted
+- **Context:** The owner supplied the logo as PNG files. Its deep green (`#17402F`) is hard to see on Deep Ash, the colour of the header and footer.
+- **Decision:** The symbol was traced to `public/brand/logo-mark.svg` (under 0.1% difference from the supplied file). On dark backgrounds the site uses `logo-mark-reversed.svg`, with the green shapes in white and the gold unchanged. Icons use the original colours on white. The navigation bar and footer show the symbol alone; the name stays in the copyright line.
+- **Consequences:** The white version is not in the supplied pack and needs Yayandi's approval. If the logo changes, replace both SVG files and run `node scripts/logo/build.mjs`, then rebuild the sharing card and media kit. The logo is not editable in the CMS.

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { LogoMark } from "@/components/ui/LogoMark";
 import { navigation, settings } from "@/lib/content/site";
 import { MobileNavigation } from "./MobileNavigation";
 import { NavLinks } from "./NavLinks";
@@ -12,14 +13,9 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={`${settings.name} — home`}
-          className="text-[1.0625rem] font-semibold leading-none tracking-[-0.015em] text-white sm:text-[1.125rem]"
+          className="inline-flex min-h-11 items-center"
         >
-          <span aria-hidden="true" className="xs:hidden">
-            {settings.mobileName}
-          </span>
-          <span aria-hidden="true" className="hidden xs:inline">
-            {settings.name}
-          </span>
+          <LogoMark className="h-9 md:h-11" />
         </Link>
         <nav aria-label="Primary" className="hidden lg:block">
           <NavLinks items={navigation} />

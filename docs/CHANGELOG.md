@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-27 — Yayandi's logo
+
+**Added**
+
+- The logo symbol in the header, footer, sharing card and media kit PDF.
+- Browser-tab, iPhone and Android icons made from the logo, replacing the placeholder "Y" icon.
+- The logo in the structured data search engines read.
+
+**Removed**
+
+- The name in the navigation bar and beside the footer logo, now that the logo is there, and its "Name on Small Phones" field in the CMS. Screen readers still hear the name.
+
 ## 2026-12-24 — Jobberman results
 
 **Changed**

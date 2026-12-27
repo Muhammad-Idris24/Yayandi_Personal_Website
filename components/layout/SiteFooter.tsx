@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { LogoMark } from "@/components/ui/LogoMark";
 import { ExternalIcon } from "@/components/ui/TextLink";
 import { navigation, settings } from "@/lib/content/site";
 
@@ -11,10 +12,8 @@ export function SiteFooter() {
     <footer className="on-dark border-t-[3px] border-gold bg-ash text-white">
       <Container className="grid gap-6 py-7 md:grid-cols-[1fr_auto] md:gap-x-8 md:gap-y-5 lg:grid-cols-[1fr_auto_auto] lg:gap-x-16 md:py-8">
         <div className="md:col-span-2 lg:col-span-1">
-          <p className="text-xl font-semibold leading-tight tracking-[-0.015em] sm:text-2xl">
-            {settings.name}
-          </p>
-          <p className="mt-2 max-w-sm text-mist">{settings.tagline}.</p>
+          <LogoMark className="h-11" />
+          <p className="mt-3 max-w-sm text-mist">{settings.tagline}.</p>
         </div>
 
         <nav aria-label="Footer">

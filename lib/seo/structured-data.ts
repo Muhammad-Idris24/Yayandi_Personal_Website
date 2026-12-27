@@ -29,6 +29,12 @@ export function personSchema() {
     knowsAbout: settings.searchProfile.expertise,
     sameAs: [settings.linkedin],
     image: absoluteUrl(about.portrait.src),
+    // A person cannot have a `logo` in schema.org, but their brand can.
+    brand: {
+      "@type": "Brand",
+      name: settings.name,
+      logo: absoluteUrl("/brand/icon-512.png"),
+    },
   };
 }
 

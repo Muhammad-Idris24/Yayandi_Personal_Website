@@ -1260,11 +1260,6 @@ content:
         type: string
         required: true
         description: Used when the site is saved to a phone's home screen.
-      - name: mobileName
-        label: Name on Small Phones
-        type: string
-        required: true
-        description: Shown at the top of the page on narrow screens.
       - name: tagline
         label: Tagline
         type: string
