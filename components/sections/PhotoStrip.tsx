@@ -24,7 +24,9 @@ export function PhotoStrip({ id, title, photos, tone = "white", link }: Props) {
           <SectionHeading id={id} title={title} />
           {link ? (
             <p className="shrink-0">
-              <TextLink href={link.href}>{link.label}</TextLink>
+              <TextLink href={link.href} className="-my-2.5 inline-block py-2.5">
+                {link.label}
+              </TextLink>
             </p>
           ) : null}
         </div>

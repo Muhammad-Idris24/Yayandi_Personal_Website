@@ -174,3 +174,11 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Context:** The owner supplied the logo as PNG files. Its deep green (`#17402F`) is hard to see on Deep Ash, the colour of the header and footer.
 - **Decision:** The symbol was traced to `public/brand/logo-mark.svg` (under 0.1% difference from the supplied file). On dark backgrounds the site uses `logo-mark-reversed.svg`, with the green shapes in white and the gold unchanged. Icons use the original colours on white. The navigation bar and footer show the symbol alone; the name stays in the copyright line.
 - **Consequences:** The white version is not in the supplied pack and needs Yayandi's approval. If the logo changes, replace both SVG files and run `node scripts/logo/build.mjs`, then rebuild the sharing card and media kit. The logo is not editable in the CMS.
+
+## ADR-023 — Engagements from published sources, grouped by year
+
+- **Date:** 2026-12-27
+- **Status:** Accepted (extends ADR-015 and ADR-019)
+- **Context:** The owner supplied 74 more photographs and asked for engagements found online to be added too, so that different years are represented.
+- **Decision:** Details come from signs in the photographs, their capture dates, or a published source: the YandyTech newsletter (yandytech.substack.com), Yayandi's 2023 review on Medium, NGYouthSDGs, UNOY, Wits University and civictech.africa, and PM News. Roles are stated conservatively: "Participant" where nothing shows a speaking role. The page groups entries by the year in their date; entries without a photograph follow the others in each year. Photographs with an organisation's or photographer's mark are now allowed with a credit in the caption.
+- **Consequences:** Two events are matched by date and place, not by name on a sign: the WCA #Youth4Peace Forum (Accra) and COY20 (Belém). Yayandi should confirm them. Photographs whose event could not be identified (15 July and 17 August 2024, 14 February 2026) are not used.

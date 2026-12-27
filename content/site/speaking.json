@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Speaking & Engagements",
-    "description": "Conferences, panels, workshops and international fellowships of Mohammed Bayero Yayandi, including COP31, COY21 and the Civic Tech Lab. Invite him to speak at your event."
+    "description": "Conferences, panels, workshops and international fellowships of Mohammed Bayero Yayandi, including COP29, COP30, COP31 and the World Summit for Social Development. Invite him to speak."
   },
   "heading": "Speaking & engagements",
   "intro": "Keynotes, panel discussions, workshops and practical learning sessions on technology, workforce development, innovation, civic engagement and leadership.",
@@ -47,6 +47,13 @@
         }
       },
       {
+        "id": "gitex-nigeria-2026",
+        "event": "GITEX Nigeria 2026",
+        "date": "2026",
+        "location": "Lagos, Nigeria",
+        "role": "Participant"
+      },
+      {
         "id": "civic-tech-lab-2026",
         "event": "Civic Tech Lab: In-Person Convening & Co-Creation Workshop",
         "date": "4–7 August 2026",
@@ -73,6 +80,295 @@
           "label": "About the festival",
           "href": "https://yandytech.org/festival/"
         }
+      },
+      {
+        "id": "build-4-today-hackathon",
+        "event": "Build-4-today Female AI Hackathon",
+        "date": "2026",
+        "host": "Build Nigeria",
+        "role": "Judge",
+        "topic": "Advancing women's inclusion in technology through AI innovation"
+      },
+      {
+        "id": "natview-womens-day-2026",
+        "event": "International Women's Day event",
+        "date": "March 2026",
+        "host": "Natview Foundation",
+        "role": "Speaker",
+        "topic": "The role of men in building systems where women thrive"
+      },
+      {
+        "id": "technology-to-the-locals",
+        "event": "Technology to the Locals (TTL) Project",
+        "date": "2026",
+        "host": "Solution Lab and YandyTech Community",
+        "role": "Speaker",
+        "topic": "Basic digital literacy pathways and online safety",
+        "photo": {
+          "src": "/images/technology-to-the-locals.jpg",
+          "alt": "Mohammed Bayero Yayandi speaking in front of a Technology to the Locals banner",
+          "caption": "Photo: YandyTech."
+        }
+      },
+      {
+        "id": "beta-project-dialogue",
+        "event": "BETA Project: BBC–CNN Intergenerational Dialogue",
+        "date": "24 February 2026",
+        "host": "Smart Aid Initiative",
+        "role": "Speaker",
+        "topic": "Ethical technology, digital safety and responsible AI",
+        "photo": {
+          "src": "/images/beta-project-dialogue.jpg",
+          "alt": "Mohammed Bayero Yayandi presenting beside a BETA Project banner"
+        }
+      },
+      {
+        "id": "ai-impact-summit-2026",
+        "event": "AI Impact Summit 2026",
+        "date": "February 2026",
+        "location": "New Delhi, India",
+        "host": "Government of India",
+        "role": "Participant",
+        "topic": "Artificial intelligence",
+        "photo": {
+          "src": "/images/ai-impact-summit-new-delhi.jpg",
+          "alt": "Mohammed Bayero Yayandi in front of the AI Impact Summit 2026 India sign"
+        }
+      },
+      {
+        "id": "nyff-peer-learning-2026",
+        "event": "Peer Learning and Impact Story Engagement for Nigeria Youth Futures Fund grantees",
+        "date": "4 February 2026",
+        "host": "Spotlight, supported by the Nigeria Youth Futures Fund",
+        "role": "Speaker",
+        "photo": {
+          "src": "/images/nyff-peer-learning.jpg",
+          "alt": "Mohammed Bayero Yayandi speaking beside a Peer Learning and Impact Story Engagement banner"
+        }
+      },
+      {
+        "id": "ai-pre-summit-abuja",
+        "event": "AI Impact Summit Pre-Summit Event",
+        "date": "30 January 2026",
+        "location": "Abuja, Nigeria",
+        "host": "iLEAD Africa",
+        "role": "Panellist",
+        "topic": "Harnessing responsible AI to accelerate economic opportunity, youth capacity and social good in the future of work",
+        "photo": {
+          "src": "/images/ai-pre-summit-abuja.jpg",
+          "alt": "Mohammed Bayero Yayandi seated on stage during a panel at the AI Impact Summit pre-summit event",
+          "caption": "Photo: iLEAD Africa."
+        }
+      },
+      {
+        "id": "innov8zaria-2",
+        "event": "Innov8zaria 2.0",
+        "date": "24 January 2026",
+        "role": "Speaker",
+        "topic": "Workforce Beyond Borders"
+      },
+      {
+        "id": "cop30",
+        "event": "COP30, the UN Climate Change Conference",
+        "date": "November 2025",
+        "location": "Belém, Brazil",
+        "role": "Panel speaker, and presenter of YandyTech's Decent Work & Entrepreneurship Lab",
+        "photo": {
+          "src": "/images/cop30-belem-panel.jpg",
+          "alt": "Mohammed Bayero Yayandi speaking into a microphone on a panel beside a COP30 Brasil Amazônia screen"
+        }
+      },
+      {
+        "id": "coy20",
+        "event": "COY20, the 20th Conference of Children and Youth on Climate Change",
+        "date": "6–8 November 2025",
+        "location": "Belém, Brazil",
+        "host": "YOUNGO",
+        "role": "Participant",
+        "topic": "Youth and climate change",
+        "photo": {
+          "src": "/images/coy20-belem.jpg",
+          "alt": "Mohammed Bayero Yayandi speaking in a small-group session"
+        }
+      },
+      {
+        "id": "world-summit-social-development",
+        "event": "Second World Summit for Social Development",
+        "date": "4–6 November 2025",
+        "location": "Doha, Qatar",
+        "host": "United Nations",
+        "role": "Exhibitor, presenting YandyTech's Decent Work & Entrepreneurship Lab",
+        "topic": "Decent work and entrepreneurship",
+        "photo": {
+          "src": "/images/social-development-summit-doha.jpg",
+          "alt": "Mohammed Bayero Yayandi in front of the Second World Summit for Social Development backdrop in Doha"
+        }
+      },
+      {
+        "id": "civic-innovation-summit-2025",
+        "event": "Civic Innovation & Technology for Development Summit",
+        "date": "29–30 October 2025",
+        "location": "Abuja, Nigeria",
+        "host": "iLEAD Africa",
+        "role": "Panellist",
+        "topic": "AI, digital innovation and participation on the road to 2027",
+        "photo": {
+          "src": "/images/civic-innovation-summit-abuja.jpg",
+          "alt": "Mohammed Bayero Yayandi speaking on stage at the Civic Innovation & Technology for Development Summit"
+        }
+      },
+      {
+        "id": "build-tech-project",
+        "event": "Build-Tech Project (Equal-TES)",
+        "date": "6 September 2025",
+        "host": "Smart Aid Initiative",
+        "role": "Speaker",
+        "topic": "Technology, ethics and solutions",
+        "photo": {
+          "src": "/images/build-tech-project.jpg",
+          "alt": "Mohammed Bayero Yayandi speaking to participants beside a Build-Tech Project banner",
+          "caption": "Photo: Smart Aid Initiative."
+        }
+      },
+      {
+        "id": "digital-tools-nonprofits",
+        "event": "Free Digital Tools for Nonprofits: Boost Your Impact",
+        "date": "24 July 2025",
+        "location": "Online",
+        "host": "WCA community",
+        "role": "Session lead",
+        "topic": "Digital tools for young peacebuilders"
+      },
+      {
+        "id": "world-youth-skills-day-2025",
+        "event": "World Youth Skills Day",
+        "date": "20 July 2025",
+        "location": "Zaria, Nigeria",
+        "host": "BYY Innovations",
+        "role": "Panellist",
+        "topic": "Youth empowerment through AI and digital skills"
+      },
+      {
+        "id": "youth4peace-forum",
+        "event": "WCA #Youth4Peace Forum",
+        "date": "27–29 May 2025",
+        "location": "Accra, Ghana",
+        "host": "United Network of Young Peacebuilders (UNOY)",
+        "role": "Participant",
+        "topic": "Putting the Youth, Peace and Security agenda into practice",
+        "photo": {
+          "src": "/images/youth4peace-forum-accra.jpg",
+          "alt": "Mohammed Bayero Yayandi speaking into a microphone during a workshop discussion"
+        }
+      },
+      {
+        "id": "cop29",
+        "event": "COP29, the UN Climate Change Conference",
+        "date": "November 2024",
+        "location": "Baku, Azerbaijan",
+        "role": "Session speaker",
+        "topic": "CorpsAfrica Green Initiative: tackling climate change through grassroots action",
+        "photo": {
+          "src": "/images/cop29-baku.jpg",
+          "alt": "Mohammed Bayero Yayandi speaking on a pavilion stage beside a CorpsAfrica Green Initiative slide"
+        }
+      },
+      {
+        "id": "ctif-2024",
+        "event": "Civic Tech Innovation Forum 2024",
+        "date": "28–31 October 2024",
+        "location": "Johannesburg, South Africa",
+        "host": "Civic Tech Innovation Network",
+        "role": "Participant",
+        "topic": "Civic technology",
+        "photo": {
+          "src": "/images/civic-tech-innovation-forum.jpg",
+          "alt": "Mohammed Bayero Yayandi speaking into a microphone from the audience at a conference"
+        }
+      },
+      {
+        "id": "nigeria-futures-summit-2024",
+        "event": "Nigeria Futures Summit 2024",
+        "date": "8–9 October 2024",
+        "location": "Abuja, Nigeria",
+        "host": "NGYouthSDGs, supported by the German Missions in Nigeria",
+        "role": "Representative of YandyTech Community",
+        "topic": "Empowering civil societies to build stronger communities in Nigeria",
+        "photo": {
+          "src": "/images/nigeria-futures-summit.jpg",
+          "alt": "Mohammed Bayero Yayandi receiving a certificate of participation for YandyTech Community",
+          "caption": "Photo: NGYouthSDGs."
+        }
+      },
+      {
+        "id": "digital-resilience-training",
+        "event": "Building Digital Resilience for Youth Activists, CBOs and CSOs",
+        "date": "2024",
+        "location": "Kaduna State, Nigeria",
+        "host": "YandyTech Community, under the Digital Democracy Initiative",
+        "role": "Project Coordinator and speaker",
+        "topic": "Digital security and resilience",
+        "photo": {
+          "src": "/images/digital-resilience-training.jpg",
+          "alt": "Mohammed Bayero Yayandi speaking beside a Digital Democracy Initiative banner",
+          "caption": "Photo: Abbasbrah Pixels / YandyTech."
+        },
+        "link": {
+          "label": "Read the news report",
+          "href": "https://pmnewsnigeria.com/2024/12/03/ngo-seeks-domestication-of-foi-act-in-kaduna/"
+        }
+      },
+      {
+        "id": "dcl-hub-2023",
+        "event": "Unveiling Elegance, Celebrating Diversity",
+        "date": "December 2023",
+        "host": "Dynamic Consulting and Learning (DCL) Hub",
+        "role": "Panellist",
+        "topic": "Digital and employability skills for youth"
+      },
+      {
+        "id": "follow-taxes-2023",
+        "event": "TinT-FollowTaxes session",
+        "date": "2023",
+        "location": "Kano, Nigeria",
+        "host": "TinT-FollowTaxes",
+        "role": "Facilitator",
+        "topic": "The role of the media in tax transparency and equity"
+      },
+      {
+        "id": "girl-child-day-2023",
+        "event": "Digital and social media training for the International Day of the Girl Child",
+        "date": "2023",
+        "host": "UNFPA Kaduna, with support from Natview Foundation",
+        "role": "Facilitator",
+        "topic": "Digital and social media awareness for girls"
+      },
+      {
+        "id": "youth-spotlight-award-2023",
+        "event": "Youth Spotlight Award",
+        "date": "August 2023",
+        "host": "NGYouthSDGs and Oxfam in Nigeria",
+        "role": "Award recipient",
+        "photo": {
+          "src": "/images/youth-spotlight-award-2023.jpg",
+          "alt": "Mohammed Bayero Yayandi receiving the Youth Spotlight Award on stage"
+        }
+      },
+      {
+        "id": "abu-tech-connect-2023",
+        "event": "ABU Tech Connect",
+        "date": "August 2023",
+        "role": "Panellist",
+        "topic": "Employability for students"
+      },
+      {
+        "id": "data-with-purpose-2023",
+        "event": "Data with Purpose training",
+        "date": "June 2023",
+        "location": "Katsina State, Nigeria",
+        "host": "Data Values Advocates, Global Partnership for Sustainable Development Data",
+        "role": "Trainer",
+        "topic": "Open and responsive data systems"
       }
     ]
   },

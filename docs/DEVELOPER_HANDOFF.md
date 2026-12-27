@@ -119,7 +119,7 @@ Nothing below has been independently verified. Each item needs Yayandi's confirm
 - [ ] Update yandytech.org/jobberman to show the 143,844 total (2025 to date) that this site now uses; it lists 75,023 trained in 2026 and 68,533 mobilised in 2025.
 - [ ] "18 northern states": confirm, then switch on **Show on the Website** for it in the CMS (Home Page → Impact Figures).
 - [ ] "My journey and philosophy" wording on About.
-- [ ] Engagement details on `/speaking`; exact dates for COY21 and the Community Fest.
+- [ ] Engagement details on `/speaking`; exact dates for COY21 and the Community Fest; the two events matched by date and place in ADR-023.
 - [ ] Set up a mailbox for hello@yayandi.com (the domain has no working mail service), then add it first in Site Settings → Email Addresses in the CMS.
 - [ ] Results and lessons learned for further case studies; lessons for Jobberman.
 - [ ] Links for awards; a full CV; testimonials.

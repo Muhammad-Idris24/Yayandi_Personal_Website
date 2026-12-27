@@ -105,6 +105,8 @@ Good to know:
 
 - **Lists** (engagements, roles, awards and so on) can be added to, reordered and shortened. New
   engagements and roles go at the top.
+- **Engagements** are grouped by the year written in **Date**, so always include the year. The photo
+  is optional.
 - **Impact figures** have a **Show on the Website** switch. Keep it off until the figure is confirmed.
 - **The Home page list "From ideas to practice"** is filled from My Work. Switch on **Show on the
   Home Page** for an entry to add it.

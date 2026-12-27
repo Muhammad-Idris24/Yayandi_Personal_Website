@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 2026-12-27 — More engagements and an email field
+
+**Added**
+
+- Speaking: 27 engagements from 2023 to 2026, 16 with photographs from the owner's second folder and the rest from published sources (ADR-023).
+- Contact: a required "Your email" field in the enquiry form. The address is added to the end of the prepared email.
+
+**Changed**
+
+- Speaking: engagements are grouped by year, with links to each year. A year opens with up to three large cards; the rest follow in compact rows.
+- Speaking: the invitation to speak is now at the top of the page as well as the bottom.
+- Speaking: a photo is now optional in the CMS.
+- Footer and section links have a larger tap area on phones.
+
 ## 2026-12-27 — Yayandi's logo
 
 **Added**

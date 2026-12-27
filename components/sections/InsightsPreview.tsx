@@ -17,7 +17,9 @@ export function InsightsPreview({ posts }: { posts: Post[] }) {
           </SectionHeading>
           {posts.length > 0 ? (
             <p className="shrink-0">
-              <TextLink href="/insights">{insights.readAllLabel}</TextLink>
+              <TextLink href="/insights" className="-my-2.5 inline-block py-2.5">
+                {insights.readAllLabel}
+              </TextLink>
             </p>
           ) : null}
         </div>

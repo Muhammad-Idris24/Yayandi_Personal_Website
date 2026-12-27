@@ -957,7 +957,7 @@ content:
             label: Engagements
             type: object
             required: true
-            description: Newest first. Leave out any detail that is not known.
+            description: Newest first. Leave out any detail that is not known. The page groups them by the year in Date.
             list:
               min: 1
               collapsible:
@@ -993,9 +993,8 @@ content:
                 type: text
                 description: Optional.
               - name: photo
-                label: Photo
+                label: Photo (optional)
                 component: photo
-                required: true
               - name: link
                 label: Link (optional)
                 component: link

@@ -30,9 +30,9 @@ export function EnquiryForm({
     const type = types.find((item) => item.id === text("type"))?.label ?? "Enquiry";
     const organisation = text("organisation");
     const subject = `${type}: ${text("name")}${organisation ? `, ${organisation}` : ""}`;
-    const body = [text("message"), "", text("name"), ...(organisation ? [organisation] : [])].join(
-      "\r\n",
-    );
+    const body = [text("message"), "", text("name"), organisation, text("email")]
+      .filter((line, index) => index < 2 || line)
+      .join("\r\n");
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   }
@@ -50,6 +50,17 @@ export function EnquiryForm({
         />
       </label>
       <label className="block font-medium">
+        Your email
+        <input
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          maxLength={254}
+          className={`${field} h-12`}
+        />
+      </label>
+      <label className="block font-medium">
         Organisation (optional)
         <input
           name="organisation"
@@ -58,7 +69,7 @@ export function EnquiryForm({
           className={`${field} h-12`}
         />
       </label>
-      <label className="block font-medium sm:col-span-2">
+      <label className="block font-medium">
         Type of enquiry
         <select name="type" required defaultValue={initialType} className={`${field} h-12`}>
           <option value="" disabled>

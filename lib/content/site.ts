@@ -171,7 +171,7 @@ export const schemas = {
           host: optional(text),
           role: text,
           topic: optional(text),
-          photo,
+          photo: optional(photo),
           link: optional(link),
         }),
       ),

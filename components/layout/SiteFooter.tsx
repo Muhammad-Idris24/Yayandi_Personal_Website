@@ -61,7 +61,7 @@ export function SiteFooter() {
         <p>
           © {year} {settings.name}. {settings.footer.note}
         </p>
-        <Link href="/privacy" className="hover:text-white">
+        <Link href="/privacy" className="-my-3 self-start py-3 hover:text-white sm:self-auto">
           Privacy
         </Link>
       </Container>

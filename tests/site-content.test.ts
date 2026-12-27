@@ -4,6 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { InlineText } from "@/components/ui/InlineText";
+import { groupByYear } from "@/lib/content/engagements";
 import { href, withIds } from "@/lib/content/schema";
 import { schemas } from "@/lib/content/site";
 
@@ -35,7 +36,31 @@ describe("page content", () => {
     const [first] = schemas.speaking.read(speaking, "Speaking").engagements.items;
     expect(first?.host).toBeUndefined();
     expect(first?.link).toBeUndefined();
-    expect(first?.photo.position).toBeUndefined();
+    expect(first?.photo?.position).toBeUndefined();
+  });
+
+  it("allows an engagement without a photo", () => {
+    const speaking = load("speaking");
+    speaking.engagements.items[0].photo = { src: "", alt: "" };
+    const [first] = schemas.speaking.read(speaking, "Speaking").engagements.items;
+    expect(first?.photo).toBeUndefined();
+  });
+
+  it("groups engagements by the last year in their date, newest first", () => {
+    const dates = ["2024", "30 December 2025 – 2 January 2026", "May 2024", "To be confirmed"];
+    const groups = groupByYear(dates.map((date) => ({ date })));
+    expect(groups.map(({ year, items }) => [year, items.length])).toEqual([
+      ["2026", 1],
+      ["2024", 2],
+      ["", 1],
+    ]);
+  });
+
+  it("uses each photo on one page only", () => {
+    const photos = Object.keys(schemas).flatMap((name) => [
+      ...new Set(JSON.stringify(load(name as keyof typeof schemas)).match(/\/images\/[\w.-]+/g)),
+    ]);
+    expect(new Set(photos).size).toBe(photos.length);
   });
 
   it("ignores blank list entries but keeps required lists filled", () => {

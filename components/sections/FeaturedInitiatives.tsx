@@ -15,7 +15,9 @@ export function FeaturedInitiatives() {
             {home.practice.intro}
           </SectionHeading>
           <p className="shrink-0">
-            <TextLink href="/work">{home.practice.linkLabel}</TextLink>
+            <TextLink href="/work" className="-my-2.5 inline-block py-2.5">
+              {home.practice.linkLabel}
+            </TextLink>
           </p>
         </div>
 

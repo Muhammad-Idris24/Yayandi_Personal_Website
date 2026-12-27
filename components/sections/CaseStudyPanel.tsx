@@ -49,7 +49,9 @@ export function CaseStudyPanel({ study }: { study: CaseStudy }) {
           ) : null}
           {study.link ? (
             <p>
-              <TextLink href={study.link.href}>{study.link.label}</TextLink>
+              <TextLink href={study.link.href} className="-my-2.5 inline-block py-2.5">
+                {study.link.label}
+              </TextLink>
             </p>
           ) : null}
         </div>
