@@ -3,12 +3,13 @@ title: >-
   From Founder to Institution: Building Organisations That Outgrow Their
   Founders
 slug: from-founder-to-institution
-date: 2026-12-21
+date: 2027-01-01
 updated: ""
 excerpt: >-
   A founder’s vision can start an organisation. Its long-term impact depends on
   whether people, systems and a shared mission can sustain it.
 cover: /uploads/jb14723-1-1.jpeg
+cover_alt: Yayandi giving an opening remarks at YandyTech Festival 2026
 category: Leadership & Development
 tags:
   - Leadership
