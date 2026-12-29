@@ -21,6 +21,7 @@ export function InsightCard({
             width={post.cover.width}
             height={post.cover.height}
             sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+            position="50% 40%"
             className="h-full w-full object-cover"
           />
         </div>
@@ -34,11 +35,9 @@ export function InsightCard({
           {post.title}
         </Link>
       </Heading>
-      <p className="justified mt-3 text-[#3d4245]">{post.excerpt}</p>
+      <p className="mt-3 text-[#3d4245]">{post.excerpt}</p>
       <p className="mt-auto pt-6 text-[0.9375rem] text-grey">
-        <time dateTime={post.date}>{formatDate(post.date)}</time>
-        <span aria-hidden="true"> / </span>
-        <span>{post.readingMinutes} min read</span>
+        <time dateTime={post.date}>{formatDate(post.date)}</time>, {post.readingMinutes} min read
       </p>
     </article>
   );

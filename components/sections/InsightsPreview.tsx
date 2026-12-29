@@ -1,5 +1,6 @@
 import { EmptyInsights } from "@/components/insights/EmptyInsights";
 import { InsightCard } from "@/components/insights/InsightCard";
+import { InsightFeature } from "@/components/insights/InsightFeature";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
@@ -24,7 +25,9 @@ export function InsightsPreview({ posts }: { posts: Post[] }) {
           ) : null}
         </div>
         <div className="mt-6 md:mt-8">
-          {posts.length > 0 ? (
+          {posts.length === 1 && posts[0] ? (
+            <InsightFeature post={posts[0]} />
+          ) : posts.length > 0 ? (
             <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
               {posts.slice(0, 3).map((post) => (
                 <li key={post.slug}>

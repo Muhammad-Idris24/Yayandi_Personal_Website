@@ -175,36 +175,44 @@
     }
   }
 
+  .article-title {
+    font-size: clamp(1.875rem, 1.35rem + 2.1vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+  }
+  .article-standfirst {
+    font-family: var(--font-serif);
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    line-height: 1.5;
+    color: #3d4245;
+  }
+
   /* Article body typography (rendered from sanitised Markdown). */
   .prose-article {
     font-family: var(--font-serif);
-    font-size: 1rem;
-    line-height: 1.8;
+    /* 18px on phones, 20px on laptops: about 70 characters a line (docs/DECISIONS.md, ADR-024). */
+    font-size: clamp(1.125rem, 1.06rem + 0.28vw, 1.25rem);
+    line-height: 1.7;
     color: var(--color-ink);
   }
-  .prose-article p {
-    text-align: justify;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-    hyphenate-limit-chars: 7 3 3;
-    text-wrap: wrap;
-  }
   .prose-article > * + * {
-    margin-top: 1.35em;
+    margin-top: 1.25em;
   }
   .prose-article h2 {
-    font-size: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5625rem);
+    font-size: clamp(1.4375rem, 1.3rem + 0.6vw, 1.75rem);
     line-height: 1.25;
     letter-spacing: -0.02em;
-    margin-top: 2.2em;
-    scroll-margin-top: 2rem;
+    margin-top: 1.9em;
+  }
+  /* Headings are often made bold in the editor as well; keep one weight. */
+  .prose-article :is(h2, h3, h4) strong {
+    font-weight: inherit;
   }
   .prose-article h3 {
-    font-size: clamp(1.125rem, 1.08rem + 0.25vw, 1.25rem);
+    font-size: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
     line-height: 1.35;
     letter-spacing: -0.012em;
-    margin-top: 1.9em;
-    scroll-margin-top: 2rem;
+    margin-top: 1.7em;
   }
   .prose-article h4 {
     font-family: var(--font-sans);
@@ -215,7 +223,7 @@
   .prose-article h2 + *,
   .prose-article h3 + *,
   .prose-article h4 + * {
-    margin-top: 0.7em;
+    margin-top: 0.6em;
   }
   .prose-article a {
     color: var(--color-forest);

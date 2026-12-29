@@ -170,4 +170,15 @@ describe("markdown rendering", () => {
       "Second section",
     ]);
   });
+
+  it("raises the headings of an article that starts at h3", async () => {
+    const { html, toc } = await renderMarkdown("### **First**\n\n#### Detail\n\n### Second");
+    expect(html).toContain('<h2 id="first">');
+    expect(html).toContain('<h3 id="detail">');
+    expect(toc.map(({ text, level }) => [text, level])).toEqual([
+      ["First", 2],
+      ["Detail", 3],
+      ["Second", 2],
+    ]);
+  });
 });

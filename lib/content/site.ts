@@ -190,7 +190,7 @@ export const schemas = {
     seo,
     heading: text,
     intro: text,
-    photo,
+    photo: optional(photo),
     readAllLabel: text,
     empty: object({ heading: text, text }),
   }),

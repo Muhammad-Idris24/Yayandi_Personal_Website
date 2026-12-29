@@ -1079,9 +1079,8 @@ content:
         type: text
         required: true
       - name: photo
-        label: Photo
+        label: Photo (optional)
         component: photo
-        required: true
       - name: readAllLabel
         label: Home Page Link Text
         type: string

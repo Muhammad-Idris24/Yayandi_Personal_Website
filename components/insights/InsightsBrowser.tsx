@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { CardPost } from "@/lib/content/format";
 import { InsightCard } from "./InsightCard";
+import { InsightFeature } from "./InsightFeature";
 
 type BrowserPost = CardPost & { tags: string[] };
 
@@ -32,6 +33,12 @@ export function InsightsBrowser({
         .includes(needle);
     });
   }, [posts, category, query]);
+
+  // The newest article leads the page, unless the reader is filtering or searching.
+  const browsing = category === "All" && query.trim() === "";
+  const [first, ...others] = visible;
+  const feature = browsing ? first : undefined;
+  const cards = feature ? others : visible;
 
   return (
     <div>
@@ -81,15 +88,21 @@ export function InsightsBrowser({
         {visible.length} {visible.length === 1 ? "article" : "articles"} shown
       </p>
 
-      {visible.length > 0 ? (
-        <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-10">
-          {visible.map((post) => (
+      {feature ? <InsightFeature post={feature} headingLevel="h2" /> : null}
+
+      {cards.length > 0 ? (
+        <ul
+          className={`${feature ? "mt-12 lg:mt-16 " : ""}grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-10`}
+        >
+          {cards.map((post) => (
             <li key={post.slug}>
               <InsightCard post={post} headingLevel="h2" />
             </li>
           ))}
         </ul>
-      ) : (
+      ) : null}
+
+      {visible.length === 0 ? (
         <div className="border-t border-ink/80 pt-6">
           <p className="display-sm">No articles match that search.</p>
           <p className="mt-3 text-[#3d4245]">Try a different word, or show every category.</p>
@@ -104,7 +117,7 @@ export function InsightsBrowser({
             Show all articles
           </button>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

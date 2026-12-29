@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-12-29 — Reading experience for Insights
+
+**Changed**
+
+- Articles: larger text (20 px on laptops, 18 px on phones), left-aligned instead of justified, with clearer section headings (ADR-024).
+- Articles: the title, summary, author and date stand beside a square or portrait cover; a landscape cover runs underneath. The photo is no longer cropped to a wide strip.
+- Insights and Home: the newest article is shown large; the others follow as cards. The header photo on Insights is now optional in the CMS and has been removed.
+
+**Added**
+
+- Articles: a contents list that follows the reader and marks the current section (a tap-to-open list on phones), and a short note about the author.
+- An article whose headings start at "Heading 3" is raised one level, so its sections appear in the contents list.
+
 ## 2026-12-27 — More engagements and an email field
 
 **Added**

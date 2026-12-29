@@ -67,7 +67,9 @@ few minutes. For a significant change, set **Updated Date** so readers can see i
 ## 5. Images
 
 - Use only images you own or have permission to publish.
-- Landscape images work best for the Featured Image: about **1600 × 900 pixels**.
+- The Featured Image can be any shape. A square or portrait photo stands beside the title; a landscape
+  photo (about **1600 × 900 pixels**) runs across the page under it.
+- Use **Heading 2** for the sections of an article. Three or more sections give it a contents list.
 - Use **WebP** or **JPEG**, ideally under **400 KB**. The CMS refuses files over 2 MB, so do not
   upload photos straight from a camera or phone without resizing them first.
 - Images placed inside the article must be uploaded through the editor. Images linked from other

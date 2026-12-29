@@ -182,3 +182,11 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Context:** The owner supplied 74 more photographs and asked for engagements found online to be added too, so that different years are represented.
 - **Decision:** Details come from signs in the photographs, their capture dates, or a published source: the YandyTech newsletter (yandytech.substack.com), Yayandi's 2023 review on Medium, NGYouthSDGs, UNOY, Wits University and civictech.africa, and PM News. Roles are stated conservatively: "Participant" where nothing shows a speaking role. The page groups entries by the year in their date; entries without a photograph follow the others in each year. Photographs with an organisation's or photographer's mark are now allowed with a credit in the caption.
 - **Consequences:** Two events are matched by date and place, not by name on a sign: the WCA #Youth4Peace Forum (Accra) and COY20 (Belém). Yayandi should confirm them. Photographs whose event could not be identified (15 July and 17 August 2024, 14 February 2026) are not used.
+
+## ADR-024 — Article text is larger and left-aligned
+
+- **Date:** 2026-12-29
+- **Status:** Accepted (changes ADR-016 and ADR-017 for articles only)
+- **Context:** The owner found the first published article uncomfortable to read on a laptop and asked for a standard blog layout, naming the font size.
+- **Decision:** Article text is 18 px on phones and 20 px on laptops in a 42rem column, about 65 characters a line, and left-aligned, because justified text left uneven gaps between words. Other pages keep the 16 px limit and justified paragraphs.
+- **Consequences:** The author's headshot appears beside articles as well as on About, an exception to the "one use per image" rule (ADR-015).

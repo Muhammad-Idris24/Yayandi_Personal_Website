@@ -95,6 +95,19 @@ function rehypeArticle(options: { publicDir: string; toc: TocItem[] }) {
       }
     });
 
+    // The CMS offers every heading size. An article that starts at h3 is raised one level, so that
+    // its sections follow the page title and appear in the contents list.
+    let hasSections = false;
+    visit(tree, "element", (node) => {
+      hasSections ||= node.tagName === "h2";
+    });
+    if (!hasSections) {
+      visit(tree, "element", (node) => {
+        if (node.tagName === "h3") node.tagName = "h2";
+        else if (node.tagName === "h4") node.tagName = "h3";
+      });
+    }
+
     visit(tree, "element", (node) => {
       if (
         (node.tagName === "h2" || node.tagName === "h3") &&
