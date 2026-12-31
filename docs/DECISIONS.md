@@ -186,7 +186,15 @@ Record changes here. Do not silently reverse accepted decisions.
 ## ADR-024 — Article text is larger and left-aligned
 
 - **Date:** 2026-12-29
-- **Status:** Accepted (changes ADR-016 and ADR-017 for articles only)
+- **Status:** Accepted; the left alignment is replaced by ADR-025 (changes ADR-016 and ADR-017 for articles only)
 - **Context:** The owner found the first published article uncomfortable to read on a laptop and asked for a standard blog layout, naming the font size.
 - **Decision:** Article text is 18 px on phones and 20 px on laptops in a 42rem column, about 65 characters a line, and left-aligned, because justified text left uneven gaps between words. Other pages keep the 16 px limit and justified paragraphs.
 - **Consequences:** The author's headshot appears beside articles as well as on About, an exception to the "one use per image" rule (ADR-015).
+
+## ADR-025 — Article text is justified
+
+- **Date:** 2026-12-31
+- **Status:** Accepted (replaces the left alignment in ADR-024; its sizes and column width stay)
+- **Context:** The owner asked for justified text on the Insights pages, especially on phones.
+- **Decision:** Article paragraphs, lists and summaries are justified with automatic hyphenation, like the rest of the site. Headings, tables and code stay left-aligned.
+- **Consequences:** Long words may break with a hyphen at the end of a line. In a browser without an English hyphenation dictionary, some lines on phones have wide gaps between words.

@@ -31,7 +31,7 @@ export function ArticleHeader({ post }: { post: Post }) {
           <div className={beside ? "md:col-span-7" : "max-w-[52rem]"}>
             <p className="font-medium text-forest">{post.category}</p>
             <h1 className="article-title mt-3">{post.title}</h1>
-            <p className="article-standfirst mt-5 max-w-[38rem]">{post.excerpt}</p>
+            <p className="article-standfirst justified mt-5 max-w-[38rem]">{post.excerpt}</p>
             <div className="mt-7 flex items-center gap-3.5 text-[0.9375rem] leading-snug">
               {post.author === settings.name ? <AuthorPhoto className="size-12" /> : null}
               <div>

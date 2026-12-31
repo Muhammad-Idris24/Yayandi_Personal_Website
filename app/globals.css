@@ -195,6 +195,15 @@
     line-height: 1.7;
     color: var(--color-ink);
   }
+  /* Justified like the rest of the site; hyphenation limits the gaps between words (ADR-025). */
+  .prose-article :is(p, li) {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+    text-wrap: wrap;
+  }
   .prose-article > * + * {
     margin-top: 1.25em;
   }

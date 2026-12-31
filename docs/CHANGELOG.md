@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-31 — Justified articles
+
+**Changed**
+
+- Insights: article text and summaries are justified on all screen sizes, with hyphenation (ADR-025).
+
 ## 2026-12-29 — Reading experience for Insights
 
 **Changed**

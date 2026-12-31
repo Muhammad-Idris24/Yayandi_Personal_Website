@@ -36,7 +36,7 @@ export function InsightFeature({
             {post.title}
           </Link>
         </Heading>
-        <p className="article-standfirst mt-4">{post.excerpt}</p>
+        <p className="article-standfirst justified mt-4">{post.excerpt}</p>
         <p className="mt-5 text-[0.9375rem] text-grey">
           <time dateTime={post.date}>{formatDate(post.date)}</time>, {post.readingMinutes} min read
         </p>
