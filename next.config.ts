@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     // 90 is used for the portrait, where image quality matters most; 75 for everything else.
     qualities: [75, 90],
   },
+  // The view counter checks article names against these files while the site is running.
+  outputFileTracingIncludes: { "/api/views/*": ["./content/posts/**/*"] },
   async redirects() {
     return [
       // One canonical address: www serves the same site, so send it to https://yayandi.com.

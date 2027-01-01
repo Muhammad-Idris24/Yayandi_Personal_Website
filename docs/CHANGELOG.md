@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2027-01-01 — Article view counts
+
+**Added**
+
+- Articles: a public view count beside the reading time (ADR-026). It appears once the Upstash database is connected in Vercel.
+- Privacy: an "Article views" section. The page no longer says the site has no analytics.
+
 ## 2026-12-31 — Justified articles
 
 **Changed**

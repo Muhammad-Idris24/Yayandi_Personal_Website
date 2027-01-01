@@ -1,14 +1,18 @@
 {
   "seo": {
     "title": "Privacy",
-    "description": "How yayandi.com handles information: no user accounts, no analytics, no advertising trackers, and a contact form that stores nothing."
+    "description": "How yayandi.com handles information: no user accounts, no advertising trackers, an anonymous count of article views, and a contact form that stores nothing."
   },
   "heading": "Privacy",
   "intro": "Information about how this personal website handles data.",
   "sections": [
     {
       "heading": "What this website collects",
-      "text": "This website has no user accounts, no analytics and no advertising trackers. It does not set cookies. Fonts and images are served from this website itself."
+      "text": "This website has no user accounts and no advertising trackers. It does not set cookies. Fonts and images are served from this website itself."
+    },
+    {
+      "heading": "Article views",
+      "text": "Each article shows how many times it has been viewed. Only the total is stored, in a database provided by Upstash, with nothing about who you are. So that you are not counted twice, your browser keeps a note of the articles you have opened. That note stays on your device, and you can delete it by clearing your browser’s site data."
     },
     {
       "heading": "The contact form",

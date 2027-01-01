@@ -28,7 +28,8 @@ structured data, security headers and redirects from `.html` addresses.
 - Tests: Vitest · Lint: ESLint 9 with `eslint-config-next` · Format: Prettier
 - Fonts: Manrope, Inter and Source Serif 4 through `next/font/google` (downloaded at build, served from this site)
 - Package manager: npm (`package-lock.json` committed) · Node 20.9+ (22 recommended)
-- No environment variables, database, authentication or analytics
+- Article view counts: Upstash Redis, through `app/api/views/[slug]` (ADR-026). Uses `KV_REST_API_URL` and `KV_REST_API_TOKEN`; without them the site works and shows no counts
+- No authentication or visitor analytics
 
 ## 3. Repository structure
 
@@ -101,10 +102,12 @@ author: "Mohammed Bayero Yayandi" # optional; this is the fallback
 
 1. Push the project to GitHub (default branch `main`).
 2. In Vercel: **Add New → Project → Import** the repository.
-3. Accept the detected settings: Framework Preset **Next.js**, Root Directory `./`, default build and output settings, no environment variables.
+3. Accept the detected settings: Framework Preset **Next.js**, Root Directory `./`, default build and output settings. No environment variables are needed for the first deployment.
 4. Deploy. Check the build log shows the six pages plus one line per published article.
 5. **Settings → Domains:** add `yayandi.com` and `www.yayandi.com`. Vercel shows the exact DNS records to create at the domain registrar; use the values it displays rather than values copied from elsewhere. Set `yayandi.com` as the primary domain so `www` redirects to it.
 6. Wait for Vercel to show the domain as valid and the certificate as issued, then open https://yayandi.com.
+
+**Article view counts:** install Upstash Redis from the Vercel Marketplace (https://vercel.com/integrations/upstash), create a database on the free plan, connect it to this project, then redeploy. The integration adds the two variables named in section 2. Views are stored under `views:production:<slug>`; changing an article's slug starts its count again.
 
 Every push to `main` — including every save in Pages CMS — triggers a production deployment. Pushes to other branches create preview deployments. Vercel's preview addresses carry a `noindex` header by default.
 

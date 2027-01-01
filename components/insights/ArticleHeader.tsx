@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AuthorPhoto } from "@/components/insights/AuthorNote";
+import { ViewCount } from "@/components/insights/ViewCount";
 import { Container } from "@/components/ui/Container";
 import { OptimisedImage } from "@/components/ui/OptimisedImage";
 import { formatDate, type Post } from "@/lib/content/posts";
@@ -39,6 +40,7 @@ export function ArticleHeader({ post }: { post: Post }) {
                 <p className="mt-0.5 text-grey">
                   <time dateTime={post.date}>{formatDate(post.date)}</time>, {post.readingMinutes}{" "}
                   min read
+                  <ViewCount slug={post.slug} />
                 </p>
                 {post.updated ? (
                   <p className="mt-0.5 text-grey">

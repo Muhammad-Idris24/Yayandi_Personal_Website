@@ -4,7 +4,7 @@ Personal website of **Mohammed Bayero Yayandi** — a multi-page executive site 
 Speaking & Engagements, Insights, Contact) whose pages and articles he edits himself through Pages CMS.
 
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4
-- **Hosting:** Vercel (no environment variables, no database)
+- **Hosting:** Vercel (static pages; Upstash Redis, connected in Vercel, holds article view counts)
 - **Content:** articles in `content/posts/` (Markdown) and page content in `content/site/` (JSON), edited with [Pages CMS](https://pagescms.org) and stored in Git
 - **Domain:** https://yayandi.com
 

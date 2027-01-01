@@ -56,7 +56,7 @@ Record changes here. Do not silently reverse accepted decisions.
 ## ADR-007 — No database, custom auth, analytics or forms
 
 - **Date:** 2026-12-21
-- **Status:** Accepted
+- **Status:** Accepted, except that ADR-026 adds a database for article view counts
 - **Decision:** No database, accounts, analytics, tracking, newsletter, cookie banner, third-party embeds or contact-form backend.
 - **Consequences:** Contact is by `mailto:` and LinkedIn links. Fonts are self-hosted, so no visitor data goes to a font service. The short `/privacy` page from the earlier prototype was kept and updated; it must be revised if any integration is added.
 
@@ -198,3 +198,11 @@ Record changes here. Do not silently reverse accepted decisions.
 - **Context:** The owner asked for justified text on the Insights pages, especially on phones.
 - **Decision:** Article paragraphs, lists and summaries are justified with automatic hyphenation, like the rest of the site. Headings, tables and code stay left-aligned.
 - **Consequences:** Long words may break with a hyphen at the end of a line. In a browser without an English hyphenation dictionary, some lines on phones have wide gaps between words.
+
+## ADR-026 — Public view count on articles
+
+- **Date:** 2027-01-01
+- **Status:** Accepted (changes ADR-007)
+- **Context:** The owner wants to know how many people visit each article, and chose a public count over a private dashboard.
+- **Decision:** Each article shows its views beside the reading time. The total is kept in Upstash Redis, one number per article. Each browser is counted once per article, remembered in its local storage; known bots and requests from other websites are not counted. Preview and local visits have separate counts. No cookies, and nothing about the reader is stored.
+- **Consequences:** The count is approximate: one person on two devices counts twice, and a determined person could inflate it. Counting starts when the database is connected; earlier visits are not included. If the database is unavailable, the article shows no count. The Privacy page describes this and must stay in step.
